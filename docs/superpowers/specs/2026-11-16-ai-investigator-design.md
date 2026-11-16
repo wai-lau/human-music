@@ -1,6 +1,6 @@
 # AI investigator: design
 
-Status: approved by Wai 2026-11-16.
+Status: approved by Wai 2026-11-16; corrected the same day: the verdict list is published on GitHub, not served by the droplet (below).
 
 ## Why
 
@@ -32,6 +32,28 @@ outside the extension.
 - Who sends: only the development copy. Every other copy only reads the
   published list.
 - Where: on the droplet (wai-lau.net), which also serves the list.
+
+## Correction (Wai, 2026-11-16)
+
+Only the developer copy calls the investigator. The investigator updates a
+file in a public repo, and the extension downloads it from GitHub once in a
+while to keep the lists in sync.
+
+- The droplet runs the investigator only; it no longer serves
+  `verdicts.json`. Only Wai's copy ever contacts it.
+- After each verdict, the investigator commits the updated
+  `verdicts.json` to a public GitHub repo (which one is an open question:
+  this repo is private today).
+- Every Human Music downloads the list from GitHub on its normal refresh
+  schedule, like Soul Over AI; GitHub raw files allow any origin, so no
+  permission changes, and no ordinary user ever reaches Wai's server (no
+  visitor IP addresses in her logs; the store's "collects no data" answer
+  stays true).
+- The droplet needs a write credential for that one repo (a deploy key),
+  set up with Wai's yes like the other setup steps.
+
+Where the text below still says the droplet serves the list, this
+correction wins.
 
 ## Goals
 
