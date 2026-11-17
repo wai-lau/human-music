@@ -85,10 +85,16 @@ export async function runCalibration({ store, investigate, decide, sample, model
     } else {
       try {
         const decision = decide(result.answer);
+        // The evidence is kept too, so experiments can measure how much each sign is worth
+        // (2026-11-17).
         results[a.name] = {
           truthAi: a.truthAi,
           verdict: decision.verdict,
           confidence: decision.confidence,
+          raw: result.answer.confidence,
+          signals: [...(result.answer.signals || [])],
+          sources: [...(result.answer.sources || [])],
+          contradictions: [...(result.answer.contradictions || [])],
         };
       } catch (e) {
         const attempts = (prev && prev.failed) || 0;
