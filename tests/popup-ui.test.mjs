@@ -152,6 +152,7 @@ run([
     const q = await open();
     q.$('import-file').files = [{ text: async () => text }];
     await q.click(q.$('import-btn'));
+    if (q.$('import-apply')) await q.click(q.$('import-apply'));
     return (JSON.parse(text).format === 'human-music-backup' && JSON.stringify(data(q, 'hm.user').neverSkip) === '["N"]' && data(q, 'hm.settings').lookahead === 7) || text;
   }],
   // 2026-11-16: the log collapses and sums each artist; "Always show" is a toggle, not a link.
