@@ -1,5 +1,8 @@
 # Calibration set: artists known to be people
 
+> The labelled artist lists these results were measured on (`*.json` here) are kept locally and are not in the public repository: they sort real, named artists into AI and people groups, and a name in the wrong group could read as an accusation. The results below are aggregate counts.
+
+
 `known-people.json` is the "made by people" half of the investigator's
 calibration sample (see the Calibration section of
 `docs/superpowers/specs/2026-11-16-ai-investigator-design.md`). The other half
