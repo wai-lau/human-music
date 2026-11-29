@@ -2,12 +2,16 @@
 
 <img src="extension/icons/icon128.png" alt="" width="64" align="right">
 
+[![tests](https://github.com/wai-lau/human-music/actions/workflows/ci.yml/badge.svg)](https://github.com/wai-lau/human-music/actions/workflows/ci.yml)
+
 A browser extension for [YouTube Music](https://music.youtube.com) and the
 [Spotify web player](https://open.spotify.com) that keeps your listening to
 music made by people.
 
 Human Music is on the [Chrome Web Store](https://chromewebstore.google.com/detail/gfmfiblcoldnfgafoapjmelpedonegca).
 A Firefox build can be made from the repository (`scripts/build-firefox.sh`); it hasn't been tested in Firefox yet.
+
+![Searching YouTube Music for an AI-generated artist, without and with Human Music: with it, the artist's page, songs and albums are gone and uploads by other people stay.](docs/screenshot-youtube-music.png)
 
 ## What it does
 
