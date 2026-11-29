@@ -59,10 +59,8 @@ Human Music is free and will stay free, under the MIT license.
 
 ## Why
 
-AI music is music, and there's nothing wrong with making or liking it. I
-listen to music to feel connected to other people, though, and a song
-without a person behind it can't give me that. I don't think AI music is
-worse; it's a different kind of thing. Human Music is for people who want
+I listen to music to feel connected to other people, though, and a song
+without a person behind it can't give me that. Human Music is for people who want
 their listening to stay with music made by people.
 
 That's also why it errs toward playing. Skipping a real artist by mistake
