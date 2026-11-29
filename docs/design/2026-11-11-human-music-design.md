@@ -27,14 +27,15 @@ changed after the 2026-11-17 review:
 
 ## Why
 
-Stance: AI music is music and not immoral on its own. The aim is to use music
-as a way to connect to other people, and AI-generated music is categorically
-different from that (not inferior).
+The aim is to use music as a way to connect with other people. Human Music
+keeps a listener's music tied to the people who made it, and takes no
+position on AI-generated music in general.
 
 Human Music is a Chrome extension for YouTube Music that keeps your listening
 to music made by people. Songs by AI artists are taken out of the queue
-before they play, or skipped if one plays anyway. It is not a campaign
-against AI music, and nothing it says calls AI music bad.
+before they play, or skipped if one plays anyway. Its wording stays neutral:
+it describes music as "made by people" or "AI-generated" and passes no
+judgment on either.
 
 It replaces the maintainer's use of an existing extension (YTM AI Artist & Song
 Blocker) that has no license, so its code can't be reused or published.
