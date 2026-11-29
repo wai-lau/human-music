@@ -22,8 +22,7 @@ Upload the signed `.crx`. Name ("Human Music: AI Music Blocker"), version and ic
 developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 
 > Human Music keeps your YouTube Music and Spotify listening to music made by
-> people. AI-generated music is still music, and some listeners enjoy it. This
-> extension is for listeners who use music to connect with other humans. It
+> people. It is for listeners who use music to connect with other humans. It
 > works from lists of AI-generated artists that you choose, and when it isn't
 > sure, the song plays.
 >
