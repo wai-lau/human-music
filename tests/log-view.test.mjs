@@ -1,7 +1,5 @@
-// The popup's log in three sections (Wai, 2026-11-15: "blocks: things that were
-// 'adblocked' / actions: actions taken on behalf of the user, skip, dislike / errors"),
-// grouped by artist ("grouping should be done by artist") so nothing repeats ("avoid
-// repeating text in logs"): each artist once with its reason, each song once with a count.
+// The popup's log in three sections (2026-11-15),
+// grouped by artist so nothing repeats: each artist once with its reason, each song once with a count.
 import { load, run } from './load.mjs';
 
 const { popup, log, match } = load(['src/core/text.js', 'src/core/store.js', 'src/core/lists.js', 'src/core/settings.js', 'src/core/log.js', 'src/core/match.js', 'popup/model.js'], { URL }).HM;

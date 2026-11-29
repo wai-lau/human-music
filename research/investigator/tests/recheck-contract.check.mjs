@@ -1,5 +1,4 @@
-// Contract: monthly rechecks of the investigator's passes (Wai, 2026-11-20: "i want monthly
-// rechecks on passes as they expire / And changes get pushed up to the list").
+// Specification test: monthly rechecks of the investigator's passes (2026-11-20).
 // Then: "Monthly is guess, depends on how much data i generate to search": rechecks use only spare
 // capacity, and the age is a setting.
 // A pass is a verdict that lets the song play: 'human' or 'unsure'. When one is HM_RECHECK_DAYS old
@@ -7,8 +6,7 @@
 // extension to send the artist, but only when the live queue is empty, and only as many as are left
 // of the day's cap. A recheck that turns a pass into AI replaces the verdict, so the artist goes
 // onto the published list at the next publish.
-// Changed 2026-11-25 (recheck-all-contract.check.mjs, Wai: "everything should expire after 1
-// month"): AI and list verdicts are rechecked too, so the first two cases below now expect them
+// Changed 2026-11-25 (recheck-all-contract.check.mjs): AI and list verdicts are rechecked too, so the first two cases below now expect them
 // (store.listDuePasses became store.listDue; the old exclusion of AI and list verdicts is gone).
 // Interface:
 //   store.listDue(day, limit, days = 30) -> verdicts of any word and model, checked on or before day

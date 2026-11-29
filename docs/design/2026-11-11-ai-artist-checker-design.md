@@ -1,15 +1,15 @@
 # AI artist checker: design
 
-Status: approved by Wai 2026-11-11 ("Build after review fixes").
+Status: approved 2026-11-11, after the review fixes below.
 
-2026-11-17: this design was replaced by `2026-11-16-ai-investigator-design.md`. The judging runs in a separate service (`research/investigator`), not in the extension, and only Wai's development copy talks to it.
+2026-11-17: this design was replaced by `2026-11-16-ai-investigator-design.md`. The judging runs in a separate service (`research/investigator`), not in the extension, and only the development copy talks to it.
 
 ## Why
 
 The extension blocks artists on two kinds of list: the user's own lists and
 the Soul Over AI list (1375 artists). The Soul Over AI list stopped growing:
 its newest entry is 2026-02-16. Every AI artist that appeared after that plays
-unchallenged. Wai spots them herself by their thumbnails and by the lack of
+unchallenged. The maintainer spots them by their thumbnails and by the lack of
 any history from before generative music tools existed.
 
 The checker does that spotting automatically, one step ahead of playback:
@@ -24,7 +24,7 @@ skips the ones it judges AI before they play.
   option ships separately, before this feature).
 - Keep a quiet log of every verdict in the popup, with reasons, and let the
   user overrule any verdict in one click.
-- Run on Wai's Claude subscription for her own use, through a local helper.
+- Run on the operator's Claude subscription for personal use, through a local helper.
 - Let other users plug in their own model instead (an Anthropic API key
   first; any other endpoint later).
 
@@ -34,11 +34,11 @@ skips the ones it judges AI before they play.
   the artist; it does not analyse sound itself (it may read Deezer's audio-based
   AI label, see Signals).
 - A shared or public verdict database. Verdicts stay in the user's browser.
-- On-screen notices while listening. Wai chose a quiet log.
+- On-screen notices while listening. A quiet log is preferred.
 
 ## Anti-goals (failure even if it works)
 
-- **Skipping a real indie artist.** Wai: a real indie artist being skipped is
+- **Skipping a real indie artist.** A real indie artist being skipped is
   the worse mistake, worse than an AI artist slipping through now and then.
   The checker must lean cautious: unsure means play.
 - Stalling or breaking playback when the checker is slow, offline or
@@ -76,7 +76,7 @@ flowchart TD
    through the same path as list blocks (`blockCurrentSong`), so the dislike
    option applies. `human`, `unsure`, or no verdict yet: play.
    **A verdict that lands after its song has started never skips that song**
-   (Wai, 2026-11-11: "Noskip mid song"); it applies from the artist's next
+   (2026-11-11); it applies from the artist's next
    song on. So the first song after opening YouTube Music is never caught.
 6. **Log.** Every verdict appears in a new popup tab, newest first: artist,
    verdict, reasons, date. Each `ai` verdict has a "Not AI" button that flips
@@ -113,7 +113,7 @@ The extension talks to a "verdict provider" chosen in the popup. All
 providers take the same input (a list of artists with a song title and a
 thumbnail URL each) and return the same output shape.
 
-1. **Local helper (Wai's setup).** A small program on the user's machine
+1. **Local helper.** A small program on the user's machine
    listening on `localhost`. For each batch it runs Claude Code headless
    (`claude -p`), which can search the web, fetch pages and read images, and
    uses the user's Claude subscription. Chrome on Windows reaches a helper in
@@ -128,9 +128,9 @@ thumbnail URL each) and return the same output shape.
 No provider configured: the checker is off and the extension behaves as it
 does today.
 
-## Decisions made by Claude (not yet confirmed by Wai)
+## Decisions made by Claude (not yet confirmed by)
 
-Settled after a builder review on 2026-11-11; each is Claude's call.
+Settled after an implementation review on 2026-11-11; each is a design assumption.
 
 - **Where calls run.** A new MV3 service worker makes every provider call;
   `content.js` sends it the queue over extension messaging. Manifest gains
@@ -163,7 +163,7 @@ Settled after a builder review on 2026-11-11; each is Claude's call.
   `blockCurrentSong` are being merged before this work starts (task in
   progress 2026-11-11); this plan builds on them.
 
-## Revisions after the adversarial review (Claude's calls, 2026-11-11)
+## Revisions after the adversarial review (design assumptions, 2026-11-11)
 
 An adversarial review ("build with changes") and a live look at the queue
 changed these points. They override the matching items above.
@@ -180,7 +180,7 @@ changed these points. They override the matching items above.
   first release year, release count and subscriber count. Only artists that
   look suspicious there (first release 2024 or later, or very high output)
   go to the model. Cuts model calls by roughly an order of magnitude and
-  stops the checker eating Wai's Claude Code usage.
+  stops the checker eating the operator's Claude Code usage.
 - **Long calls.** The helper takes a job and returns a job id at once; the
   service worker polls every ~10 s and keeps pending jobs in
   `chrome.storage.session`, so Chrome stopping an idle worker loses nothing.
@@ -212,7 +212,7 @@ changed these points. They override the matching items above.
   reaches the helper in WSL from the service worker, and what an artist page
   fetch returns.
 
-## Skip rule (Wai, 2026-11-11: "Build after review fixes")
+## Skip rule (2026-11-11)
 
 Supersedes "Act" and the decision rule above. The checker **skips only on
 hard evidence the extension can verify**: the artist is on a tracker list,
@@ -229,7 +229,7 @@ extension confirms the label on the page, not just the model's word). An
 - Verdicts and settings live in `chrome.storage.local`; the API key too.
 - Tests run in Node without a browser, like the existing `tests/*.test.mjs`.
 
-## Left to the builder
+## Left to the implementer
 
 - The helper's language, port, and how it is started.
 - The exact prompt for the provider, within the signals and decision rule

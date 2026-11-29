@@ -1,4 +1,4 @@
-// Contract check (hardening 2026-11-24): a band's name is never split into people, generic or
+// Specification test (hardening 2026-11-24): a band's name is never split into people, generic or
 // shared names never match alone, an ID beats a name, a mix hides only when every artist is
 // listed, an artist-less user song never hides an album card, and a stale byline never skips.
 // Run from the repo root: node tests/contract-name-safety.check.mjs (tests/contracts.test.mjs runs it)
@@ -56,7 +56,7 @@ for (const g of ['The', 'a', 'VA', 'Various Artists', 'Unknown Artist', 'Artist'
 await t('your own list is exempt', () => song(idx([], { artists: ['VA'] }), 'x', 'VA • A') !== null || 'no match');
 await t('a generic entry still matches by ID', () => song(idx([list([{ name: 'Unknown', channelId: UC1 }])]), 'x', 'Somebody', { channelIds: [UC1] }) !== null || 'no match');
 
-// 3. name OR ID (Wai's decision; the 2026-11-24 veto that let a second channel play was reverted 2026-11-25)
+// 3. name OR ID (2026-11-24)
 const SP_A = '4V8LLVI7PbaPR0K2TGSxFF', SP_B = 'aaaaaaaaaaaaaaaaaaaaaa';
 await t('Spotify: same name, different ID still matches by name (namesakes go to Never skip)', () => song(idx([list([{ name: 'Drift', spotifyId: SP_A }])]), 'x', 'Drift', { channelIds: [SP_B] }) !== null || 'no match');
 await t('Spotify: same name, same ID matches', () => song(idx([list([{ name: 'Drift', spotifyId: SP_A }])]), 'x', 'Drift', { channelIds: [SP_A] }) !== null || 'no match');

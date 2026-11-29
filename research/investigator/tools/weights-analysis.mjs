@@ -1,5 +1,4 @@
-// Analyses for the evidence-weights experiment (Wai, 2026-11-19: "use a much bigger sample size to
-// calibrate the weights, try different experiments"). Reads the stored checklist results and prints
+// Analyses for the evidence-weights experiment (2026-11-19). Reads the stored checklist results and prints
 // a markdown report: results per sample, cross-validated weights, a logistic fit, bootstrap ranges
 // for each sign's weight, a guard ablation, a threshold sweep and, with --repeat, how often a second
 // run of the same artist agrees with the first. Runs no model; reads only the stores.

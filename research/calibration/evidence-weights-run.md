@@ -1,11 +1,11 @@
 # Evidence-weights experiment, 2026-11-18
 
-Wai, 2026-11-18, chose scoring each piece of evidence with a guard for faceless genres, and asked to "measure the weights on 40 labelled artists (20 AI, 20 small people)" before approving the numbers. This is that run.
+On 2026-11-18 the project chose scoring each piece of evidence with a guard for faceless genres, and planned to measure the weights on 40 labelled artists (20 AI, 20 small people) before approving the numbers. This is that run.
 
 ## How it ran
 
 - Claude (Opus, `--model opus`) filled in the evidence checklist (`research/investigator/src/checklist.mjs`) once per artist; `src/score.mjs` added the points with the research's weights (`signals-research.md`).
-- Known AI: 10 from Soul Over AI and 10 rated 5 with Deezer's AI label on Zoundhub, debut 2020 or later (seed 20261118). The Zoundhub ten are named here only as "Zoundhub sample" until Wai decides how Zoundhub's data is used.
+- Known AI: 10 from Soul Over AI and 10 rated 5 with Deezer's AI label on Zoundhub, debut 2020 or later (seed 20261118). The Zoundhub ten are named here only as "Zoundhub sample" until the maintainer decides how Zoundhub's data is used.
 - Known people: `small-people.json`, 20 small acts from 2020 on, 6 of them faceless. Its caveats are in the file.
 - Each artist was checked once; the order alternated people and AI.
 
@@ -124,7 +124,7 @@ The research's weights did the job: no person was called AI, and nearly every AI
 
 The run grew to 128 artists: 62 known AI, 44 small acts made by people (`small-people.json`) and 22
 more faceless-genre acts made by people (`faceless-people.json`: lofi, chillhop and ambient
-producers, each with a press piece or interview). Wai then chose the measured weights for every
+producers, each with a press piece or interview). The maintainer then chose the measured weights for every
 sign found 5 or more times ("1B").
 
 With the measured weights now in use:

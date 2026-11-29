@@ -63,8 +63,7 @@
         if (buttonTimeout != null) { clearTimeout(buttonTimeout); buttonTimeout = null; }
       }
 
-      // Next: YouTube Music's own shortcut first (Wai, 2026-11-12: "Use shortcut keys when
-      // possible"). The button only if, 750 ms later, the same song is plainly still
+      // Next: YouTube Music's own shortcut first (2026-11-12). The button only if, 750 ms later, the same song is plainly still
       // playing (video running, time moving on), so a slow but working key never leads
       // to a second Next. The seek to the end stays the last resort at 1500 ms.
       function videoNow() {

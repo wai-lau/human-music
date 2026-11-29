@@ -1,10 +1,10 @@
-// Contract check (security hardening (a), Wai 2026-11-18: yes): a hacked or mistaken list must not
+// Specification test (security hardening (a), 2026-11-18: yes): a hacked or mistaken list must not
 // make everyone skip a star. A list update that names a well-known artist made by people
 // (extension/lists/well-known.json), or suddenly adds far more names than it had, is held: the
 // list goes to Watch only (it logs what it would skip and never acts), the data is still stored,
 // and the popup's Errors section says why. The person can let it act again with its Watch only
-// switch; the hold is then cleared. Then Wai, 2026-11-19, "remove the watch only toggle, people can
-// just turn of their list": a held list is switched off instead; switching it back on clears the hold.
+// switch; the hold is then cleared. Then 2026-11-19, no Watch only toggle (people can
+// just turn off their list): a held list is switched off instead; switching it back on clears the hold.
 // Run from the repo root: node tests/contract-list-guard.check.mjs
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');

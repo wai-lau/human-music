@@ -1,5 +1,5 @@
 // Builds a sample of new acts made by people from MusicBrainz, for the weights experiment
-// (Wai, 2026-11-19: "use a much bigger sample size to calibrate the weights").
+// (2026-11-19).
 // A MusicBrainz artist of type Person with a birth date is a human; we keep those born 1995-2006
 // whose first release group is 2020 or later, who link a Spotify artist, and who are on no AI list
 // and in no earlier sample. Half come from faceless genres (lofi, ambient, chillhop...).

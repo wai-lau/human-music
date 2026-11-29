@@ -1,5 +1,4 @@
-// Contract: audio fingerprints from Wai's own copy (Wai, 2026-11-23: "A" — only her dev copy sends
-// fingerprints of songs it plays and AI songs it skips; store copies never do; no audio leaves).
+// Specification test: audio fingerprints from the development copy (2026-11-23).
 //
 // extension/src/core/fingerprint.js (IIFE, sets HM.fingerprint): fakeprint(samples) -> Float32Array,
 //   the same algorithm as research/investigator/src/fakeprint.mjs (read its comments; port it, no
@@ -21,7 +20,7 @@
 //   - While the page is hidden (document.visibilityState 'hidden'), a song to skip is skipped at once, uncaptured.
 //   Absent, or enabled() false: exactly today's behaviour (skip at once, no capture).
 //   content.js wires it (real copy) as: enabled = the worker answered dev-mode true; capture =
-//   HM.capture.record (written by the lead, not part of this task; call it only if it exists);
+//   HM.capture.record (written separately; call it only if it exists);
 //   send = chrome.runtime.sendMessage({ type: 'hm-fingerprint', item }).
 // background.js: createInvestigator(...).sendFingerprint(item) -> Promise<{ sent: 0 | 1 }>: POST
 //   <base>/api/fingerprint, the same token, headers and fetch options as send() (Authorization Bearer,

@@ -1,9 +1,9 @@
-// Contract check (Wai, 2026-11-18: switch to Zoundhub now). HM.lists.fromZoundhub turns
+// Specification test (2026-11-18). HM.lists.fromZoundhub turns
 // Zoundhub's data file (zoundhub.com/data/artists-all.json: { reference_year, total, artists:
 // [{ id, name, rating, deezer, debut, ... }] }) into a Human Music list. Zoundhub calls its rating
 // "an AI signal, not a verified classification", and rating 4 includes real people, so:
 // - only rating 5 with Deezer's own AI label (deezer === true) is used;
-// - a debut before 2020 is left out (Wai: "pre-2020, auto-allow");
+// - a debut before 2020 is left out;
 // - a name that also belongs to an artist Zoundhub rates 1-3, or 4 without the Deezer label,
 //   matches by Spotify ID only (idOnly), never by name.
 // Run from the repo root: node tests/contract-zoundhub.check.mjs

@@ -1,4 +1,4 @@
-// Contract check (security audit 2026-11-17, hardening): text from the page or a list is
+// Specification test (security audit 2026-11-17, hardening): text from the page or a list is
 // capped before it goes into the log, so a hostile 1 MB title can't fill the log's storage.
 // Run from the repo root: node tests/contract-log-cap.check.mjs
 const { load } = await import(process.cwd() + '/tests/load.mjs');

@@ -1,4 +1,4 @@
-// Contract check for Task 7 (service worker list refresh). Run from the repo root:
+// Specification test (service worker list refresh). Run from the repo root:
 //   node tests/contract-background.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');
@@ -34,8 +34,8 @@ else {
     eq('install user', d['hm.user'], { artists: [], songs: [], keywords: [], neverSkip: [] });
     eq('install list data', d['hm.list.soul-over-ai'], { artists: [{ name: 'AA' }, { name: 'BB' }] });
     const m = d['hm.filterLists'];
-    // Soul Over AI first; the verdict list (investigator plan, 2026-11-16) is the second built-in;
-    // Cevval's list may follow (tests/wip-contract-cevval.check.mjs pins it).
+    // Soul Over AI first; the verdict list (investigator design, 2026-11-16) is the second built-in;
+    // Cevval's list may follow (tests/contract-cevval.check.mjs pins it).
     return (m.length >= 2 && m.every(l => l.builtIn === true) && m[0].id === 'soul-over-ai' && m[0].count === 2 && m[0].lastRefresh === NOW && m[0].lastError === null && m[0].builtIn === true && m[1].id === 'hm-verdicts') || J(m);
   });
   await t('install keeps existing', async () => {
@@ -88,7 +88,7 @@ else {
   });
 }
 
-// chrome wiring: no alarms (Wai, 2026-11-13: "minimize required permissions"); a due list is
+// chrome wiring: no alarms (2026-11-13); a due list is
 // refreshed whenever the worker starts, which a music tab or the popup makes happen.
 await t('chrome hooks registered; due lists refreshed when the worker starts, no alarms', async () => {
   const seen = { fetched: [] };

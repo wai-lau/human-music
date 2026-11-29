@@ -202,7 +202,7 @@
     const ul = $('filter-lists');
     clear(ul);
     const now = Date.now();
-    // Largest list first (Wai, 2026-11-19: "order them by list size in the popup"); equal sizes
+    // Largest list first (2026-11-19); equal sizes
     // keep their stored order.
     const bySize = state.lists.toSorted((a, b) => (Number(b.count) || 0) - (Number(a.count) || 0));
     for (const list of bySize) {
@@ -216,8 +216,7 @@
       });
       const count = (list.count || 0).toLocaleString('en');
       const updated = list.lastRefresh ? `updated ${HM.popup.timeLabel(list.lastRefresh, now)}` : 'not updated yet';
-      // Refresh and Remove are icons in the top row (Wai, 2026-11-19: "make refresh an icon on
-      // the topright to compact the empty space").
+      // Refresh and Remove are icons in the top row (2026-11-19).
       ul.append(node('li', { class: 'list-row' },
         node('div', { class: 'list-main' }, on, node('span', { class: 'list-name', textContent: list.name }),
           list.builtIn ? node('span', { class: 'chip', textContent: 'Built in' }) : null,
@@ -389,7 +388,7 @@
 
   const MODE_NAMES = { off: 'No filtering', lists: 'List only', optimal: 'Optimal', aggressive: 'Aggressive' };
   // The header line under the name: what each level blocks and how often it may skip a person
-  // (Wai, 2026-11-24: "a quick 1-line desc of blocking level and risk", updated as the slider moves).
+  // (2026-11-24).
   const MODE_LINES = {
     off: 'Nothing skipped. AI-generated songs play.',
     lists: 'Listed artists only. Almost never skips people.',
@@ -495,7 +494,7 @@
 
   // --- Log tab --------------------------------------------------------------------------
 
-  // Three sections (Wai, 2026-11-15): Blocked, Actions, Errors; grouped by artist so the
+  // Three sections (2026-11-15): Blocked, Actions, Errors; grouped by artist so the
   // artist, the reason and "Always play" each show once.
   const SECTION_HINTS = {
     blocks: 'Kept from playing: taken out of the queue or hidden on a page.',
@@ -573,7 +572,7 @@
       }, node('span', { class: 'chev', 'aria-hidden': 'true' }),
         node('span', { class: 'log-artist', textContent: g.artist }),
         node('span', { class: 'log-sum', textContent: String(g.total) }));
-      // "Always show" (Wai, 2026-11-16: a toggle, not a link): on puts the artist on Never skip,
+      // "Always show" (2026-11-16): on puts the artist on Never skip,
       // off takes them off again.
       const always = section === 'errors' ? null : node('label', { class: 'switch always', title: 'Never skip or hide this artist' },
         node('input', {

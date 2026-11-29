@@ -1,5 +1,4 @@
-# Unit tests, lint and the investigator's tests on every push and pull request (Wai,
-# 2026-11-18). The end-to-end tests stay part of every release (`npm run release`).
+# Unit tests, lint and the investigator's tests on every push and pull request (2026-11-18). The end-to-end tests stay part of every release (`npm run release`).
 name: tests
 
 on:

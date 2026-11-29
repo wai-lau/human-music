@@ -1,11 +1,10 @@
 (function () {
   if (!Object.getOwnPropertyDescriptor(globalThis, 'HM')) globalThis.HM = {};
 
-  // Store copies ask for no unlimitedStorage (Wai, 2026-11-18: "don't ask for unlimited
-  // storage!"; scripts/store-manifest.mjs removes it when packing): Chrome's 10 MB holds the lists
+  // Store copies ask for no unlimitedStorage (2026-11-18; scripts/store-manifest.mjs removes it when packing): Chrome's 10 MB holds the lists
   // too, and a full quota fails every write, list updates included. 20,000 entries is about 4.3 MB
   // (216 bytes each), leaving the lists room to grow. The development copy keeps unlimitedStorage
-  // and every entry (Wai: "keep all entries for my own version", "no cap for dev?"): cap 0.
+  // and every entry: cap 0.
   const SEGMENT = 1000;
   const STORE_CAP = 20000;
   // The log also stays under this many bytes (about; an entry is about 220), so a long log
@@ -68,7 +67,7 @@
     return action + ': ' + reason;
   }
 
-  // The popup's three sections (Wai, 2026-11-15): blocks are what never reached the person
+  // The popup's three sections (2026-11-15): blocks are what never reached the person
   // ("adblocked"), actions what was done for them while playing, errors what didn't work.
   const SECTIONS = {
     removed: 'blocks', hidden: 'blocks',

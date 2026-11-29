@@ -16,20 +16,20 @@ export function buildList(verdicts, { now, calibrated, mapping } = {}) {
   for (const v of Array.isArray(verdicts) ? verdicts : []) {
     if (!v || v.source === 'calibration') continue;
     if (typeof v.name !== 'string' || v.name.trim() === '' || !WORDS.has(v.verdict)) continue;
-    // Only AI verdicts are public (Wai, 2026-11-18): the others would be a dated record of
-    // the people in her queues. They stay in the droplet's store, which skips them next time.
+    // Only AI verdicts are public (2026-11-18): the others would be a dated record of
+    // the people in the queues. They stay in the droplet's store, which skips them next time.
     if (v.verdict !== 'ai') continue;
     let confidence;
     if (v.verdict === 'ai') {
       const raw = Number.isFinite(v.rawConfidence) ? v.rawConfidence : v.confidence;
       // A scored verdict is already a probability with its own caps; the calibration mapping is
       // for Claude's own number only.
-      // A list verdict is absolute (Wai, 2026-11-18: "treat the lists and YTM tags as absolute"),
+      // A list verdict is absolute (2026-11-18),
       // and SH Labs' two-track verdict carries its own fixed confidence: neither goes through it.
       const own = v.model === 'claude-score' || v.model === 'list' || v.model === 'spotify-label' || v.model === 'shlabs';
       confidence = own ? clampInt(v.confidence) : applyMapping(mapping, raw);
       // A verdict that didn't meet the rule stays at 94 at most, whatever the fit says. Since
-      // 2026-11-19 that is Optimal's threshold, so Optimal skips it (Wai's choice that day).
+      // 2026-11-19 that is Optimal's threshold, so Optimal skips it.
       if (v.model !== 'list' && v.model !== 'spotify-label' && !mayPass94(v)) confidence = Math.min(confidence, 94);
     } else {
       confidence = Number.isFinite(v.confidence) ? clampInt(v.confidence) : 0;

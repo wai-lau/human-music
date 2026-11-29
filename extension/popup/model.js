@@ -127,8 +127,7 @@
       name: listName,
       url: url,
       enabled: true,
-      // A new list acts at once; it can be switched off in its row (Wai, 2026-11-19: "remove the
-      // watch only toggle, people can just turn of their list"; it started in Watch only before).
+      // A new list acts at once; it can be switched off in its row (2026-11-19).
       mode: 'act',
       builtIn: false,
       lastRefresh: null,
@@ -156,8 +155,7 @@
   }
 
   // --- the log view ---------------------------------------------------------------
-  // Grouped by artist so nothing repeats (Wai, 2026-11-15: "grouping should be done by
-  // artist" / "avoid repeating text in logs"), within one of the three sections.
+  // Grouped by artist so nothing repeats (2026-11-15), within one of the three sections.
 
   // The artist a log group is about, which "Always show" puts on Never skip: for an artist or
   // channel match, the listed artist that matched (review 2026-11-17: the whole credit line of

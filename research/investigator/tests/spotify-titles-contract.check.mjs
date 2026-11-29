@@ -1,4 +1,4 @@
-// Contract: song titles for Spotify-labelled artists (Wai, 2026-11-25, "A"). Run from
+// Specification test: song titles for Spotify-labelled artists (2026-11-25). Run from
 // research/investigator: node tests/spotify-titles-contract.check.mjs
 //   spotifytitles.mjs: titlesFromEmbed(html) reads props.pageProps.state.data.entity.trackList[].title
 //     out of the page's __NEXT_DATA__ (max 50, distinct, cut to 200 chars); bad input gives [].

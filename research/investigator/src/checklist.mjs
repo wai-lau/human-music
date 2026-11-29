@@ -1,4 +1,4 @@
-// The evidence checklist Claude fills in (Wai, 2026-11-18: scoring with the faceless guard).
+// The evidence checklist Claude fills in (2026-11-18).
 // Claude no longer gives a gut number: for each sign it says found, not found or unknown, with
 // the page that shows it, and src/score.mjs adds the points. The signs and their wording come
 // from research/calibration/signals-research.md section 3. Three signs are left out because the

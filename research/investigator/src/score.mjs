@@ -3,8 +3,7 @@
 // (combination rules), section 5 (worked examples).
 import { siteOf } from './answer.mjs';
 
-// Weights measured on 628 labelled artists, 312 known AI and 316 known people (Wai, 2026-11-19:
-// "1A"; before that 106 artists, 2026-11-18 "1B"): every sign found 5 or more times takes its
+// Weights measured on 628 labelled artists, 312 known AI and 316 known people (2026-11-19): every sign found 5 or more times takes its
 // measured weight, rarer signs keep the research weights. See research/calibration/weights-628.md.
 export const SIGNS = {
   S1: { group: 'A', points: 18 },
@@ -102,7 +101,7 @@ export function scoreChecklist(input, opts) {
     score += groups.A + groups.B + groups.C + groups.D + groups.E + groups.F + groups.people;
 
     // A curated list naming the artist (S4) or YouTube Music's own AI tag (S3) decides on its own
-    // (Wai, 2026-11-18: "treat the lists and YTM tags as absolute").
+    // (2026-11-18).
     if (signs.S4 === 'found' || signs.S3 === 'found' || signs.S3 === 'from_label') {
       return { score, probability: 1, verdict: 'ai', confidence: 100, faceless, groups, absolute: true };
     }
@@ -125,7 +124,7 @@ export function scoreChecklist(input, opts) {
 
     if (!canExceed94) confidence = Math.min(confidence, 94);
     // Strong evidence of a person, without the artist's own AI disclosure: never an AI verdict, in
-    // any mode (Wai, 2026-11-20: "1"). The cap was 94, which kept these out of Optimal only while
+    // any mode (2026-11-20). The cap was 94, which kept these out of Optimal only while
     // Optimal was 95.
     if (strongPeople && signs.S2 !== 'found') confidence = Math.min(confidence, 59);
     if (faceless && groups.A <= 0 && groups.B <= 0) confidence = Math.min(confidence, 59);

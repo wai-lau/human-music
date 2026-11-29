@@ -1,5 +1,5 @@
-// The evidence-weights experiment (Wai, 2026-11-18: "measure the weights on 40 labelled artists
-// (20 AI, 20 small people), then you approve the numbers"). Claude fills in the checklist for each
+// The evidence-weights experiment (2026-11-18: measure the weights on 40 labelled artists
+// (20 AI, 20 small people), then approve the numbers). Claude fills in the checklist for each
 // labelled artist, resumably; the report shows how often each sign was found for AI artists and
 // for people, the weight that implies, the research's weight beside it, and what the scoring
 // would decide for each artist. Nothing here publishes or changes live investigations.

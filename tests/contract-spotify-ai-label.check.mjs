@@ -1,5 +1,4 @@
-// Contract check: Spotify's own "AI Persona" tag as a built-in list, "Spotify's AI label" (Wai,
-// 2026-11-26). The adapter marks which credited artists carry the tag (item.aiTagged); the
+// Specification test: Spotify's own "AI Persona" tag as a built-in list, "Spotify's AI label" (2026-11-26). The adapter marks which credited artists carry the tag (item.aiTagged); the
 // match treats a tagged artist as listed while the list is on; Never skip wins; a mix needs
 // every artist listed or tagged; the list has no address and is never fetched.
 // Run from the repo root: node tests/contract-spotify-ai-label.check.mjs

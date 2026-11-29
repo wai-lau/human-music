@@ -1,4 +1,4 @@
-// Contract check (hardening for friends): backup import, list guard, caps, list URLs, log names.
+// Specification test (hardening for friends): backup import, list guard, caps, list URLs, log names.
 // Run from the repo root: node tests/contract-harden-lists.check.mjs
 const { readFileSync } = await import('fs');
 const { load } = await import(process.cwd() + '/tests/load.mjs');

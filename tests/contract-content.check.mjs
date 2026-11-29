@@ -1,4 +1,4 @@
-// Contract check for Task 8a (content wiring: storage, playing song, lookahead, log). Run from the repo root:
+// Specification test (content wiring: storage, playing song, lookahead, log). Run from the repo root:
 //   node tests/contract-content.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');
@@ -117,7 +117,7 @@ else {
     await a.flush();
     return (p.clicks.next === 2 && (await log(b)).filter(e => e.event === 'skipped').length === 2) || J({ clicks: p.clicks, l: (await log(b)).map(e => e.event) });
   });
-  await t('listed songs back to back: each one is skipped (Wai, 2026-11-13: "when there are multiple songs in a row, it just stop skipping")', async () => {
+  await t('listed songs back to back: each one is skipped (2026-11-13)', async () => {
     const b = boot(); const p = page({ nextMoves: false });
     // Next goes straight to the next song: three by The Velvet Sundown, then a person.
     const order = [['Floating On Echoes', 'The Velvet Sundown'], ['Drift', 'The Velvet Sundown'], ['Fine', 'Some Person']];
@@ -213,7 +213,7 @@ await t('never skip wins', async () => {
     const ev = (await log(b)).map(e => e.event).sort();
     return J(ev) === J(['removed', 'removed', 'skipped']) || J(ev);
   });
-  // The 1,000-entry cap is gone (Wai, 2026-11-18: "logs should never clear on their own"); the
+  // The 1,000-entry cap is gone (2026-11-18); the
   // store's own cap is pinned in contract-log-store.check.mjs. An old log not migrated yet stays.
   await t('a new entry goes first, before an old log not migrated yet; nothing is dropped', async () => {
     const legacyLog = Array.from({ length: 1000 }, (_, i) => ({ at: i, event: 'seen', title: 'x' + i }));

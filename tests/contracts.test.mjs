@@ -1,5 +1,5 @@
-// Runs every tests/contract-*.check.mjs (the lead's contract checks, written from the
-// plan and spec independently of each module's own tests) from the repo root.
+// Runs every tests/contract-*.check.mjs (the specification tests, written from the
+// design and spec independently of each module's own tests) from the repo root.
 import { readdirSync } from 'fs';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';

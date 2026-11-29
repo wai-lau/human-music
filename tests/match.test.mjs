@@ -309,8 +309,7 @@ run([
       user: { artists: [], songs: [], keywords: [], neverSkip: [] } });
     return match.matchItem(idx, { title: 'Mix', credits: ['Alpha', 'Beta'], channelIds: [], featured: true })?.mode === 'watch';
   }],
-  // Each entry matches its own kind of field (Wai, 2026-11-13: "match correct fields in
-  // general, e.g. album to album, artist to artist"): keywords never hit the album or year.
+  // Each entry matches its own kind of field (2026-11-13): keywords never hit the album or year.
   ['leadCredit: the part before the first " • "', () =>
     text.leadCredit('A & B • Album • 2025') === 'A & B' && text.leadCredit(null) === '' && text.leadCredit(' Solo ') === 'Solo'],
   ['splitNames: on ", ", " & " and " feat." in any case, empties dropped', () =>

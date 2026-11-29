@@ -1,4 +1,4 @@
-// Records the playing song's audio for its fingerprint, in Wai's own copy only (content.js
+// Records the playing song's audio for its fingerprint, in the development copy only (content.js
 // calls this only when the worker says dev mode). Nothing is kept or sent from here: the caller
 // turns the samples into 510 numbers and drops them.
 //

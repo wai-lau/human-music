@@ -2,11 +2,11 @@
   if (!Object.getOwnPropertyDescriptor(globalThis, 'HM')) globalThis.HM = {};
 
   // Cap: a radio queue shows about 50 rows; checking ahead only reads rows (a menu opens only
-  // for a listed one), so 25 stays cheap (Wai: "cap somewhere higher that is still reasonable").
+  // for a listed one), so 25 stays cheap.
   const LOOKAHEAD_MAX = 25;
 
   const DEFAULTS = {
-    lookahead: 10, // Wai, 2026-11-23: "set default queue lookahead to 10 songs"
+    lookahead: 10, // default queue lookahead: 10 songs (2026-11-23)
     autoSkip: true,
     autoDislike: false,
     hidePageItems: true,
@@ -20,8 +20,8 @@
   };
 
   const MODES = ['off', 'lists', 'optimal', 'aggressive'];
-  // Wai, 2026-11-19, after the 628-artist experiment: "move optimal to 94, aggressive to 80"
-  // (it was 95 and 60, 2026-11-15).
+  // Set 2026-11-19, after the 628-artist experiment: Optimal 94, Aggressive 80
+  // (they were 95 and 60, 2026-11-15).
   const THRESHOLDS = { optimal: 94, aggressive: 80 };
 
   function sanitize(obj) {

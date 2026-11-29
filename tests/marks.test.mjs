@@ -1,8 +1,6 @@
 // Rows that stay on the page but will be skipped are marked like YouTube Music's own
-// unavailable rows, with the skip glyph (Wai, 2026-11-13: "in search results and
-// playlists, wherever you can still see the song, make it look like this ... except
-// instead of an exclamation mark just put the skip symbol"). Also the toolbar count
-// ("where 1 is the number of songs skipped or blocked").
+// unavailable rows, with the skip glyph (2026-11-13). Also the toolbar count
+// (the number of songs skipped or blocked).
 import { readFileSync } from 'fs';
 import { runInContext } from 'vm';
 import { run, load } from './load.mjs';
@@ -76,7 +74,7 @@ run([
     const icons = r.querySelectorAll('.left-items .hm-mark');
     const thumb = r.querySelector('ytmusic-thumbnail-renderer');
     return (marked(r) && icons.length === 1 && !!icons[0].querySelector('svg') && thumb.style.display === 'none' && !r.style.opacity && r.style.color === '#7a7a7a' /* greyed, no opacity (2026-11-20: an Intel Mac drew a white page below a semi-transparent row) */
-      && r.style['pointer-events'] === 'none' && r.getAttribute('aria-disabled') === 'true') // Wai: "make the songs that look blocked unclickable"
+      && r.style['pointer-events'] === 'none' && r.getAttribute('aria-disabled') === 'true')
       || J({ marked: marked(r), icons: icons.length, thumb: thumb.style.display, opacity: r.style.opacity, pe: r.style['pointer-events'], aria: r.getAttribute('aria-disabled') });
   }],
   ['unmarkAll puts the row back as it was', () => {

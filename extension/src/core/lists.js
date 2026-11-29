@@ -14,7 +14,7 @@
   };
 
   // Zoundhub's clearest AI flags (rating 5 with Deezer's AI label, debut 2020 or later), mirrored
-  // daily into the verdicts repo (Wai, 2026-11-18: switch to Zoundhub now; "1A" a daily mirror).
+  // daily into the verdicts repo (2026-11-18).
   const ZOUNDHUB = {
     id: 'zoundhub',
     name: 'Zoundhub',
@@ -30,7 +30,7 @@
   const HM_VERDICTS = {
     id: 'hm-verdicts',
     name: 'Human Music verdicts',
-    // Its own repo (Wai, 2026-11-17): the investigator's GitHub key can write only there.
+    // Its own repo (2026-11-17): the investigator's GitHub key can write only there.
     url: 'https://raw.githubusercontent.com/wai-lau/human-music-verdicts/main/verdicts.json',
     enabled: true,
     mode: 'act',
@@ -53,7 +53,7 @@
     lastError: null
   };
 
-  // Spotify's own "AI Persona" tag, treated as a list (Wai, 2026-11-26). It is a rule, not data: no
+  // Spotify's own "AI Persona" tag, treated as a list (2026-11-26). It is a rule, not data: no
   // address, no entries, nothing to download or refresh. The Spotify adapter reads the tag next
   // to an artist and the match counts a tagged artist as listed while this list is on.
   const SPOTIFY_AI_LABEL = {
@@ -79,10 +79,9 @@
   const YT_CHANNEL_RE = /^UC[\w-]{22}$/;
   const SPOTIFY_ID_RE = /^[A-Za-z0-9]{22}$/;
 
-  // Zoundhub's data file (zoundhub.com/data/artists-all.json) as a Human Music list (Wai,
-  // 2026-11-18: switch to Zoundhub now). Zoundhub calls its rating "an AI signal, not a verified
+  // Zoundhub's data file (zoundhub.com/data/artists-all.json) as a Human Music list (2026-11-18). Zoundhub calls its rating "an AI signal, not a verified
   // classification", and rating 4 includes real people, so only rating 5 with Deezer's own AI
-  // label counts; a debut before 2020 is left out (Wai: "pre-2020, auto-allow"); and a name that
+  // label counts; a debut before 2020 is left out; and a name that
   // also belongs to an artist Zoundhub rates 1-3 (or 4 without the label) matches by Spotify ID
   // only. Returns null for anything else, or when nothing is usable.
   function isZoundhub(data) {
@@ -387,7 +386,7 @@
     if (Array.isArray(imported.filterLists)) {
       lists = lists.map(l => {
         const b = imported.filterLists.find(x => x && x.id === l.id);
-        // No Watch only any more (Wai, 2026-11-19): a backup's Watch only list comes in off.
+        // No Watch only any more (2026-11-19): a backup's Watch only list comes in off.
         return b ? { ...l, enabled: !!b.enabled && b.mode !== 'watch', mode: 'act' } : l;
       });
       for (const b of imported.filterLists) {

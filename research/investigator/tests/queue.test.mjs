@@ -32,7 +32,7 @@ await run([
     return (a && a.name === 'Old') || JSON.stringify(a);
   }],
   // Review 2026-11-17 (service, finding 3): nothing ever resumed a paused queue. A usage-limit
-  // pause lifts itself after an hour; a login pause waits for Wai (the CLI's resume).
+  // pause lifts itself after an hour; a login pause waits for the operator (the CLI's resume).
   ['a limit pause lifts after an hour; a login pause never lifts by itself', () => {
     const { q, c } = setup();
     q.enqueue([art('A')]);
@@ -83,7 +83,7 @@ await run([
     const r = q.enqueue([art('Fresh Unsure')]);
     return (r.queued === 0 && r.known === 1) || JSON.stringify(r);
   }],
-  // Wai, 2026-11-20: every verdict lives one month ("It should have a lifetime of 1month"); an
+  // 2026-11-20: every verdict lives one month; an
   // AI or made-by-people verdict used to stand forever.
   ['an old human or ai verdict re-queues after a month', () => {
     const { q, store } = setup();
@@ -92,7 +92,7 @@ await run([
     const r = q.enqueue([art('Old Human'), art('Old Ai')]);
     return (r.queued === 2 && r.known === 0) || JSON.stringify(r);
   }],
-  // Wai, 2026-11-25: "everything should expire after 1 month": a list verdict is due again too
+  // 2026-11-25: everything expires after 1 month: a list verdict is due again too
   // (it was exempt before), unless a recheck was tried in the last 7 days and left it standing.
   ['a verdict copied from an AI list re-queues after a month, unless a recheck was just tried', () => {
     const { q, store } = setup();

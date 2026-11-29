@@ -86,8 +86,7 @@ export async function runCalibration({ store, investigate, decide, sample, model
       try {
         const decision = decide(result.answer);
         // The evidence is kept too, so experiments can measure how much each sign is worth
-        // (Wai, 2026-11-17: "each thing that is being researched should assign some
-        // percentage of the certainty").
+        // (2026-11-17).
         results[a.name] = {
           truthAi: a.truthAi,
           verdict: decision.verdict,

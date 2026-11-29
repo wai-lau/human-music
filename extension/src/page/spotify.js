@@ -114,7 +114,7 @@
     return safe(() => [...doc.querySelectorAll('aside')].some(a => !a.matches(SEL.queuePanel + ', [data-testid="now-playing-bar"]')), false);
   }
 
-  // Open the Queue panel (Wai, 2026-11-13: lookahead may open it). True if it clicked.
+  // Open the Queue panel (2026-11-13; lookahead may open it). True if it clicked.
   function openQueue(doc) {
     return safe(() => {
       if (queueOpen(doc) || otherPanelOpen(doc)) return false;
@@ -326,8 +326,8 @@
     PC.unhideAll(doc);
   }
 
-  // The playing song's cover, only from Spotify's image hosts over https (investigator plan,
-  // Task 4); anything else gives no cover.
+  // The playing song's cover, only from Spotify's image hosts over https (investigator design);
+  // anything else gives no cover.
   const ART_HOSTS = ['i.scdn.co', 'mosaic.scdn.co', 'image-cdn-ak.spotifycdn.com', 'image-cdn-fa.spotifycdn.com'];
   function readArt(doc) {
     return safe(() => {

@@ -1,4 +1,4 @@
-// Contract check for Task 6b (page items). Run from the repo root:
+// Specification test (page items). Run from the repo root:
 //   node tests/contract-ytm-items.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');
 const { el, makeDocument } = await import(process.cwd() + '/tests/dom.mjs');

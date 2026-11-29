@@ -9,13 +9,13 @@
     const nowFn = opts.now;
     const timeoutMs = typeof opts.timeoutMs === 'number' ? opts.timeoutMs : 15000;
     const maxBytes = typeof opts.maxBytes === 'number' ? opts.maxBytes : 5000000;
-    // Only Wai's development copy imports the shipped my-lists.json backup (security audit
-    // 2026-11-17): in a store copy it would carry her settings, list choices and lists to
+    // Only the development copy imports the shipped my-lists.json backup (security audit
+    // 2026-11-17): in a store copy it would carry the developer's settings, list choices and lists to
     // every friend. Unknown means no.
     const isDev = typeof opts.isDev === 'function' ? opts.isDev : async function () { return false; };
 
     // Well-known artists made by people: a list update that names one is switched off (held)
-    // (security hardening, Wai 2026-11-18). Loaded once per worker; a failed load means an
+    // (2026-11-18). Loaded once per worker; a failed load means an
     // empty guard list, never a blocked refresh.
     let wellKnownNames = [];
     let wellKnownIds = [];
@@ -77,8 +77,7 @@
       await updateMetas(function (metas) {
         if (metas) return undefined;
         // Every built-in list starts on. Soul Over AI was off for new installs from 2026-11-18
-        // (frozen since March 2026); Wai, 2026-11-19, on merging it with Zoundhub: "B" (keep two
-        // lists, Soul Over AI on): it still has 375 artists Zoundhub lacks and YouTube channel IDs.
+        // (frozen since March 2026); it stays a separate list from Zoundhub, on by default: it still has 375 artists Zoundhub lacks and YouTube channel IDs.
         return [{ ...globalThis.HM.lists.SOUL_OVER_AI }, { ...globalThis.HM.lists.HM_VERDICTS }, { ...globalThis.HM.lists.CEVVAL }, { ...globalThis.HM.lists.ZOUNDHUB }, { ...globalThis.HM.lists.SPOTIFY_AI_LABEL }];
       });
 
@@ -110,7 +109,7 @@
         if (!Array.isArray(metas)) return undefined;
         let changed = false;
         let next = metas.map(function (m) {
-          // No Watch only any more (Wai, 2026-11-19: "remove the watch only toggle"): a list in
+          // No Watch only any more (2026-11-19): a list in
           // Watch only was not acting, so it becomes off rather than starting to skip.
           if (m && m.mode === 'watch') { changed = true; m = { ...m, mode: 'act', enabled: false }; }
           const code = m && m.builtIn === true ? BUILT_INS.find(function (b) { return b.id === m.id; }) : null;
@@ -336,7 +335,7 @@ list = lists[HM.store.KEYS.filterLists][i];
             if (m.id !== id) return m;
             const next = { ...m, count: listData.artists.length, lastRefresh: refreshedAt, lastError: null, failures: 0, calibrated: listData.calibrated };
             // A held list is switched off, with the reason shown in its row and in the log
-            // (Wai, 2026-11-19: no Watch only; it was put in Watch only before).
+            // (2026-11-19: no Watch only; it was put in Watch only before).
             if (held) {
               next.enabled = false;
               next.mode = 'act';
@@ -644,8 +643,7 @@ list = lists[HM.store.KEYS.filterLists][i];
   }
   globalThis.HM.moveInvestigatorKey = moveInvestigatorKey;
 
-  // One time, when the lookahead default went to 10 (Wai, 2026-11-23: "just override? then start
-  // using saved values, if changed again"): every saved lookahead becomes 10, except 0, which
+  // One time, when the lookahead default went to 10 (2026-11-23): every saved lookahead becomes 10, except 0, which
   // someone set to turn it off. The marker makes it run once; later changes are kept.
   const LOOKAHEAD_RAISED = 'hm.lookahead-raised';
   async function raiseLookahead(storage) {
@@ -661,7 +659,7 @@ list = lists[HM.store.KEYS.filterLists][i];
   }
   globalThis.HM.raiseLookahead = raiseLookahead;
 
-  // Fresh verdicts (investigator plan, Task 5): for 30 minutes after a send, each worker
+  // Fresh verdicts (investigator design): for 30 minutes after a send, each worker
   // start refreshes the verdict list when its copy is more than 5 minutes old, so new
   // verdicts arrive soon after the investigator writes them.
   function verdictsRefreshDue(investigator, filterLists, now) {
@@ -703,8 +701,8 @@ list = lists[HM.store.KEYS.filterLists][i];
       for (let i = 0; i < devCallbacks.length; i++) devCallbacks[i](value);
       devCallbacks = [];
     }
-    // An unpacked copy also needs the gitignored extension/dev-copy file, which only Wai's
-    // working copy has: friends who load the repo unpacked report 'development' too, and must
+    // An unpacked copy also needs the gitignored extension/dev-copy file, which only the
+    // development copy has: friends who load the repo unpacked report 'development' too, and must
     // not get the page aids or the investigator (security audit 2026-11-17). The packers build
     // from git, so a release never carries the file.
     function judgeInstall(info) {
@@ -789,7 +787,7 @@ list = lists[HM.store.KEYS.filterLists][i];
       api.storage.local.set({ 'hm.logCap': cap });
       globalThis.HM.log.createLogStore(api.storage.local, { cap: cap }).migrate();
     });
-    // No alarms (Wai, 2026-11-13: "minimize required permissions"): the worker starts whenever
+    // No alarms (2026-11-13): the worker starts whenever
     // a music tab opens or talks to it (and when the popup asks), and each start refreshes
     // the lists that are due.
     // The built-in upkeep (address, name, format) runs at every start too, not only at install.
@@ -804,8 +802,7 @@ list = lists[HM.store.KEYS.filterLists][i];
       })
       .catch(function () { /* next start tries again */ });
 
-    // The toolbar count, per tab: songs skipped or removed from the queue there (Wai,
-    // 2026-11-13: "see how lastpass has this 1 symbol, show the same for human music").
+    // The toolbar count, per tab: songs skipped or removed from the queue there (2026-11-13).
     const badge = chrome.action || chrome.browserAction;
     try {
       if (badge && badge.setBadgeBackgroundColor) badge.setBadgeBackgroundColor({ color: '#5f6368' });
@@ -840,9 +837,8 @@ list = lists[HM.store.KEYS.filterLists][i];
         if (isDev()) chrome.runtime.reload();
         return false;
       }
-      // Unknown artists for the investigator. Only a development copy ever sends (Wai,
-      // 2026-11-16: "my developer copy is the only one that calls the investigator"),
-      // and only with the key she pasted into it. At most 20 a batch: the service refuses more.
+      // Unknown artists for the investigator. Only a development copy ever sends (2026-11-16),
+      // and only with the key pasted into it. At most 20 a batch: the service refuses more.
       if (msg && msg.type === 'hm-investigate' && Array.isArray(msg.items)) {
         waitDev(function (dev) {
           if (dev) globalThis.HM.investigator.send(msg.items.slice(0, 20)).catch(function () { /* recorded as lastError */ });

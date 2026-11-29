@@ -1,7 +1,7 @@
 """The fakeprint of a song, written from the description in Afchar, Meseguer Brocal, Akesbi and
 Hennequin, "A Fourier Explanation of AI-music Artifacts" (ISMIR 2025). No code from Deezer's
-repository is used (Wai, 2026-11-22: build our own variant; design in
-docs/superpowers/specs/2026-11-22-fakeprint-design.md).
+repository is used (2026-11-22: our own variant; design in
+docs/design/2026-11-22-fakeprint-design.md).
 
 1. mono audio at 44.1 kHz;
 2. long-window spectrum (FFT size 2^14, Hann window, half overlap), magnitude in dB averaged over time;

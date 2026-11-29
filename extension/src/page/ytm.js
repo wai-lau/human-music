@@ -27,7 +27,7 @@
     menuItem: '[role=menuitem]',
   };
 
-  // The player's cover and artist links (investigator plan, Task 4). A guess about the page
+  // The player's cover and artist links (investigator design). A guess about the page
   // that misses gives nothing, never a wrong value: IDs only from channel/UC… links in the
   // artist line, covers only from Google's image hosts over https.
   const CHANNEL_LINK = /(?:^|\/)channel\/(UC[\w-]{22})(?![\w-])/;
@@ -341,7 +341,7 @@
       // Our icon goes inside YouTube's own icon holder, replacing whatever it holds. Swapping only
       // the copied <svg> failed whenever the repeat icon wasn't drawn yet at copy time: our icon
       // then sat beside the empty 24 px holder, pushed right in one player layout and below the
-      // row in another (Wai, 2026-11-19: "fix skip button bottom right (not aligned)").
+      // row in another (2026-11-19).
       const icon = button.querySelector('svg');
       const holder = icon ? null : [...button.querySelectorAll('*')].find(e => /icon/i.test(String(e.className || '')) || e.tagName.toLowerCase() === 'yt-icon');
       if (icon && icon.parentNode) icon.parentNode.replaceChild(glyph(doc), icon);
@@ -560,8 +560,7 @@
   // --- Song rows that stay on the page (playlists, albums, artist pages, search) ---
   // A row that will be skipped looks like YouTube Music's own unavailable rows: dimmed, its
   // thumbnail swapped for a grey disc, with the skip glyph where YouTube Music puts "!"
-  // (Wai, 2026-11-13; checked live: the row at opacity 0.6, a 24 px #aaa disc centred in
-  // the 48 px thumbnail slot). Dimmed by greying its text, not by opacity, since 2026-11-20: a
+  // (2026-11-13; checked live: the row at opacity 0.6, a 24 px #aaa disc centred in the 48 px thumbnail slot). Dimmed by greying its text, not by opacity, since 2026-11-20: a
   // user on Chrome on an Intel Mac saw the page below a dimmed row turn white and lose its text,
   // the kind of drawing glitch a semi-transparent layer can set off there.
   const DIM_TEXT = '#7a7a7a';
@@ -626,8 +625,7 @@
       setStyle(row, 'color', DIM_TEXT);
       const parts = row.querySelectorAll(DIM_PARTS);
       for (let i = 0; i < parts.length; i++) setStyle(parts[i], 'color', DIM_SECONDARY);
-      // Unclickable, like YouTube Music's own unavailable rows (Wai, 2026-11-13: "make the
-      // songs that look blocked unclickable"): it would only be skipped.
+      // Unclickable, like YouTube Music's own unavailable rows (2026-11-13): it would only be skipped.
       setStyle(row, 'pointer-events', 'none');
       row.setAttribute('aria-disabled', 'true');
       // ...but its own menu stays usable, so a row marked by mistake can still be handled.

@@ -68,7 +68,7 @@ async function runTests() {
     await refresher.install();
     const lists = await storage.get('hm.filterLists');
     // Built-ins only, Soul Over AI then the verdict list first (Cevval's list may follow:
-    // tests/wip-contract-cevval.check.mjs pins it).
+    // tests/contract-cevval.check.mjs pins it).
     const ms = lists['hm.filterLists'];
     if (ms.length < 2 || ms[0].id !== 'soul-over-ai' || ms[1].id !== 'hm-verdicts' || !ms.every(m => m.builtIn === true)) {
       throw new Error('filterLists not installed: ' + JSON.stringify(lists['hm.filterLists']));

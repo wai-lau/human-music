@@ -116,11 +116,10 @@
   }
 
   // The rules in order, after Never skip: your songs, your artists, your keywords, then act
-  // lists (name, then channel ID), then watch lists. Each rule tests only its own field (Wai,
-  // 2026-11-13: "match correct fields in general, e.g. album to album, artist to artist"):
+  // lists (name, then channel ID), then watch lists. Each rule tests only its own field (2026-11-13):
   // keywords see the title and the credited artists, never the album or year.
-  // Name OR ID matches (Wai's decision: "Namesakes: keep name OR ID matching (catches re-uploads;
-  // namesake fixed via Never skip)"). A different ID never vetoes a name: one artist often has several
+  // Name OR ID matches (this catches re-uploads; a namesake is fixed
+  // with Never skip). A different ID never vetoes a name: one artist often has several
   // YouTube channels (Breaking Rust is UCODbKiVoR8lWDPl39uf803Q on Soul Over AI and
   // UCTH2Iy0erLYQSPRILNaG2sg on YouTube Music), and the 2026-11-24 veto let it play.
   function sameArtist() {

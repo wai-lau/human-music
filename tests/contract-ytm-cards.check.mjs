@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, finding 8): two YouTube Music cards that hid a
+// Specification test (review 2026-11-17, page side, finding 8): two YouTube Music cards that hid a
 // person's music.
 // 1. A playlist card whose subtitle lists several artists ("Playlist • Norah Jones, The Velvet
 //    Sundown, Bon Iver") is a mix, not their work: one listed name must not hide it. A

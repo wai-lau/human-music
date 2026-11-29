@@ -1,4 +1,4 @@
-// Errors reach the log (Wai, 2026-11-15: a log section for "errors"): a skip that doesn't
+// Errors reach the log (2026-11-15): a skip that doesn't
 // take and a queue row that can't be removed. Uses a fake site, so only content.js is tested.
 import { run, load } from './load.mjs';
 import { makeDocument } from './dom.mjs';

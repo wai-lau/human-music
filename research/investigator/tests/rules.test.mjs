@@ -1,4 +1,4 @@
-// Contract check: Wai's investigator rules (2026-11-17), see the design section "The
+// Specification test: The investigator's rules (2026-11-17), see the design section "The
 // investigator's rules". Run from research/investigator: node tests/rules.test.mjs
 import { checkAnswer, decide, SIGNALS } from '../src/answer.mjs';
 import { SYSTEM_PROMPT } from '../src/claude.mjs';

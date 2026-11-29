@@ -1,4 +1,4 @@
-// Known song titles of Spotify-labelled artists (Wai, 2026-11-25). A published label verdict carries
+// Known song titles of Spotify-labelled artists (2026-11-25). A published label verdict carries
 // them, so a copy on YouTube Music hides the artist's name only beside one of these songs, and a
 // namesake with other songs plays. Titles come from the artist's public embed page and from the
 // dev copy's reports; they merge and stay (at most 50 per artist, the first ones kept).

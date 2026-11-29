@@ -139,7 +139,7 @@ run([
   }],
   // Review 2026-11-17 (service, finding 6): a timeout or crash dropped the artist until the
   // extension happened to send it again. It is retried twice, 15 minutes apart, then dropped.
-  // Scoring (Wai, 2026-11-18: scoring with the faceless guard), behind HM_SCORING until she approves
+  // Scoring (2026-11-18), behind HM_SCORING until the weights are approved
   // going live: Claude fills in the checklist, score.mjs decides, nothing else changes.
   ['scoring: the checklist is scored and stored as a claude-score verdict; the gut-number path is not used', async () => {
     const a = art('Forrest');
@@ -192,7 +192,7 @@ run([
     t += 16 * 60000; out.push(await w.runOne());
     t += 16 * 60000; out.push(await w.runOne());
     t += 16 * 60000; out.push(await w.runOne());
-    // Wai, 2026-11-18 ("track in cap"): each failed run used the subscription, so each counts
+    // 2026-11-18: failed runs count toward the cap: each failed run used the subscription, so each counts
     // toward the day's cap (a retry is not free).
     const counted = store.count(NOW.toISOString().slice(0, 10)); // all three runs fall on the same day
     return (J(out) === J(['retry', 'idle', 'retry', 'done', 'idle']) && calls.investigate === 3 && verdictOf(store, a) === null && queue.status().queued === 0 && counted === 3) || J({ out, n: calls.investigate, q: queue.status(), counted });

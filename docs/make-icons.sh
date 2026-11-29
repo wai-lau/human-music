@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build extension/icons/icon{16,48,128}.png and the store's small promo tile from Wai's icon,
+# Build extension/icons/icon{16,48,128}.png and the store's small promo tile from the project icon,
 # docs/icon-source.png (the "no" sign over a pixel invader, 1024 px, white background).
 # The area outside the red ring becomes transparent; inside stays white.
 # Needs python3 with Pillow.

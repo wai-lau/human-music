@@ -1,6 +1,4 @@
-// Contract for src/score.mjs, evidence scoring (Wai, 2026-11-18: scoring with the faceless guard;
-// her earlier ask: "each thing that is being researched should assign some percentage of the
-// certainty"). Weights measured on 628 labelled artists (Wai, 2026-11-19: "1A"; before that 106, "1B"); rules from research/calibration/signals-research.md: section 3
+// Specification test for src/score.mjs, evidence scoring (2026-11-18). Weights measured on 628 labelled artists (2026-11-19); rules from research/calibration/signals-research.md: section 3
 // (the signs and their points), section 4 (groups, caps, guards) and section 5 (worked examples,
 // used as the cases below). Run: node tests/score-contract.test.mjs (from research/investigator).
 //
@@ -40,7 +38,7 @@ await run([
     const extra = Object.keys(SIGNS).filter((k) => !(k in want));
     return (bad.length === 0 && extra.length === 0) || J({ bad, extra });
   }],
-  // Wai, 2026-11-18: "treat the lists and YTM tags as absolute". A curated list naming the artist
+  // 2026-11-18: A curated list naming the artist
   // (S4) or YouTube Music's own AI tag (S3, either level) decides: AI at 100, whatever else is found.
   ['a list listing (S4) or a YouTube Music AI tag (S3) is absolute: AI at 100', () => {
     const people = { P3: 'found', P6: 'found', P12: 'found' };
@@ -85,8 +83,8 @@ await run([
     const r = score({ S1: 'found', M5: 'found', W1: 'found', M6: 'found', W5: 'found', W4: 'found', W6: 'found' }, { genres: ['ambient'], sources: TWO_SITES });
     return (r.probability > 0.99 && r.verdict === 'ai' && r.confidence >= 95) || J(r);
   }],
-  // Wai, 2026-11-18, on a new act with no bio under the measured weights: "yeah, a verdict like
-  // this should stop at 94". No strong sign means never above 94, so Optimal never skips it.
+  // 2026-11-18, a new act with no bio under the measured weights: a verdict like
+  // this should stop at 94. No strong sign means never above 94, so Optimal never skips it.
   ['a new act with no bio (W1 + W5): AI but at most 94; in a faceless genre, unsure', () => {
     const pop = score({ W1: 'found', W5: 'found' });
     const lofi = score({ W1: 'found', W5: 'found' }, { genres: ['lofi'] });
@@ -132,7 +130,7 @@ await run([
     return (r.groups.E === 0 && near(r.probability, 0.1) && s.groups.E === 4) || J([r.groups, s.groups]);
   }],
   // Guard 5: strong people evidence (any one people sign of -10 or stronger) means the artist is
-  // never called AI, unless the artist says the music is AI-generated (S2). Wai, 2026-11-20: "1"
+  // never called AI, unless the artist says the music is AI-generated (S2). 2026-11-20:
   // (cap 59: mixed evidence is unsure, and unsure means play, in every mode). It was a cap of 94,
   // which kept these out of Optimal at 95 and stopped doing so when Optimal moved to 94.
   ['strong people evidence is unsure, never AI, unless the artist discloses AI', () => {
@@ -147,7 +145,7 @@ await run([
     const ctx = {};
     runInNewContext(readFileSync(join(import.meta.dirname, '../../../extension/src/core/settings.js'), 'utf8'), ctx);
     const lowest = Math.min(...['optimal', 'aggressive'].map((m) => ctx.HM.settings.threshold(m)));
-    // Every strong AI sign short of S3 and S4, which are absolute (Wai, 2026-11-18) and S2, which
+    // Every strong AI sign short of S3 and S4, which are absolute (2026-11-18) and S2, which
     // lifts the guard.
     const heavy = { S1: 'found', M1: 'self_disclosed', M2: 'found', M3: 'found', M4: 'found', M5: 'found', W1: 'found', W2: 'found', M6: 'found', W3: 'found' };
     const cases = [{ P6: 'found' }, { P13: 'found' }, { P15: 'found' }, { P2: 'hard_date' }]

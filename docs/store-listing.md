@@ -60,14 +60,14 @@ maximum of five):
 4. `4-blocked.png`: the log's Blocked section.
 5. `5-lists.png`: the Lists tab, largest list first.
 
-The Old/New pairs (shots 2 and 3) were made 2026-11-25 (Wai: "A for both spotify and YTM") from live searches with filtering off and on, cropped to the results so no personal playlists or account show. They replaced the Actions and Behaviour shots, kept in `~/store-shots/old/`. Shots 4 and 5 were retaken 2026-11-24 for 0.1.7.
+The Old/New pairs (shots 2 and 3) were made 2026-11-25 from live searches with filtering off and on, cropped to the results so no personal playlists or account show. They replaced the Actions and Behaviour shots, kept in `~/store-shots/old/`. Shots 4 and 5 were retaken 2026-11-24 for 0.1.7.
 
 **Small promo tile** (440x280, `~/store-shots/promo-small.png`): upload it. It is optional, but
 items without one are shown after items that have one. Per the guide it has no text: the icon on
 a saturated green field.
 
-**Store icon:** Wai uploaded her own in the dashboard (2026-11-20): keep it, never replace it.
-The package's icons (`extension/icons/`) and the small promo tile are built by `docs/make-icons.sh` from Wai's icon, `docs/icon-source.png` (a red "no" sign over a pixel invader, 2026-11-25; earlier icons are archived in `.archaeology/docs/`). The 128 px one is 96 px of artwork in 16 px of transparent padding. Run `PROMO_OUT=~/store-shots/promo-small.png docs/make-icons.sh` to rebuild both. Screenshots 4 and 5 were retaken 2026-11-25 to show the new icon in the popup header.
+**Store icon:** The maintainer uploaded the store icon in the dashboard (2026-11-20): keep it, never replace it.
+The package's icons (`extension/icons/`) and the small promo tile are built by `docs/make-icons.sh` from the project icon, `docs/icon-source.png` (a red "no" sign over a pixel invader, 2026-11-25). The 128 px one is 96 px of artwork in 16 px of transparent padding. Run `PROMO_OUT=~/store-shots/promo-small.png docs/make-icons.sh` to rebuild both. Screenshots 4 and 5 were retaken 2026-11-25 to show the new icon in the popup header.
 
 ## Privacy tab
 
@@ -111,10 +111,9 @@ statement.)
 Visibility: Public, Unlisted (only people with the link) or Private
 (chosen testers). Regions: all.
 
-**Going public with the next release** (Wai, 2026-11-18: "for the next release, I want it
-public, not unlisted"):
+**Going public with the next release** (decided 2026-11-18: public, not unlisted):
 
-A review in progress can't be cancelled and blocks a new submission (Wai, 2026-11-20), so make
+A review in progress can't be cancelled and blocks a new submission (2026-11-20), so make
 every listing change before anything is submitted:
 
 1. Run `npm run release` as usual. It uploads the new version.
@@ -134,7 +133,7 @@ After the first upload in the dashboard, every release is one command:
 
     npm run release            (or: npm run release -- minor / major)
 
-Only Wai releases (2026-11-17). The two keys it needs are locked behind a
+Only the maintainer releases (2026-11-17). The two keys it needs are locked behind a
 passphrase: run `scripts/lock-release-keys.sh` once, in your own terminal. The
 release runs in two phases, and the keys exist only in the second.
 
@@ -172,7 +171,7 @@ The Firefox build (`scripts/build-firefox.sh [ref]`, `scripts/pack-firefox.sh
 `pack-firefox.sh` uses the tag `v<version>` of the version at HEAD when it
 exists, so the AMO zip holds exactly the released code.
 
-One-time setup (Wai; done 2026-11-15):
+One-time setup (2026-11-15):
 
 1. Google Cloud console: create a project, search "Chrome Web Store API",
    enable it.
@@ -209,7 +208,7 @@ order). The name and icon come from the manifest.
 minification, so AMO should not ask for source; if it does, upload a zip of
 the repo.
 
-Wai does these herself:
+The maintainer does these:
 
 1. Create or sign in to the AMO developer account
    (addons.mozilla.org/developers) and submit a new add-on.

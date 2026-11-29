@@ -6,7 +6,7 @@ import { run } from './harness.mjs';
 import { createPublisher, defaultRunGit } from '../src/publish.mjs';
 
 // Real git against temp bare repos. Ignore the developer's own git config, and never let git
-// walk up into a parent repository (/home/wai is one).
+// walk up into a parent repository (a home directory can be one).
 const root = mkdtempSync(join(tmpdir(), 'hm-publish-'));
 process.env.GIT_CONFIG_GLOBAL = '/dev/null';
 process.env.GIT_CONFIG_NOSYSTEM = '1';

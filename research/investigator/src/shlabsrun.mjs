@@ -1,9 +1,8 @@
-// SH Labs accuracy experiment (Wai, 2026-11-18: "run some experiments on sh labs API to see how
-// accurate it is / weight it relative to its accuracy, same with all indicators"). For each
+// SH Labs accuracy experiment (2026-11-18). For each
 // labelled artist (known AI, known people), the top tracks from Spotify's public embed page are
 // scored by SH Labs; the report shows how often each SH Labs reading comes up for AI artists and
 // for people, so it can be weighed like every other sign. Resumable; never more than maxRequests
-// SH Labs calls per run (the free plan: Wai's stated use is at most about 200 a day).
+// SH Labs calls per run (the free plan allows at most about 200 a day).
 
 const TRACK_URI = /spotify:track:([A-Za-z0-9]{22})/g;
 const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;

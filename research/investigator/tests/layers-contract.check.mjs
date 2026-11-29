@@ -1,6 +1,6 @@
-// Contract for the layered investigator (Wai, 2026-11-18: "investigator should search in layers,
-// each layer should pass or fail / pre-2020 / previously searched / ai list / shlabs (only go to
-// Claude 'manual' investigator if API hit limits)"). Order, each layer settling the artist and
+// Specification test for the layered investigator (2026-11-18): the investigator searches in layers,
+// each layer passes or fails (pre-2020, previously searched, AI list, SH Labs; only go to the
+// Claude "manual" investigator if the API hits its limits). Order, each layer settling the artist and
 // stopping the rest:
 //   1. a release before 2020 (the cheap pass): made by people;
 //   2. a stored verdict (the queue already skips those);

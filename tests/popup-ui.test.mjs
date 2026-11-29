@@ -31,7 +31,7 @@ const data = (p, k) => p.storage.data[k];
 const LOGGED = (title = 'X') => ({ at: Date.now(), event: 'hidden', title, artistLine: 'Y', listId: 'soul-over-ai', listName: 'Soul Over AI', rule: 'artist', entry: 'Y' });
 
 run([
-  // Wai, 2026-11-19: "order them by list size in the popup".
+  // 2026-11-19: ordered by list size.
   ['filter lists are shown largest first', async () => {
     const L = (id, count) => ({ id, name: id, url: `https://x.example/${id}.json`, enabled: true, mode: 'act', count, lastRefresh: 1, lastError: null });
     const p = await open({ 'hm.filterLists': [L('small', 3), L('big', 6453), L('none', 0), L('mid', 1375)] });
@@ -99,7 +99,7 @@ run([
     const a = p.doc.activeElement;
     return (a && a.classList && a.classList.contains('log-toggle') && a.getAttribute('aria-expanded') === 'true') || JSON.stringify({ cls: a && a.className });
   }],
-  ['Log is the first tab and the popup opens on it (Wai, 2026-11-13: "First Tab should be Log")', async () => {
+  ['Log is the first tab and the popup opens on it (2026-11-13)', async () => {
     const p = await open();
     const tabs = [...p.doc.querySelectorAll('.tab')];
     const shown = [...p.doc.querySelectorAll('.tab-content')].filter(c => c.classList.contains('active')).map(c => c.id);
@@ -164,8 +164,7 @@ run([
     if (q.$('import-apply')) await q.click(q.$('import-apply'));
     return (JSON.parse(text).format === 'human-music-backup' && JSON.stringify(data(q, 'hm.user').neverSkip) === '["N"]' && data(q, 'hm.settings').lookahead === 7) || text;
   }],
-  // Wai, 2026-11-16: "for the logs collapse and sum each artist / Always play button should be
-  // 'always show' and it should be a toggle, not a link".
+  // 2026-11-16: the log collapses and sums each artist; "Always show" is a toggle, not a link.
   ['log: each artist collapsed with its sum; unfolds to its songs; "Always show" switches Never skip on and off', async () => {
     const entry = { at: Date.now(), event: 'skipped', title: 'Dust on the Wind', artistLine: 'The Velvet Sundown • Floating • 2025',
       listId: 'soul-over-ai', listName: 'Soul Over AI', rule: 'artist', entry: 'The Velvet Sundown' };
@@ -198,7 +197,7 @@ run([
     return (n('blocks') === '2' && n('actions') === '' && n('errors') === '2' && blocked === 'A,B'
       && errs.includes('List update failed: the server had a problem; it will be tried again (HTTP 500)') && errs.includes('Couldn’t skip')) || JSON.stringify({ n: [n('blocks'), n('actions'), n('errors')], blocked, errs });
   }],
-  // No site permission any more (Wai, 2026-11-13: "minimize required permissions"): a list
+  // No site permission any more (2026-11-13): a list
   // server must allow any origin (GitHub raw files do), or its refresh fails visibly.
   ['add a list by URL asks Chrome for nothing and refreshes it', async () => {
     const p = await open();
@@ -209,7 +208,7 @@ run([
     return (p.calls.permissions.length === 0 && lists.length === 2 && lists[1].id === 'community-list'
       && p.calls.messages.some(m => m.type === 'refresh' && m.id === 'community-list')) || JSON.stringify({ c: p.calls, lists });
   }],
-  // Wai, 2026-11-19: "remove the watch only toggle, people can just turn of their list" (a new list
+  // 2026-11-19: (a new list
   // started in Watch only before, 2026-11-13).
   ['a list added by URL acts at once and is on', async () => {
     const p = await open();
@@ -274,12 +273,12 @@ run([
     const keys = Object.keys(p.storage.data).sort().join(',');
     return (!('hm.list.a' in p.storage.data) && 'hm.list.soul-over-ai' in p.storage.data && data(p, 'hm.filterLists').length === 1) || keys;
   }],
-  // Wai, 2026-11-19: no Watch only anywhere (it lived under Behaviour, 2026-11-16).
+  // 2026-11-19: no Watch only anywhere (it lived under Behaviour, 2026-11-16).
   ['there is no Watch only switch anywhere', async () => {
     const p = await open();
     return (!p.$('watch-lists') && !/Watch only/.test(p.doc.body.textContent)) || p.doc.body.textContent.match(/.{40}Watch only.{40}/)?.[0];
   }],
-  // Filtering mode (investigator plan, Task 6).
+  // Filtering mode (investigator design).
   ['the slider shows the mode and saves it; leaving No filtering clears paused', async () => {
     const p = await open({ 'hm.settings': { mode: 'off', paused: true }, 'hm.filterLists': [{ id: 'hm-verdicts', name: 'Human Music verdicts', url: 'https://x.example/v.json', enabled: true, mode: 'act', builtIn: true, calibrated: true, count: 1 }] });
     const shown = p.$('mode').value === '0' && p.$('mode-label').textContent === 'No filtering' && p.$('paused') === null;

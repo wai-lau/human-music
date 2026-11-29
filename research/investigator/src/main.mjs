@@ -105,7 +105,7 @@ export function createApp(env, deps = {}) {
     publisher = createPublisher({ repoDir: join(dataDir, 'verdicts-repo'), remote, sshKeyPath: keyPath });
   }
 
-  // --- publishing: once a day (Wai, 2026-11-17); a failed push retries every 10 minutes. The due
+  // --- publishing: once a day (2026-11-17); a failed push retries every 10 minutes. The due
   // time is stored, so a restart doesn't push it back a day (review 2026-11-17). ---
   let pubTimer = null;
   let pubTimerDueAt = null;
@@ -182,7 +182,7 @@ export function createApp(env, deps = {}) {
     store, queue, cheapPass, investigate, shlabs, fetchArt, lookArt, schedulePublish, now,
     fakeprintLayer,
     mapping: store.getState('calibration.mapping'),
-    // Evidence scoring is the default (Wai, 2026-11-18: the research weights approved);
+    // Evidence scoring is the default (2026-11-18);
     // HM_SCORING=off goes back to Claude's own number.
     scoring: text(env.HM_SCORING) !== 'off',
     aiLists,

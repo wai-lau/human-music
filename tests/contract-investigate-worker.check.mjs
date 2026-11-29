@@ -1,4 +1,4 @@
-// Contract check for the investigator plan, Task 5 (the worker sends unknown artists). Run from the repo root:
+// Specification test for the investigator design (the worker sends unknown artists). Run from the repo root:
 //   node tests/contract-investigate-worker.check.mjs
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');

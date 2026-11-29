@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Release Human Music to the Chrome Web Store from the terminal (Wai, 2026-11-13: "yes
-// release from terminal"). Uses the Chrome Web Store API v2 with a service account.
+// Release Human Music to the Chrome Web Store from the terminal (2026-11-13). Uses the Chrome Web Store API v2 with a service account.
 //
 //   node scripts/release.mjs status    published and submitted versions, review state
 //   node scripts/release.mjs upload    pack the signed .crx from git HEAD and upload it

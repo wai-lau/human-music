@@ -124,7 +124,7 @@
       }
     }
 
-    // Spotify's "AI Persona" tag (dev copy, investigator layer; Wai, 2026-11-25): each tagged artist
+    // Spotify's "AI Persona" tag (dev copy, investigator layer, 2026-11-25): each tagged artist
     // with its Spotify artist ID is reported with spotifyAiLabel, even though the label list already
     // knows it, so the investigator can record the verdict. Once per artist per page; the worker
     // keeps it to once a day. An artist without an ID is not reported.
@@ -152,8 +152,7 @@
       return writes;
     }
 
-    // The toolbar count: songs skipped or removed from the queue in this tab (Wai,
-    // 2026-11-13: "where 1 is the number of songs skipped or blocked").
+    // The toolbar count: songs skipped or removed from the queue in this tab (2026-11-13).
     const COUNTED = new Set(['skipped', 'disliked', 'removed']);
     let count = 0;
 
@@ -338,8 +337,7 @@
     // --- the playing song ---------------------------------------------------------
 
     // Only the tab whose video is actually playing acts on the playing song: pressing Next in
-    // a paused YouTube Music tab would start music there too (Wai: "find the tab that's
-    // actually playing audio"). A paused tab is checked again on a later pass.
+    // a paused YouTube Music tab would start music there too. A paused tab is checked again on a later pass.
     function videoPlaying() {
       const v = safe(() => site.videoState(doc), null);
       return !v || !v.paused; // no video element at all: nothing to tell, act as before
@@ -358,8 +356,7 @@
       if (state.last && state.last.title === song.title && state.last.artistLine === song.artistLine) return;
       if (!videoPlaying()) return; // not remembered yet, so the song is checked once it plays
       // A skip still finishing (its poll sees the new song within 100 ms) would refuse this
-      // one, so a listed song straight after a skipped one played on (Wai, 2026-11-13: "when
-      // there are multiple songs in a row, it just stop skipping"). Not remembered yet: look
+      // one, so a listed song straight after a skipped one played on (2026-11-13). Not remembered yet: look
       // again shortly, once the player shows the new song in full.
       if (safe(() => state.skipper.busy(), false)) { safe(() => timers.setTimeout(schedule, 200)); return; }
       state.last = { title: song.title, artistLine: song.artistLine };
@@ -430,7 +427,7 @@
     }
 
     // Sites that draw their queue only in a panel (Spotify): open it once while a song is
-    // loaded (Wai, 2026-11-13: "yes"). If the person closes it, leave it closed for good
+    // loaded (2026-11-13). If the person closes it, leave it closed for good
     // on this page: Human Music never fights them over it.
     // A click before the page is ready opens nothing, so only a panel seen open and then
     // found closed counts as the person closing it; until it opens, try at most 3 times,
@@ -451,9 +448,7 @@
 
     const songKey = song => (song ? `${song.title}\n${song.artistLine}` : '');
 
-    // Last chance before the next song (Wai, 2026-11-13: "Try reopening the queue panel
-    // again when the song is about to end and the next queue is not open and ... the
-    // lookahead has not happened yet"). With 15 s or less left, the panel closed and the
+    // Last chance before the next song (2026-11-13). With 15 s or less left, the panel closed and the
     // upcoming songs not yet seen during this song, open the panel once for this song; if
     // the person had closed it, close it again after the check.
     const LAST_CHANCE_S = 15;
@@ -760,8 +755,8 @@
           if (sent && typeof sent.catch === 'function') sent.catch(() => {});
         } catch (e) { /* cut off */ }
       },
-      // Unknown artists go to the worker, which sends them to the investigator only from Wai's
-      // development copy with her key; every other copy drops them (investigate is off there).
+      // Unknown artists go to the worker, which sends them to the investigator only from the
+      // development copy with its key; every other copy drops them (investigate is off there).
       onUnknown: items => {
         try {
           const sent = chrome.runtime.sendMessage({ type: 'hm-investigate', items });

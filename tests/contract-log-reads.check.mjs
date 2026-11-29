@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, finding 6): a watch-only song is logged once a
+// Specification test (review 2026-11-17, page side, finding 6): a watch-only song is logged once a
 // day, but each page update (about once a second while music plays) read the whole log (up to
 // 1,000 entries) again to find that out: 180 reads, 10 MB a minute for three watched songs.
 // Entries already logged today in this tab are remembered, so the log is read once each.

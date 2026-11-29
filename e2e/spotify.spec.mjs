@@ -63,7 +63,7 @@ test('search cards by a listed artist are hidden, others stay', async ({ context
   await expect(page.locator('[data-e2e="Real Song"]')).toBeVisible();
 });
 
-// Spotify's own "AI Persona" tag, as the built-in list "Spotify's AI label" (Wai, 2026-11-26).
+// Spotify's own "AI Persona" tag, as the built-in list "Spotify's AI label" (2026-11-26).
 const TAGGED = { artist: 'E2E Tagged Act', id: 'E2ETagged00000000000000', tagged: true };
 
 test("Spotify's AI label: a tagged artist's song is skipped, and plays once the list is switched off", async ({ context, extensionId, setState, readLog }) => {

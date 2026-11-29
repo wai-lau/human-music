@@ -1,4 +1,4 @@
-// Contract check: filter lists keep each artist's YouTube channel ID and Spotify artist ID,
+// Specification test: filter lists keep each artist's YouTube channel ID and Spotify artist ID,
 // and matching uses them. Run from the repo root:
 //   node tests/contract-ids.check.mjs   (tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');

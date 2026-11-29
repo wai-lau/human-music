@@ -1,8 +1,7 @@
-// Contract check (Wai, 2026-11-18: "logs should never clear on their own", then "keep an amount of
-// logs that is huge, but reasonable on today's machines" and "keep all entries for my own version").
+// Specification test (2026-11-18).
 // The log is stored in chunks ("segments") of 1,000 entries, so writing one entry rewrites only the
-// newest segment (and a small index), never the whole log. Then Wai, 2026-11-18: "don't ask for
-// unlimited storage!" and "no cap for dev?": store copies keep up to 20,000 entries (about 4.3 MB of
+// newest segment (and a small index), never the whole log. Then 2026-11-18: store copies ask for
+// no unlimited storage and the development copy has no cap: store copies keep up to 20,000 entries (about 4.3 MB of
 // Chrome's 10 MB, which the lists share) and their packed manifest has no unlimitedStorage; the
 // development copy (unpacked, committed manifest with unlimitedStorage) keeps every entry.
 // Interface (extension/src/core/log.js):

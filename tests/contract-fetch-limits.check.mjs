@@ -1,4 +1,4 @@
-// Contract check: the worker's list fetch has limits (audit 2026-11-13). Run from the repo root:
+// Specification test: the worker's list fetch has limits (audit 2026-11-13). Run from the repo root:
 //   node tests/contract-fetch-limits.check.mjs   (tests/contracts.test.mjs runs them all)
 // A subscribed list is untrusted: an http:// address, a redirect, a hang or a huge body
 // must never replace the last good copy, and the worker must always answer.

@@ -1,4 +1,4 @@
-// Contract check for the investigator plan, Task 3 (matching by threshold; unknown artists). Run from the repo root:
+// Specification test for the investigator design (matching by threshold; unknown artists). Run from the repo root:
 //   node tests/contract-verdict-match.check.mjs
 const { readFileSync } = await import('fs');
 const { load } = await import(process.cwd() + '/tests/load.mjs');

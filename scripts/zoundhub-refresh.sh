@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily Zoundhub refresh, run on Wai's PC (Wai, 2026-11-18: "1A", from her PC once a day).
+# Daily Zoundhub refresh, run on the maintainer's PC (2026-11-18).
 # Zoundhub turns away server addresses (GitHub got HTTP 403), so this runs from a home address:
 # one request a day, like a browser. It keeps a clone of wai-lau/human-music-verdicts, rebuilds
 # zoundhub.json with scripts/zoundhub-mirror.mjs (which refuses a fetch or result that looks

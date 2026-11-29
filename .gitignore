@@ -1,8 +1,3 @@
-/OPEN-QUESTIONS.md
-/graphify-out/
-/.archaeology/
-/.claude/worktrees/
-/.mates/
 node_modules/
 /dist/
 /e2e/.results/
@@ -16,15 +11,8 @@ research/fakeprint/.venv/
 research/fakeprint/data/
 research/fakeprint/__pycache__/
 
-# Third-party agent skills (npx modern-web-guidance install), regenerated, never committed
-/.agents/
-/.claude/skills/
-/skills-lock.json
-
-# Local only, never in the public repo (Wai, 2026-11-28): AI-workflow instructions,
-# the decision log with verbatim chat answers, internal audits, and research lists
+# Local only, never in the public repo: internal audits and research lists
 # that sort real, named artists into AI and people.
-/CLAUDE.md
 /docs/answered-questions.md
 /docs/audit-*.md
 /research/calibration/*.json

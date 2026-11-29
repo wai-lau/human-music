@@ -1,4 +1,4 @@
-// The Zoundhub mirror script (scripts/zoundhub-mirror.mjs): Wai, 2026-11-18, "1A".
+// The Zoundhub mirror script (scripts/zoundhub-mirror.mjs) (2026-11-18).
 import { run, load } from './load.mjs';
 import { buildMirror, loadLists } from '../scripts/zoundhub-mirror.mjs';
 

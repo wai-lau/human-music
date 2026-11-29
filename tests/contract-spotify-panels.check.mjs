@@ -1,4 +1,4 @@
-// Contract check (hardening for friends): on Spotify, Human Music never replaces the person's
+// Specification test (hardening for friends): on Spotify, Human Music never replaces the person's
 // own right-hand panel, never reopens a Queue panel they closed, and never fights a Next
 // button that Spotify Free has switched off. Run from the repo root:
 //   node tests/contract-spotify-panels.check.mjs

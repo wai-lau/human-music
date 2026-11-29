@@ -1,5 +1,4 @@
-// Contract check: Zoundhub as a built-in list (Wai, 2026-11-18: switch to Zoundhub now, "1A" a
-// daily mirror). The list is the mirror in the verdicts repo (zoundhub.json), on and acting. New
+// Specification test: Zoundhub as a built-in list (2026-11-18). The list is the mirror in the verdicts repo (zoundhub.json), on and acting. New
 // installs start with Soul Over AI (frozen since March 2026) off; copies that already exist keep
 // Soul Over AI as their owner set it and gain Zoundhub at their next start.
 // Run from the repo root: node tests/contract-zoundhub-builtin.check.mjs
@@ -24,7 +23,7 @@ await t('ZOUNDHUB is a built-in list read from the mirror, on and acting', () =>
   const z = HM.lists.ZOUNDHUB || {};
   return (z.id === 'zoundhub' && z.name === 'Zoundhub' && z.url === URL_ && z.builtIn === true && z.mode === 'act' && z.enabled === true) || J(z);
 });
-// Wai, 2026-11-19: "B" (Soul Over AI and Zoundhub stay two lists, Soul Over AI on again).
+// 2026-11-19: Soul Over AI and Zoundhub stay two lists, Soul Over AI on again.
 await t('a new install has Zoundhub and Soul Over AI both on', async () => {
   const s = fakeStorage({});
   await refresher(s).install();

@@ -1,4 +1,4 @@
-// Contract check (investigator plan, Task 4 leftovers): the YouTube Music player gives the
+// Specification test (investigator design): the YouTube Music player gives the
 // artists' channel IDs, and both players give the playing song's cover address. A guess about
 // the page that misses gives nothing (no ID, no cover), never a wrong one: IDs come only from
 // channel/UC… links in the artist line, covers only from known image hosts.

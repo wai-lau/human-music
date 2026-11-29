@@ -1,4 +1,4 @@
-// Contract check (security audit 2026-11-17, finding 4): the worker's REAL wiring keeps the list
+// Specification test (security audit 2026-11-17, finding 4): the worker's REAL wiring keeps the list
 // download limits. The old fetch-limits contract injected its own fetch, so it passed while the
 // running worker called fetch(url) with no options: redirects (even to http://) were followed and
 // a huge body was read in full. Here background.js runs as the browser loads it, with a fake

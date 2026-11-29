@@ -1,4 +1,4 @@
-// Contract check: development aids run only in a development install (audit 2026-11-13).
+// Specification test: development aids run only in a development install (audit 2026-11-13).
 // Run from the repo root: node tests/contract-dev-gate.check.mjs (tests/contracts.test.mjs runs them all).
 // Old gate: "no update_url in the manifest", which is also true of a Firefox add-on from
 // addons.mozilla.org, so any page could make a released copy reload itself in a loop and
@@ -21,7 +21,7 @@ delete manifest.update_url; // as unpacked Chrome and every Firefox build
 // --- worker ------------------------------------------------------------------------------
 
 // installType: a string (getSelf resolves to it), 'none' (no management API), or 'throws'.
-// marker: whether the gitignored extension/dev-copy file is there (only Wai's working copy has it).
+// marker: whether the gitignored extension/dev-copy file is there (only).
 function worker(installType, { callbackOnly = false, marker = true } = {}) {
   const seen = { reloads: 0, message: null };
   const storage = fakeStorage({});
@@ -75,7 +75,7 @@ for (const kind of ['normal', 'admin', 'sideload', 'other', 'none', 'throws']) {
 }
 
 // Security audit 2026-11-17, finding 5: friends who load the repo unpacked (installType
-// 'development') must not get the development aids; only Wai's working copy, which has the
+// 'development') must not get the development aids; only the development copy, which has the
 // gitignored dev-copy file, does.
 await t('worker: an unpacked copy without the dev-copy file is not development', async () => {
   const w = worker('development', { marker: false });
