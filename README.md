@@ -59,8 +59,8 @@ Human Music is free and will stay free, under the MIT license.
 
 ## Why
 
-I listen to music to feel connected to other people, though, and a song
-without a person behind it can't give me that. Human Music is for people who want
+I listen to music to feel connected to other people, and a song without a
+person behind it can't give me that. Human Music is for people who want
 their listening to stay with music made by people.
 
 That's also why it errs toward playing. Skipping a real artist by mistake
