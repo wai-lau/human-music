@@ -1,8 +1,17 @@
 {
   "name": "human-music-dev",
   "private": true,
-  "description": "Dev tools only (lint, end-to-end tests). The extension itself (extension/) has no dependencies and no build step.",
+  "description": "Dev tools (lint, unit and end-to-end tests, release) for Human Music: AI Music Blocker, a browser extension that keeps YouTube Music and Spotify listening to music made by people. The extension itself (extension/) has no dependencies and no build step.",
   "license": "MIT",
+  "author": "wai-lau",
+  "homepage": "https://github.com/wai-lau/human-music#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wai-lau/human-music.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wai-lau/human-music/issues"
+  },
   "scripts": {
     "test": "for f in tests/*.test.mjs; do node \"$f\" || exit 1; done",
     "lint": "eslint .",

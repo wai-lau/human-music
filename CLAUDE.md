@@ -3,7 +3,7 @@
 A Chrome extension for music.youtube.com and open.spotify.com (a Firefox build
 is made by `scripts/build-firefox.sh`) that keeps your listening to music
 made by people. Spec: `docs/superpowers/specs/2026-11-11-human-music-design.md`.
-Plan: `docs/superpowers/plans/2026-11-11-human-music-extension.md`.
+Finished plans are archived in the gitignored `.archaeology/plans/`.
 
 ## Why
 
