@@ -20,3 +20,11 @@ research/fakeprint/__pycache__/
 /.agents/
 /.claude/skills/
 /skills-lock.json
+
+# Local only, never in the public repo (Wai, 2026-11-28): AI-workflow instructions,
+# the decision log with verbatim chat answers, internal audits, and research lists
+# that sort real, named artists into AI and people.
+/CLAUDE.md
+/docs/answered-questions.md
+/docs/audit-*.md
+/research/calibration/*.json
