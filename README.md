@@ -7,7 +7,7 @@ A browser extension for [YouTube Music](https://music.youtube.com) and the
 music made by people.
 
 Human Music is on the [Chrome Web Store](https://chromewebstore.google.com/detail/gfmfiblcoldnfgafoapjmelpedonegca).
-A Firefox build exists, but I haven't tried it in Firefox yet.
+A Firefox build can be made from the repository (`scripts/build-firefox.sh`); it hasn't been tested in Firefox yet.
 
 ## What it does
 
@@ -21,7 +21,7 @@ investigator's verdicts (see below) at a confidence of 94 or higher (Optimal)
 or 80 or higher (Aggressive). Optimal is the default.
 
 It works from lists you choose: [Zoundhub](https://zoundhub.com)'s clearest
-AI flags, Cevval's AI music list, Human Music's own verdicts, your own
+AI flags, [Cevval's AI music list](https://github.com/cevvalkoala/CevvalYoutubeAIBlocklist), Human Music's own verdicts, your own
 artists, songs and keywords, or any list you subscribe to by web address. The
 first three are built in. [Soul Over AI](https://souloverai.com) (CC BY 4.0),
 which stopped updating in March 2026, is built in too and on: it still has
@@ -169,6 +169,15 @@ Release to the Chrome Web Store: `npm run release`. It first checks the commit
 and runs the tests with no key unlocked, then asks for a passphrase to unlock
 the signing key and store credentials for the signing and upload step only (see
 `docs/store-listing.md`).
+
+## Reporting a wrong verdict
+
+If Human Music skips or hides music made by people, switch on "Always show"
+for that artist in the popup's log, and please open an
+[issue](https://github.com/wai-lau/human-music/issues) with the artist's
+name and a link. Artists can do the same for their own music. Every verdict
+the investigator publishes is checked again each month, and a made-by-people
+result takes the artist off the list.
 
 ## License
 
