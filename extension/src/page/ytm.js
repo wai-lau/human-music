@@ -27,7 +27,7 @@
     menuItem: '[role=menuitem]',
   };
 
-  // The player's cover and artist links (investigator plan, Task 4). A guess about the page
+  // The player's cover and artist links (investigator design). A guess about the page
   // that misses gives nothing, never a wrong value: IDs only from channel/UC… links in the
   // artist line, covers only from Google's image hosts over https.
   const CHANNEL_LINK = /(?:^|\/)channel\/(UC[\w-]{22})(?![\w-])/;
@@ -560,8 +560,7 @@
   // --- Song rows that stay on the page (playlists, albums, artist pages, search) ---
   // A row that will be skipped looks like YouTube Music's own unavailable rows: dimmed, its
   // thumbnail swapped for a grey disc, with the skip glyph where YouTube Music puts "!"
-  // (Wai, 2026-11-13; checked live: the row at opacity 0.6, a 24 px #aaa disc centred in
-  // the 48 px thumbnail slot). Dimmed by greying its text, not by opacity, since 2026-11-20: a
+  // (2026-11-13; checked live: the row at opacity 0.6, a 24 px #aaa disc centred in the 48 px thumbnail slot). Dimmed by greying its text, not by opacity, since 2026-11-20: a
   // user on Chrome on an Intel Mac saw the page below a dimmed row turn white and lose its text,
   // the kind of drawing glitch a semi-transparent layer can set off there.
   const DIM_TEXT = '#7a7a7a';

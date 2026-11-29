@@ -23,8 +23,8 @@ const MAP = { ok: true, points: [[0, 0], [60, 60], [90, 95], [100, 100]] };
 const build = (rows, o = {}) => JSON.parse(buildList(rows, { now: NOW, calibrated: false, mapping: null, ...o }));
 
 await run([
-  // Wai, 2026-11-18 (on publishing only AI verdicts): the public list was a dated record
-  // of every artist from her queues; made-by-people and unsure verdicts stay on the droplet.
+  // 2026-11-18: only AI verdicts are published: the public list was a dated record
+  // of every artist from the queues; made-by-people and unsure verdicts stay on the droplet.
   ['only AI verdicts are published; made-by-people and unsure ones stay private', () => {
     const l = build([v({ name: 'Bot' }), v({ name: 'Person', verdict: 'human', confidence: 98 }), v({ name: 'Maybe', verdict: 'unsure', confidence: 40 })]);
     return (l.artists.length === 1 && l.artists[0].name === 'Bot') || JSON.stringify(l.artists);

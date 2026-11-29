@@ -1,4 +1,4 @@
-// Contract check for Task 6a (page adapter: player and queue). Run from the repo root:
+// Specification test (page adapter: player and queue). Run from the repo root:
 //   node tests/contract-ytm-player.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');
 const { el, makeDocument } = await import(process.cwd() + '/tests/dom.mjs');
@@ -118,7 +118,7 @@ await t('new layout: the button sits right of Repeat and looks like it', () => {
     && repeatBtn.querySelector('svg path').getAttribute('d') === 'M1 1h22v22H1Z')
     || J({ last: kids[kids.length - 1].id, boxClass: box.className, btnClass: btn.className });
 });
-// 2026-11-19, the skip button was not aligned: live, the repeat icon was not
+// 2026-11-19: Live, the repeat icon was not
 // drawn yet when the button was copied: our icon went beside the empty icon holder, not into it.
 await t('new layout, repeat icon not drawn yet: our icon goes into the empty icon holder', () => {
   const doc = makeDocument(player('new', { clicks: {} }));

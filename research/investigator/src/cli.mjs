@@ -2,12 +2,12 @@
 //   status | resume | recheck <key> | recheck-status | calibrate-run [--model opus|sonnet] [--seed N] | calibrate | accept-calibration
 //   checklist-run --ai <path> --people <path> [--model opus|sonnet] | checklist-report [--model opus|sonnet]
 //   shlabs-run --ai <path> --people <path> [--max N] | shlabs-report  (SH Labs accuracy; key from SHLABS_API_KEY)
-// `checklist-run` is the evidence-weights experiment (Wai, 2026-11-18): Claude fills in the
+// `checklist-run` is the evidence-weights experiment (2026-11-18): Claude fills in the
 // checklist for labelled artists, resumably; `checklist-report` prints what each sign is worth.
 // `calibrate-run` investigates the calibration sample (50 Soul Over AI artists, up to 50 known
 // people from 2020 on) one at a time, resumably; its rows never publish.
 // `calibrate` only fits and reports; it never runs Claude. `accept-calibration` is the only
-// thing that stores a mapping as accepted and sets calibrated: true (Wai decides, not the code).
+// thing that stores a mapping as accepted and sets calibrated: true.
 import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fitMapping, report } from './calibrate.mjs';

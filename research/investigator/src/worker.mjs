@@ -1,11 +1,11 @@
 // The worker: one artist from the queue to a stored verdict. Cheap pass first, then one
 // locked-down `claude -p`, then the decision rule (decide() is the final word), then the
 // calibration mapping. Unsure means play: any failure leaves no verdict rather than a wrong one.
-// Layered decision (Wai, 2026-11-18): cheap pass -> stored verdict -> AI list -> SH Labs -> Claude.
+// Layered decision (2026-11-18): cheap pass -> stored verdict -> AI list -> SH Labs -> Claude.
 // SH Labs alone gives AI at 90: below Optimal's 94, so Optimal never skips on SH Labs alone;
 // Aggressive (80) does. On 216 people from MusicBrainz, 2 scored 85+ on both songs (one a
 // Taipei singer-songwriter the checklist rates unsure), so SH Labs alone must not reach Optimal
-// (2026-11-20; it was 94, equal to the new Optimal).
+// (2026-11-20; the cap was 94, equal to Optimal).
 const SHLABS_AI_CONFIDENCE = 90;
 import { decide, mayPass94 } from './answer.mjs';
 import { applyMapping } from './calibrate.mjs';
@@ -105,8 +105,7 @@ export function createWorker({ store, queue, cheapPass, investigate, shlabs, sch
         if (had) store.markRecheckTried(had.id, today);
       } catch { /* the attempt is not recorded; the artist may come round again sooner */ }
 
-      // Spotify's own "AI Persona" label, read by a logged-in copy of the extension (Wai,
-      // 2026-11-25): the first layer, ahead of everything and over an older verdict. Signal M1 is
+      // Spotify's own "AI Persona" label, read by a logged-in copy of the extension (2026-11-25): the first layer, ahead of everything and over an older verdict. Signal M1 is
       // the checklist's "Spotify shows an AI Persona badge". It is rechecked monthly like any verdict; a server-side recheck cannot see the tag, so the other layers decide.
       if (artist.spotifyAiLabel === true && artist.spotifyId) {
         save(artist, null, {
@@ -161,7 +160,7 @@ export function createWorker({ store, queue, cheapPass, investigate, shlabs, sch
 
       // Fakeprint layer: our own audio detector. Two 30-second Deezer previews are scored with
       // our model; both at 0.8 or more settles the artist as AI at 90 without asking SH Labs or
-      // Claude (Wai, 2026-11-22: build our own detector first).
+      // Claude (2026-11-22).
       if (fakeprintLayer) {
         try {
           const probs = await fakeprintLayer.scoreArtist(artist);
@@ -241,8 +240,8 @@ export function createWorker({ store, queue, cheapPass, investigate, shlabs, sch
         } catch { /* ISRC link or SH Labs failed; fall through to Claude */ }
       }
 
-      // Scoring (Wai, 2026-11-18): Claude fills in the evidence checklist and score.mjs decides.
-      // Off until Wai approves the weights going live (HM_SCORING=on).
+      // Scoring (2026-11-18): Claude fills in the evidence checklist and score.mjs decides.
+      // Off until the weights are approved the weights going live (HM_SCORING=on).
       const res = scoring ? await investigate(artist, {}, { mode: 'checklist' }) : await investigate(artist, {});
       if (!res || res.ok !== true || (scoring && !res.checklist)) {
         const kind = res && res.kind;

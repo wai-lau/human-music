@@ -1,4 +1,4 @@
-// Contract check for Task 5 (settings, log, lookahead). Run from the repo root:
+// Specification test (settings, log, lookahead). Run from the repo root:
 //   node tests/contract-core.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');
 const { settings, log, lookahead } = load(['src/core/text.js', 'src/core/store.js', 'src/core/lists.js', 'src/core/settings.js', 'src/core/log.js', 'src/core/lookahead.js']).HM;
@@ -13,7 +13,7 @@ eq('DEFAULTS', settings.DEFAULTS, D);
 eq('sanitize {}', settings.sanitize({}), D);
 eq('sanitize null', settings.sanitize(null), D);
 t('sanitize returns a copy', () => settings.sanitize({}) !== settings.DEFAULTS || 'same object');
-eq('lookahead clamp', [99, -1, '4', 4.7, 'x', NaN, null, '', ' 5 ', Infinity].map(v => settings.sanitize({ lookahead: v }).lookahead), [25, 0, 4, 4, 10, 10, 10, 10, 5, 10]); // default 10, cap 25 (Wai, 2026-11-23)
+eq('lookahead clamp', [99, -1, '4', 4.7, 'x', NaN, null, '', ' 5 ', Infinity].map(v => settings.sanitize({ lookahead: v }).lookahead), [25, 0, 4, 4, 10, 10, 10, 10, 5, 10]); // default 10, cap 25 (2026-11-23)
 eq('refresh', [settings.sanitize({ refresh: 'hourly' }).refresh, settings.sanitize({ refresh: 'weekly' }).refresh], ['daily', 'weekly']);
 eq('booleans', settings.sanitize({ autoSkip: false, paused: true, autoDislike: 'yes' }), { ...D, autoSkip: false, paused: true, mode: 'off' });
 eq('unknown keys dropped', Object.keys(settings.sanitize({ bogus: 1 })).sort(), Object.keys(D).sort());

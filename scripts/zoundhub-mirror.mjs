@@ -1,4 +1,4 @@
-// The Zoundhub mirror (2026-11-18: a daily mirror on GitHub). Zoundhub's site doesn't
+// The Zoundhub mirror (2026-11-18). Zoundhub's site doesn't
 // let other sites read its data file, and the extension may only reach YouTube Music and Spotify,
 // so a scheduled GitHub Action in wai-lau/human-music-verdicts runs this once a day and publishes
 // the result next to verdicts.json, where every copy can read it like any list.

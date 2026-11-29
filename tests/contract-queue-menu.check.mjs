@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, finding 2): queue removal must never press
+// Specification test (review 2026-11-17, page side, finding 2): queue removal must never press
 // "Remove from queue" in a menu that belongs to another row. With a menu already open (the
 // person is about to pick "Play next" on a person's song), removal does nothing and returns
 // false; a later pass tries again. Both sites draw the clicked row's menu a moment after the

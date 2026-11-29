@@ -124,7 +124,7 @@
       }
     }
 
-    // Spotify's "AI Persona" tag (dev copy, investigator layer; Wai, 2026-11-25): each tagged artist
+    // Spotify's "AI Persona" tag (dev copy, investigator layer, 2026-11-25): each tagged artist
     // with its Spotify artist ID is reported with spotifyAiLabel, even though the label list already
     // knows it, so the investigator can record the verdict. Once per artist per page; the worker
     // keeps it to once a day. An artist without an ID is not reported.
@@ -755,8 +755,8 @@
           if (sent && typeof sent.catch === 'function') sent.catch(() => {});
         } catch (e) { /* cut off */ }
       },
-      // Unknown artists go to the worker, which sends them to the investigator only from Wai's
-      // development copy with her key; every other copy drops them (investigate is off there).
+      // Unknown artists go to the worker, which sends them to the investigator only from the
+      // development copy with its key; every other copy drops them (investigate is off there).
       onUnknown: items => {
         try {
           const sent = chrome.runtime.sendMessage({ type: 'hm-investigate', items });

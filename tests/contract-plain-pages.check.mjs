@@ -1,4 +1,4 @@
-// Contract check (2026-11-21).
+// Specification test (2026-11-21).
 // One setting, plainPages (default false), shown in the popup's Behaviour tab as a switch with
 // id "plain-pages", leaves the music pages looking untouched: no Block artist button on the player
 // and no greyed-out rows with the skip glyph. Everything else keeps working: listed songs are still

@@ -1,4 +1,4 @@
-// Contract: monthly rechecks of the investigator's passes (2026-11-20).
+// Specification test: monthly rechecks of the investigator's passes (2026-11-20).
 // Then: the month is a guess, so rechecks use only spare
 // capacity, and the age is a setting.
 // A pass is a verdict that lets the song play: 'human' or 'unsure'. When one is HM_RECHECK_DAYS old

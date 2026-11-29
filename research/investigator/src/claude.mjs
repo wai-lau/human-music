@@ -25,7 +25,7 @@ export const SYSTEM_PROMPT = [
   'Answer unsure when the evidence is thin. Wrongly calling a real person AI is the worst mistake, so unsure is always safe.',
 ].join('\n');
 
-// The checklist mode (Wai, 2026-11-18: scoring from a checklist of signs): the same role and
+// The checklist mode (2026-11-18): the same role and
 // untrusted-data rules, then the checklist instead of a verdict. src/score.mjs adds the points.
 export const CHECKLIST_SYSTEM_PROMPT = [
   'You gather evidence about whether a music artist is AI-generated or made by people. You have web search and web page fetch, nothing else.',
@@ -41,7 +41,7 @@ const MODES = {
 };
 const modeOf = (m) => MODES[m] || MODES.verdict;
 
-// Investigations run on Wai's subscription with Opus, named so an account default change can't
+// Investigations run on the operator's subscription with Opus, named so an account default change can't
 // switch it (2026-11-17); Sonnet only for
 // comparison runs. Anything else falls back to Opus.
 export const MODELS = ['opus', 'sonnet'];

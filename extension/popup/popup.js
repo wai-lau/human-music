@@ -388,7 +388,7 @@
 
   const MODE_NAMES = { off: 'No filtering', lists: 'List only', optimal: 'Optimal', aggressive: 'Aggressive' };
   // The header line under the name: what each level blocks and how often it may skip a person
-  // (2026-11-24; updated as the slider moves).
+  // (2026-11-24).
   const MODE_LINES = {
     off: 'Nothing skipped. AI-generated songs play.',
     lists: 'Listed artists only. Almost never skips people.',
@@ -494,7 +494,7 @@
 
   // --- Log tab --------------------------------------------------------------------------
 
-  // Three sections (Wai, 2026-11-15): Blocked, Actions, Errors; grouped by artist so the
+  // Three sections (2026-11-15): Blocked, Actions, Errors; grouped by artist so the
   // artist, the reason and "Always play" each show once.
   const SECTION_HINTS = {
     blocks: 'Kept from playing: taken out of the queue or hidden on a page.',

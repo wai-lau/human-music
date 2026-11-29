@@ -32,7 +32,7 @@ await run([
     return (a && a.name === 'Old') || JSON.stringify(a);
   }],
   // Review 2026-11-17 (service, finding 3): nothing ever resumed a paused queue. A usage-limit
-  // pause lifts itself after an hour; a login pause waits for Wai (the CLI's resume).
+  // pause lifts itself after an hour; a login pause waits for the operator (the CLI's resume).
   ['a limit pause lifts after an hour; a login pause never lifts by itself', () => {
     const { q, c } = setup();
     q.enqueue([art('A')]);

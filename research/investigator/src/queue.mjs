@@ -82,7 +82,7 @@ export function createQueue({ store, now, cap, recheckDays = 30 }) {
         q.oldDays.run(day);
         for (const a of artists) {
           const keys = artistKeys(a);
-          // Spotify's AI label (Wai, 2026-11-25) goes ahead of a standing verdict, once a day per
+          // Spotify's AI label (2026-11-25) goes ahead of a standing verdict, once a day per
           // artist, and does not count against the day's cap (the worker settles it with no
           // Claude run). Already labelled: known. Already queued: the flag joins the queued row.
           if (a.spotifyAiLabel === true) {
@@ -173,7 +173,7 @@ export function createQueue({ store, now, cap, recheckDays = 30 }) {
     },
 
     // A usage-limit pause lifts itself an hour after it began (the next run tells whether the
-    // limit has passed); a login pause waits for Wai's `resume` (review 2026-11-17).
+    // limit has passed); a login pause waits for the operator's `resume` (review 2026-11-17).
     resumeIfDue() {
       const reason = store.getState('queue.paused');
       if (typeof reason !== 'string' || !reason.startsWith('limit')) return false;

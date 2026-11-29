@@ -1,6 +1,6 @@
 # Fakeprint detector: first results (2026-11-22)
 
-Our own audio detector (design: docs/superpowers/specs/2026-11-22-fakeprint-design.md), written from
+Our own audio detector (design: docs/design/2026-11-22-fakeprint-design.md), written from
 the ISMIR 2025 paper's description. Data: two 30-second Deezer previews per artist; only the
 fakeprints are kept. Five folds split by artist; an artist's score is the lower of its two songs.
 
@@ -37,7 +37,7 @@ Model: research/fakeprint/model.json (weights, intercept, feature scaling).
 
 ## Held-out check: AI artists Deezer didn't flag (2026-11-23)
 
-A side agent noted that the AI sample leans on Deezer's own labels (Zoundhub keeps artists Deezer
+It was noted that the AI sample leans on Deezer's own labels (Zoundhub keeps artists Deezer
 tags AI), so the catch rate could be inflated. Check: Soul Over AI artists that are not on Zoundhub
 and were never in training, scored with the saved model. 58 of the 324 could be scored (the rest had
 no exact Deezer match or no previews).

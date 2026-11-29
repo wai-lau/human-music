@@ -1,4 +1,4 @@
-// Contract: SH Labs' own percentage counts (2026-11-20). For both SH Labs paths in src/worker.mjs (Spotify track IDs with
+// Specification test: SH Labs' own percentage counts (2026-11-20). For both SH Labs paths in src/worker.mjs (Spotify track IDs with
 // shlabs.scoreTracks, and ISRCs with shlabs.scoreIsrcs), the songs are scored ONE AT A TIME:
 //   1. Score the first song. Under 8: made by people, confidence 95, model 'shlabs', signals ['P16'];
 //      the second song is never scored, and the day's request count goes up by 1.

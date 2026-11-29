@@ -127,7 +127,7 @@
       name: listName,
       url: url,
       enabled: true,
-      // A new list acts at once; it can be switched off in its row (2026-11-19; it started in Watch only before).
+      // A new list acts at once; it can be switched off in its row (2026-11-19).
       mode: 'act',
       builtIn: false,
       lastRefresh: null,

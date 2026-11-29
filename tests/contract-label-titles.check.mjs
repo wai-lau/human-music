@@ -1,5 +1,4 @@
-// Contract: Spotify-labelled verdicts match by name AND a known song on YouTube Music (Wai,
-// 2026-11-25, "A"). Run from the repo root: node tests/contract-label-titles.check.mjs
+// Specification test: Spotify-labelled verdicts match by name AND a known song on YouTube Music (2026-11-25). Run from the repo root: node tests/contract-label-titles.check.mjs
 //   Published entry: { labelName, verdict: 'ai', confidence, checked, spotifyId, titles: [...] } with
 //     NO plain `name` (older copies drop such an entry instead of matching its name).
 //   lists.js parseFilterList: keeps such an entry as { name: labelName, spotifyId, titles, verdict, confidence }.

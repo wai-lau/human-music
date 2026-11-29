@@ -9,13 +9,13 @@
     const nowFn = opts.now;
     const timeoutMs = typeof opts.timeoutMs === 'number' ? opts.timeoutMs : 15000;
     const maxBytes = typeof opts.maxBytes === 'number' ? opts.maxBytes : 5000000;
-    // Only Wai's development copy imports the shipped my-lists.json backup (security audit
-    // 2026-11-17): in a store copy it would carry her settings, list choices and lists to
+    // Only the development copy imports the shipped my-lists.json backup (security audit
+    // 2026-11-17): in a store copy it would carry the developer's settings, list choices and lists to
     // every friend. Unknown means no.
     const isDev = typeof opts.isDev === 'function' ? opts.isDev : async function () { return false; };
 
     // Well-known artists made by people: a list update that names one is switched off (held)
-    // (security hardening, Wai 2026-11-18). Loaded once per worker; a failed load means an
+    // (2026-11-18). Loaded once per worker; a failed load means an
     // empty guard list, never a blocked refresh.
     let wellKnownNames = [];
     let wellKnownIds = [];
@@ -77,8 +77,7 @@
       await updateMetas(function (metas) {
         if (metas) return undefined;
         // Every built-in list starts on. Soul Over AI was off for new installs from 2026-11-18
-        // (frozen since March 2026); decided 2026-11-19 instead of merging it with Zoundhub (keep two
-        // lists, Soul Over AI on): it still has 375 artists Zoundhub lacks and YouTube channel IDs.
+        // (frozen since March 2026); it stays a separate list from Zoundhub, on by default: it still has 375 artists Zoundhub lacks and YouTube channel IDs.
         return [{ ...globalThis.HM.lists.SOUL_OVER_AI }, { ...globalThis.HM.lists.HM_VERDICTS }, { ...globalThis.HM.lists.CEVVAL }, { ...globalThis.HM.lists.ZOUNDHUB }, { ...globalThis.HM.lists.SPOTIFY_AI_LABEL }];
       });
 
@@ -336,7 +335,7 @@ list = lists[HM.store.KEYS.filterLists][i];
             if (m.id !== id) return m;
             const next = { ...m, count: listData.artists.length, lastRefresh: refreshedAt, lastError: null, failures: 0, calibrated: listData.calibrated };
             // A held list is switched off, with the reason shown in its row and in the log
-            // (Wai, 2026-11-19: no Watch only; it was put in Watch only before).
+            // (2026-11-19: no Watch only; it was put in Watch only before).
             if (held) {
               next.enabled = false;
               next.mode = 'act';
@@ -660,7 +659,7 @@ list = lists[HM.store.KEYS.filterLists][i];
   }
   globalThis.HM.raiseLookahead = raiseLookahead;
 
-  // Fresh verdicts (investigator plan, Task 5): for 30 minutes after a send, each worker
+  // Fresh verdicts (investigator design): for 30 minutes after a send, each worker
   // start refreshes the verdict list when its copy is more than 5 minutes old, so new
   // verdicts arrive soon after the investigator writes them.
   function verdictsRefreshDue(investigator, filterLists, now) {
@@ -702,8 +701,8 @@ list = lists[HM.store.KEYS.filterLists][i];
       for (let i = 0; i < devCallbacks.length; i++) devCallbacks[i](value);
       devCallbacks = [];
     }
-    // An unpacked copy also needs the gitignored extension/dev-copy file, which only Wai's
-    // working copy has: friends who load the repo unpacked report 'development' too, and must
+    // An unpacked copy also needs the gitignored extension/dev-copy file, which only the
+    // development copy has: friends who load the repo unpacked report 'development' too, and must
     // not get the page aids or the investigator (security audit 2026-11-17). The packers build
     // from git, so a release never carries the file.
     function judgeInstall(info) {
@@ -839,7 +838,7 @@ list = lists[HM.store.KEYS.filterLists][i];
         return false;
       }
       // Unknown artists for the investigator. Only a development copy ever sends (2026-11-16),
-      // and only with the key she pasted into it. At most 20 a batch: the service refuses more.
+      // and only with the key pasted into it. At most 20 a batch: the service refuses more.
       if (msg && msg.type === 'hm-investigate' && Array.isArray(msg.items)) {
         waitDev(function (dev) {
           if (dev) globalThis.HM.investigator.send(msg.items.slice(0, 20)).catch(function () { /* recorded as lastError */ });

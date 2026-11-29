@@ -1,5 +1,4 @@
-// Contract: our own audio detector as an investigator layer (Wai, 2026-11-22/23: build our own
-// fakeprint detector, then "A": a layer before SH Labs). Research and numbers:
+// Specification test: our own audio detector as an investigator layer (2026-11-22). Research and numbers:
 // research/calibration/fakeprint-results.md; the Python reference: research/fakeprint/fakeprint.py.
 //
 // src/fakeprint.mjs (a port of research/fakeprint/fakeprint.py; read its docstring):

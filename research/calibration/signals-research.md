@@ -1,6 +1,6 @@
 # What the investigator should look for, and how much each sign counts
 
-Updated 2026-11-17. Research for Wai, not yet in code. Numbers marked
+Updated 2026-11-17. Research for the maintainer, not yet in code. Numbers marked
 *(est.)* are my reasoned estimates, not published figures; everything else
 carries a source link. Signal ids in `code` are the ones in
 `research/investigator/src/answer.mjs` today; ids in *italics* are proposals.
@@ -84,7 +84,7 @@ So from the 10% prior, an artist needs **+11.3 points** of evidence to reach
 ## 2. The starting prior
 
 The question: of the artists that reach the investigator (on no list, no
-release before 2020 found, heard in Wai's YouTube Music queue), what share
+release before 2020 found, heard in the maintainer's YouTube Music queue), what share
 are AI-generated? No source measures that population directly. Four anchors
 bracket it.
 
@@ -129,7 +129,7 @@ What moves the investigator's population away from these anchors:
 - **40%** (-1.8 points) when the previous song in the queue, or the radio's
   seed, is by an artist that is listed or judged AI-generated. That is the
   clustering figure above.
-- Both of Wai's first live cases, Forrest Rose and The Broken Radios, came
+- Both of the first live cases, Forrest Rose and The Broken Radios, came
   out AI, but two cases are an anecdote, not a measurement.
 - To measure the prior: after a few hundred investigations, count the share
   of confident verdicts that are AI and adjust (section 8).
@@ -411,7 +411,7 @@ Notes:
 | P13 | Human pace: fewer than 3 releases a year, months apart (*`normal_cadence`*) | Deezer API (cheap) | 16.9% of Deezer-flagged artists | about 50% *(est.)* | 0.35 (-5) | slow AI accounts exist |
 | P14 | Members with a documented life outside the project: other bands, orchestras, schools, earlier projects (*`member_history`*) | web search (medium) | about 2% *(est.)* | about 30% *(est.)* | 0.15 (-8) | a real person running an AI project |
 | P15 | Artist says no AI is used | bio, socials (cheap) | 30% of flagged submitters said so | common *(est.)* | 0.8 (-1) | denial is cheap |
-| P16 | SH Labs under 50 on two tracks (only if Wai allows this use) | SH Labs (expensive) | 3.3% of Deezer-flagged artists | about 70% *(est.)* | 0.2 (-7) | generators SH Labs can't hear; selection bias in the 3.3% |
+| P16 | SH Labs under 50 on two tracks (only if) | SH Labs (expensive) | 3.3% of Deezer-flagged artists | about 70% *(est.)* | 0.2 (-7) | generators SH Labs can't hear; selection bias in the 3.3% |
 
 Notes:
 
@@ -460,7 +460,7 @@ Notes:
 - **P16, low SH Labs scores.** SH Labs' terms forbid using a result as the
   only basis for a decision against a person (spec). Using a low score only
   to lower an AI verdict isn't a decision against a person, but that is
-  Wai's call; until then it stays comparison-only.
+  the maintainer's call; until then it stays comparison-only.
 
 ### 3.5 Traps (not signs, but the main ways to get a person wrong)
 
@@ -532,8 +532,7 @@ Guards (most already in `answer.mjs`):
 4. **Art never decides.** Group E can't be the only AI-side group above 0.
 5. **Strong people evidence is never AI.** Any single people sign of -10 or
    stronger caps the verdict at 59 (unsure, so the song plays in every mode)
-   unless S2 (own disclosure) is present. S3 and S4 stay absolute. (2026-11-20:
-   it was a cap of 94, written when Optimal was 95; once
+   unless S2 (own disclosure) is present. S3 and S4 stay absolute. (2026-11-20: it was a cap of 94, written when Optimal was 95; once
    Optimal moved to 94 on 2026-11-19, these artists were skipped by default.)
    This replaces today's "-20 per contradicting source", which is too
    strong for a weak contradiction (a denial) and about right for a strong
@@ -541,7 +540,7 @@ Guards (most already in `answer.mjs`):
 6. **Faceless genres** (lofi, chillhop, ambient, sleep, meditation, study,
    café jazz and bossa, playlist piano): halve the points of groups C and
    D, and give an AI verdict of 60 or more only with a sign from group A or
-   B. *(Recommended; a policy choice for Wai.)*
+   B. *(Recommended; a policy choice for)*
 7. **Verdicts:** `ai` when P(AI) is 60% or more (capped as above), `human`
    when it is 5% or less, `unsure` otherwise.
 
@@ -662,7 +661,7 @@ proposes; code commits" already works for the caps.
   They also supplied most of the AI-side numbers above. They lean toward
   artists people noticed, which is the population the investigator meets.
 - **Measure the prior.** Once a few hundred verdicts exist, the share that
-  are `ai` with a strong sign gives a floor; Wai labelling a random 30 gives
+  are `ai` with a strong sign gives a floor; the maintainer labelling a random 30 gives
   a rough figure.
 
 ## 9. Confidence in these numbers

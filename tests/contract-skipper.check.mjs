@@ -1,4 +1,4 @@
-// Contract check for the skipper. Run from the repo root:
+// Specification test for the skipper. Run from the repo root:
 //   node tests/contract-skipper.check.mjs   (tests/contracts.test.mjs runs them all)
 // Next is YouTube Music's shortcut key first (2026-11-12); the button only if the same song is plainly still playing 750 ms later;
 // the seek to the end at 1500 ms; give up at 10 s.

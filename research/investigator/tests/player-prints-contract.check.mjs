@@ -1,5 +1,4 @@
-// Contract: audio fingerprints from Wai's own copy (Wai, 2026-11-23: only her dev copy sends
-// fingerprints of songs it plays and AI songs it skips, to train the audio model; no audio is sent).
+// Specification test: audio fingerprints from the development copy (2026-11-23).
 //
 // POST /api/fingerprint, behind the same key check as every route (checked before the body is read).
 //   Body: { title: string 1-300, artistLine: string 1-300, label: 'ai' | 'played',

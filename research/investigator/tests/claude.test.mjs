@@ -45,7 +45,7 @@ const env = { PATH: '/bin', HOME: '/h', CLAUDE_CODE_OAUTH_TOKEN: 'tok', HM_KEY_H
 const go = (spawn, o = {}) => investigate(a, {}, { spawn, env, ...o });
 
 await run([
-  // Wai, 2026-11-18: scoring from a checklist of signs. The checklist mode asks for every sign
+  // 2026-11-18: scoring from a checklist of signs. The checklist mode asks for every sign
   // with the strict checklist schema and returns the checked checklist; the verdict mode is unchanged.
   ['checklist mode: its own schema and prompt, the same locked-down tools', () => {
     const v = buildArgv('opus');
@@ -138,7 +138,7 @@ await run([
   ['another non-zero exit is an error', async () => { const r = await go(fakeSpawn('', { code: 2, stderr: 'boom' })); return r.ok === false && r.kind === 'error'; }],
   ['a spawn that throws is an error', async () => (await go(() => { throw new Error('ENOENT'); })).kind === 'error'],
   // Review 2026-11-17: claude missing from the PATH failed every artist in seconds. That is a
-  // setup problem, not the artist's: it pauses the queue until Wai fixes it.
+  // setup problem, not the artist's: it pauses the queue until the operator fixes it.
   ['claude missing (spawn ENOENT) or not runnable (EACCES) is a setup problem', async () => {
     const missing = (code) => () => {
       const child = new EventEmitter();

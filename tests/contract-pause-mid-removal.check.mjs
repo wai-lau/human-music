@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, finding 9): the queue removal loop checked
+// Specification test (review 2026-11-17, page side, finding 9): the queue removal loop checked
 // "paused" only when it started, so a person who switched to "No filtering" while it ran
 // still lost every listed row after the first. A change to No filtering stops it before the
 // next removal.

@@ -1,5 +1,5 @@
-// Contract check for the investigator plan, Task 1 (filtering mode in settings). Run from the repo root:
-//   node tests/wip-contract-mode.check.mjs
+// Specification test for the investigator design (filtering mode in settings). Run from the repo root:
+//   node tests/contract-mode.check.mjs
 // 2026-11-15: modes are no filtering / list-only / optimal (searches and blocks 95% confidence AI music) /
 // aggressive (blocks 60%+ confidence). Then 2026-11-19, after the 628-artist experiment: optimal
 // moved to 94, aggressive to 80.

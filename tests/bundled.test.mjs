@@ -7,7 +7,7 @@ import { fakeStorage } from './fakes.mjs';
 
 const ext = p => readFileSync(new URL('../extension/' + p, import.meta.url), 'utf8');
 
-// dev: Wai's development copy (the only one that imports the shipped my-lists.json backup).
+// dev: the development copy (the only one that imports the shipped my-lists.json backup).
 function refresher(initial, files, { remote = null, dev = true } = {}) {
   let ctx;
   const runFile = f => runInContext(ext('src/' + f), ctx);
@@ -35,8 +35,8 @@ const U = o => ({ artists: [], songs: [], keywords: [], neverSkip: [], ...o });
 const snapshot = JSON.stringify({ name: 'snap', artists: [{ name: 'Snap One' }, { name: 'Snap Two' }] });
 
 run([
-  // Security audit 2026-11-17, finding 3: the shipped my-lists.json is Wai's backup; a store
-  // copy must never import it (her settings would turn on auto-dislike for every friend).
+  // Security audit 2026-11-17, finding 3: the shipped my-lists.json is the developer's backup; a store
+  // copy must never import it (its settings would turn on auto-dislike for every friend).
   ['a store copy never imports the shipped backup (user, settings or list choices)', async () => {
     const before = { 'hm.user': U({ artists: ['Mine'] }), 'hm.settings': { lookahead: 3, autoDislike: false } };
     const { r, storage } = refresher(before, { 'lists/index.json': index, 'lists/my-lists.json': JSON.stringify({ format: 'human-music-backup', version: 1, user: U({ artists: ['Wai Act'] }), settings: { lookahead: 9, autoDislike: true, mode: 'aggressive' }, filterLists: [] }), 'lists/soa.json': snapshot }, { dev: false });
@@ -107,7 +107,7 @@ run([
         { id: 'mine', name: 'Mine', url: 'https://example.org/l.json', enabled: true, mode: 'act' },
         { id: 'plain', name: 'Plain', url: 'http://example.org/l.json', enabled: true, mode: 'act' }] });
     return (JSON.stringify(out.user.artists) === '["A","B"]' && out.settings.lookahead === 7 && out.settings.paused === false
-      // No Watch only any more (Wai, 2026-11-19): a backup's Watch only list comes in off, mode act.
+      // No Watch only any more (2026-11-19): a backup's Watch only list comes in off, mode act.
       && out.filterLists[0].enabled === false && out.filterLists[0].mode === 'act'
       && out.filterLists.length === 2 && out.filterLists[1].id === 'mine' && out.filterLists[1].enabled === false) || JSON.stringify(out);
   }],

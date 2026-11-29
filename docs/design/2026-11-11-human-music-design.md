@@ -1,7 +1,7 @@
 # Human Music: design
 
-Status: working design. Everything marked **(Claude's call)** is an
-assumption that Wai has not reviewed yet.
+Status: working design. Everything marked **(design assumption)** is an
+assumption that has not been reviewed yet.
 
 2026-11-17 note: where the text below differs from the code, the code wins. The
 Pause switch became the four-stop filtering-mode slider (see the investigator
@@ -34,7 +34,7 @@ to music made by people. Songs by AI artists are taken out of the queue
 before they play, or skipped if one plays anyway. It is not a campaign
 against AI music, and nothing it says calls AI music bad.
 
-It replaces Wai's use of an existing extension (YTM AI Artist & Song
+It replaces the maintainer's use of an existing extension (YTM AI Artist & Song
 Blocker) that has no license, so its code can't be reused or published.
 Human Music is written from scratch and released under MIT.
 
@@ -43,7 +43,7 @@ Human Music is written from scratch and released under MIT.
 | Part | What it is | Ships in the extension? |
 |---|---|---|
 | Extension | Filters YouTube Music against lists | yes (the `extension/` folder is the whole package) |
-| Research tool | Wai runs it to find new AI artists | no, it lives in `research/` |
+| Research tool | The maintainer runs it to find new AI artists | no, it lives in `research/` |
 
 The research tool is a separate part that the maintainer runs. It stays in
 the repo but is not bundled into the extension. Its discoveries go into a
@@ -54,7 +54,7 @@ which the extension subscribes to like any other filter list.
 
 ```mermaid
 flowchart LR
-    R[Research tool<br/>run by Wai] --> P[Public list repo<br/>others contribute]
+    R[Research tool<br/>run by the maintainer] --> P[Public list repo<br/>others contribute]
     S[Soul Over AI list] --> E[Extension]
     P --> E
     U[Your own lists] --> E
@@ -66,7 +66,7 @@ flowchart LR
 1. Take songs by listed artists out of the queue before they play
    (lookahead), and skip any that play anyway, moving on exactly one song.
 2. Filter lists you can switch on and off one by one: Soul Over AI first,
-   later Wai's public list and others.
+   later the maintainer's public list and others.
 3. Your own lists of artists, songs and keywords, from the popup and from
    buttons on the player.
 4. Hide songs, albums, playlists and artists by listed artists on the home
@@ -74,7 +74,7 @@ flowchart LR
    on the front page and in results are hidden automatically.
 5. A clear log of every song taken out or skipped, with the list that
    caused it.
-6. Import a backup exported from the old extension, so Wai keeps her lists.
+6. Import a backup exported from the old extension, so existing lists are kept.
 7. Later: the research tool, and more community lists.
 
 ## Non-goals
@@ -84,15 +84,15 @@ flowchart LR
   the research tool's job).
 - Searching lists in the popup. Users can export their
   blocklists if they want to search them.
-- On-screen notices while listening (Wai chose a quiet log).
+- On-screen notices while listening.
 - Firefox, for now.
-- Publishing to the Chrome Web Store. Wai's call later; the code should be
+- Publishing to the Chrome Web Store. A later decision; the code should be
   ready for it (license, credits, icons, no borrowed code).
 
 ## Anti-goals (failure even if it works)
 
 - **Skipping or removing a real person's music.** It cuts off the human
-  connection the tool exists for. Wai: a real indie artist being skipped is
+  connection the tool exists for. A real indie artist being skipped is
   worse than an AI artist slipping through. Unsure means play.
 - **Judgmental wording.** Never "slop", "fake", "garbage", "fight AI". Use
   "made by people" and "AI-generated". The log reads as information:
@@ -100,7 +100,7 @@ flowchart LR
 - **Breaking playback.** Any failure (slow network, missing list, page
   change) means the song plays.
 - **Copying the old extension.** No code, icons or text from it. Its
-  observable behavior is described here; builders don't need its source.
+  observable behavior is described here; implementers don't need its source.
 
 ## How the extension behaves
 
@@ -135,7 +135,7 @@ flowchart TD
   are the credits and nothing is split. In a plain text line, the line is split
   only at "feat.", "ft.", "featuring" and " x ", and into comma or "&" parts only
   when a part has two or more words ("Tyler, The Creator" gives "the creator",
-  never "tyler"; "Earth, Wind & Fire" stays whole). **(Claude's call:** the
+  never "tyler"; "Earth, Wind & Fire" stays whole). **(design assumption:** the
   old extension matched artist names anywhere in title plus artist, so a
   list entry like "After Midnight" skipped every song with that title, a
   direct hit on the first anti-goal.)
@@ -154,15 +154,15 @@ flowchart TD
   name; channel IDs help only for the playing song, if its artist line
   links to the channel (to check live).
 - A filter list switched to **watch mode** logs its matches but never
-  removes or skips. **(Claude's call:** lets you try a new list safely.)
+  removes or skips. **(design assumption:** lets you try a new list safely.)
 
 ### Lookahead
 
-Wai confirmed: check the next N songs in the queue against the lists and
+Check the next N songs in the queue against the lists and
 take matches out of the queue before they play, so no skip is heard.
 
 - N is the "lookahead distance" setting. Default 10, range 0 to 25; 0 turns
-  lookahead off (2026-11-23: default 10, with a higher cap).
+  lookahead off (2026-11-23).
 - Runs when a song starts and when the queue changes.
 - Removing uses the queue row's own menu ("Remove from queue"). Finding that
   menu item without depending on English text, and doing it without the
@@ -174,7 +174,7 @@ take matches out of the queue before they play, so no skip is heard.
 Auto-skip covers songs lookahead missed: the first song you start, songs
 added at the last moment, lookahead set to 0. On by default; when off, a
 match that is already playing plays and goes in the log as seen.
-**(Claude's call)**
+**(design assumption)**
 
 Moving on exactly one song is the hard part; these rules come from bugs
 found in the old extension on 2026-11-11.
@@ -230,7 +230,7 @@ Like an ad blocker, Human Music hides matching items so they never show.
 
 - **Where:** the home page (`/`), Explore (`/explore`) and search results
   (`/search`). Album, playlist and artist pages are left alone: you went
-  there on purpose. **(Claude's call)** The queue and the player are never
+  there on purpose. **(design assumption)** The queue and the player are never
   touched by hiding (lookahead and auto-skip handle them).
 - **What:** song rows, album/single/EP cards, playlist cards, artist cards and
   the top search result card.
@@ -246,14 +246,14 @@ Like an ad blocker, Human Music hides matching items so they never show.
   (2026-11-24 hardening) Any card or row that names several artists is a
   mix, linked or plain text, on both sites, and every artist in it must be
   listed. A text line whose whole is itself a listed act ("Earth, Wind &
-  Fire") hides as that act. **(Claude's call)** Watch-mode lists never hide.
+  Fire") hides as that act. **(design assumption)** Watch-mode lists never hide.
 - **Undo:** pausing Human Music or switching hiding off shows everything
   again at once.
 - **Log:** a hidden item gets one log line ("Hidden on page"), at most once
   a day per item, so a wrongly hidden person can be found and put on Never
-  skip. **(Claude's call)**
+  skip. **(design assumption)**
 
-### Marked rows (Wai, 2026-11-13)
+### Marked rows (2026-11-13)
 
 In search results and playlists, wherever the song can still be seen, it
 looks like YouTube Music's own unavailable rows, with the skip symbol instead
@@ -276,7 +276,7 @@ of the exclamation mark.
   Log ("Wrong: never skip this artist"); the row comes back at once.
 - Rows without their artist on them (some album pages) stay as they are.
 
-### The toolbar count (Wai, 2026-11-13)
+### The toolbar count (2026-11-13)
 
 Like a password manager's toolbar count, the Human Music icon
 shows, for each music tab, how many songs were skipped or removed from the
@@ -284,19 +284,19 @@ queue there since the tab was opened (grey badge, white text, nothing at 0).
 
 ## Popup
 
-Three tabs (Wai's layout). Log comes first and the popup opens on it (2026-11-13).
+Three tabs. Log comes first and the popup opens on it (2026-11-13).
 
 ### 1. Lists
 
 - **Filter lists**, one row each: name, artist count, last refresh, on/off
   toggle, watch-mode toggle, "Refresh now". Soul Over AI is built in.
-  "Add list by URL" adds another (for Wai's future public list); Chrome asks
-  the user to allow that host. **(Claude's call)** A new list starts in
+  "Add list by URL" adds another (for); Chrome asks
+  the user to allow that host. **(design assumption)** A new list starts in
   Watch only, so its matches show in the log before it acts; "Act at once"
-  next to the button skips that step (Wai, 2026-11-13: Watch only first,
+  next to the button skips that step (2026-11-13: Watch only first,
   with the option to act at once).
 - **Refresh frequency**, one setting for all lists: every 6 h, 12 h, daily
-  (default), weekly, or manual. **(Claude's call)** A failed refresh keeps
+  (default), weekly, or manual. **(design assumption)** A failed refresh keeps
   the last good copy.
 - **Your lists**: Artists, Songs, Keywords, Never skip. Add and remove; no
   search.
@@ -328,13 +328,14 @@ Three tabs (Wai's layout). Log comes first and the popup opens on it (2026-11-13
 | Player buttons | on |
 | Pause Human Music | off (one switch stops everything) |
 
-Player buttons and Pause are **Claude's calls**; hiding is Wai's.
+Player buttons and Pause are design assumptions.
 
 ### 3. Log
 
 A clear log of every song that was skipped, with details and source list.
 
-- Three sections (2026-11-15),
+- Three sections (2026-11-15: blocks are things that were "adblocked",
+  actions are taken on behalf of the user (skip, dislike), and errors),
   switched at the top with a count each:
   - **Blocked**: kept from playing (removed from the queue, hidden on a page).
   - **Actions**: done while a song played (skipped, disliked; "Would skip"
@@ -360,7 +361,7 @@ A clear log of every song that was skipped, with details and source list.
 - The header says what happened today ("3 skipped · 2 removed today", or
   "Paused") and holds the Pause switch.
 - Keeps the last 1000 entries; "Clear log" and "Export log" (one full line
-  per entry). **(Claude's call)** (2026-11-24 hardening) The store copy keeps
+  per entry). **(design assumption)** (2026-11-24 hardening) The store copy keeps
   at most 20,000 entries and about 3 MB; the oldest go first, so a long log
   can't fill the 10 MB the lists share.
 
@@ -400,13 +401,13 @@ without notice, so selectors belong in one place in the code.
   started from search, the up-next rows YouTube Music adds itself (its radio)
   carry no `ytmusic-menu-renderer` until the queue panel is drawn, and
   hovering does not create one. A right-click on the row (a `contextmenu`
-  event) opens the same menu, "Remove from queue" included (Wai's pointer).
+  event) opens the same menu, "Remove from queue" included.
   `removeQueueRow` clicks the row's menu button when there is one and
   dispatches `contextmenu` otherwise; live, a radio row was removed 1.4 s
   after the queue filled.
 - **Next in a Claude test tab (checked live 2026-11-12).** There, Next (a
   real click too, on any song) unloads the video and leaves the player
-  stuck, so skipping can only be checked in Wai's own window.
+  stuck, so skipping can only be checked in a real browser window.
 - **Channel IDs.** The playing song's artist links have no `href`, and queue
   rows have no links, so the player and queue match by name only. Search and
   home items do link artists (`channel/UC…`), so hiding can match by channel ID.
@@ -449,7 +450,7 @@ reloaded.
 - Wording rules from the anti-goals apply to every string, including the
   manifest description and README.
 
-## Lists that survive removal (Wai, 2026-11-12)
+## Lists that survive removal (2026-11-12)
 
 Removing the old extension deleted its lists (Chrome wipes an extension's
 storage on removal). The lists are saved in Chrome storage, with a local
@@ -517,13 +518,11 @@ Spotify matching is by ID first.
   name): a playlist subtitle is a description and is never read as credits.
 - Remove-from-queue icon: `M5.25 3v-.917C5.25.933 6.183 0 7.333 0h1.334c1.15 0 2.083.933 2.083 2.083V3h4.75v1.5h-.972l-1.257 9.544A2.25 2.25 0 0 1 11.041 16H4.96a2.25 2.25 0 0 1-2.23-1.956L1.472 4.5H.5V3zm1.5-.917V3h2.5v-.917a.583.583 0 0 0-.583-.583H7.333a.583.583 0 0 0-.583.583M2.986 4.5l1.23 9.348a.75.75 0 0 0 .744.652h6.08a.75.75 0 0 0 .744-.652L13.015 4.5H2.985z`
 
-### Spotify's Queue panel (Wai, 2026-11-13)
+### Spotify's Queue panel (2026-11-13)
 
-Spotify draws its queue only in the Queue panel. Asked whether lookahead
-should open it, the answer was yes. Human Music opens the panel itself once while a
+Spotify draws its queue only in the Queue panel. Decision: lookahead opens it. Human Music opens the panel itself once while a
 song is loaded; if the person closes it, it stays closed until Spotify is
-reloaded (Human Music never fights them over it). Asked what auto-dislike
-should do on Spotify, which has no dislike, the answer was nothing: it only skips and
+reloaded (Human Music never fights them over it). Auto-dislike on Spotify, which has no dislike, does nothing: it only skips and
 never changes the account.
 
 Then, a last chance: reopen the queue panel when the song is about to end,
@@ -547,9 +546,9 @@ for the panel to open (up to about 4 s live) and a removal (about 0.5 s).
   2:30 of 2:52 through the progress bar (the adapter's seek works); at 2:37
   the panel opened, the queue was checked, and it closed again at 2:38.
 - Not checked live: skipping a listed song that starts playing (playing one
-  would put AI music into Wai's Spotify history); covered by tests.
+  would put AI music into the listener's Spotify history); covered by tests.
 
-### Spotify's AI label (Wai, 2026-11-26)
+### Spotify's AI label (2026-11-26)
 
 Spotify shows its own "AI Persona" tag (a `span[data-encore-id="tag"]`, English text) next
 to some AI artists, in the top result card and in song rows' artist lines. The adapter pairs
@@ -570,18 +569,18 @@ skipped there (the core files are listed in `background.scripts`).
 
 ## Phases
 
-1. **Extension.** Everything above. Done when Wai uses Human Music instead
+1. **Extension.** Everything above. Done when the maintainer uses Human Music instead
    of the old extension and the old extension's backup imports cleanly.
 2. **Research tool**, in `research/`, never in `extension/`. Its design is
    `2026-11-11-ai-artist-checker-design.md` (approved 2026-11-11), changed
-   by Wai's split: it no longer runs inside the extension or skips
+   by the split: it no longer runs inside the extension or skips
    anything. It investigates artists and writes candidates for the public
-   list, with evidence, for Wai to review. Its plan gets rewritten then.
+   list, with evidence, for the maintainer to review. Its plan gets rewritten then.
 3. **More community lists**: the ones ytm-deslop (MIT) merges (Stevoisiak,
    muhdiboy, AiSList, Cevval), matched by name or channel ID. First check
    each list's own license.
 
-## Filter list format **(Claude's call)**
+## Filter list format **(design assumption)**
 
 The extension reads two formats:
 
@@ -591,7 +590,7 @@ The extension reads two formats:
   `{"name": "...", "updated": "YYYY-MM-DD", "artists": [{"name": "...",
   "channelId": "UC... (optional)"}]}`.
 
-## Left to the builder
+## Left to the implementer
 
 - File and module layout inside `extension/`, within the constraints.
 - Storage key names and the backup file's exact shape (it must round-trip).
@@ -601,4 +600,4 @@ The extension reads two formats:
 
 ## Open
 
-- Nothing blocking. Wai can overrule any **Claude's call** above.
+- Nothing blocking. The maintainer can revisit any design assumption above.

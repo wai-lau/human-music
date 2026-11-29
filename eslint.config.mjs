@@ -30,7 +30,7 @@ const noHtmlSinks = {
 };
 
 export default [
-  { ignores: ['node_modules/**', 'dist/**', '.claude/**', '.mates/**', 'graphify-out/**', '.archaeology/**', 'e2e/.results/**'] },
+  { ignores: ['node_modules/**', 'dist/**', '.claude/**', 'graphify-out/**', '.archaeology/**', 'e2e/.results/**'] },
   {
     files: ['extension/**/*.js'],
     languageOptions: {

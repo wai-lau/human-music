@@ -1,5 +1,4 @@
-// Contract: YouTube Music artists reach SH Labs through ISRCs (2026-11-19:
-// song.link's public API is gone, so Deezer, with MusicBrainz by exact channel ID tried first).
+// Specification test: YouTube Music artists reach SH Labs through ISRCs (2026-11-19).
 // The link is used only to fetch songs for SH Labs and is NEVER stored: the saved verdict keeps
 // only the IDs from the page (worker.mjs withIds).
 //

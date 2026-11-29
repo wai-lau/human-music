@@ -1,4 +1,4 @@
-// Contract check (Wai, 2026-11-18: switch to Zoundhub now). HM.lists.fromZoundhub turns
+// Specification test (2026-11-18). HM.lists.fromZoundhub turns
 // Zoundhub's data file (zoundhub.com/data/artists-all.json: { reference_year, total, artists:
 // [{ id, name, rating, deezer, debut, ... }] }) into a Human Music list. Zoundhub calls its rating
 // "an AI signal, not a verified classification", and rating 4 includes real people, so:

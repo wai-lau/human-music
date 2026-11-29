@@ -5,7 +5,7 @@
 
 `known-people.json` is the "made by people" half of the investigator's
 calibration sample (see the Calibration section of
-`docs/superpowers/specs/2026-11-16-ai-investigator-design.md`). The other half
+`docs/design/2026-11-16-ai-investigator-design.md`). The other half
 is about 50 AI-generated artists taken from the Soul Over AI list. The
 investigator runs on both sets, and its raw confidences are mapped so that "95"
 means at most about 1 wrong in 20 on this sample.

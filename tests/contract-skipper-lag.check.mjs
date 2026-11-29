@@ -1,4 +1,4 @@
-// Contract check: a second Next or the seek must not land on the next song when the title
+// Specification test: a second Next or the seek must not land on the next song when the title
 // lags the player (the video is already a person's song), and the dislike wait acts only
 // when the song is plainly still the same one (an unreadable title means don't act).
 const { load } = await import(process.cwd() + '/tests/load.mjs');

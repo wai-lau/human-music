@@ -1,4 +1,4 @@
-// Contract check for Task 9 (popup model + popup.html). Run from the repo root:
+// Specification test (popup model + popup.html). Run from the repo root:
 //   node tests/contract-popup.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { readFileSync } = await import('fs');
 const { load } = await import(process.cwd() + '/tests/load.mjs');
@@ -30,8 +30,8 @@ eq('removeEntry out of range', popup.removeEntry(U({ keywords: ['a'] }), 'keywor
 const base = [{ ...lists.SOUL_OVER_AI }];
 const baseJ = J(base);
 const l1 = popup.addFilterList(base, 'https://example.org/list.json', ' My List ');
-// A list added by URL starts in Watch only, with the option to act at once (Wai, 2026-11-13).
-// Wai, 2026-11-19: no Watch only; a new list acts at once (it started in Watch only before).
+// A list added by URL starts in Watch only, with the option to act at once (2026-11-13).
+// 2026-11-19: no Watch only; a new list acts at once (it started in Watch only before).
 eq('added list', l1[1], { id: 'my-list', name: 'My List', url: 'https://example.org/list.json', enabled: true, mode: 'act', builtIn: false, lastRefresh: null, count: 0, lastError: null });
 eq('added list, act at once', popup.addFilterList(base, 'https://example.org/list.json', 'X', { act: true })[1].mode, 'act');
 t('lists unchanged', () => J(base) === baseJ || 'mutated');

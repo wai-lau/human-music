@@ -1,4 +1,4 @@
-// Contract check for the Spotify page adapter (HM.spotify), against page facts checked live
+// Specification test for the Spotify page adapter (HM.spotify), against page facts checked live
 // on open.spotify.com (spec, "Spotify page facts"). Run from the repo root:
 //   node tests/contract-spotify.check.mjs   (tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');

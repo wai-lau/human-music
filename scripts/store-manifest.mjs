@@ -1,5 +1,4 @@
-// The store packages leave out what only the development copy uses. 2026-11-18:
-// the committed manifest keeps unlimitedStorage, so the unpacked development copy keeps its
+// The store packages leave out what only the development copy uses. 2026-11-18: the committed manifest keeps unlimitedStorage, so the unpacked development copy keeps its
 // whole log, and every packed copy (Chrome .crx, Firefox zip) has it removed and keeps up to
 // HM.log.STORE_CAP entries inside Chrome's 10 MB.
 // Packed copies also drop the dormant audio-capture code and the owner's personal list backup

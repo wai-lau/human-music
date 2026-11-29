@@ -1,4 +1,4 @@
-// Contract check (security hardening (b), Wai 2026-11-18: yes): importing a backup that changes more
+// Specification test (security hardening (b), 2026-11-18: yes): importing a backup that changes more
 // than names (behaviour settings, the filtering mode, which lists exist, act or watch) shows those
 // changes in plain words and asks first; nothing is written until the person presses Apply. A
 // backup of names only (artists, songs, keywords, never-skip) imports at once, as today.
@@ -34,7 +34,7 @@ await t('settings that differ are listed in plain words; equal ones are not', ()
   const text = c.join(' | ');
   return (c.length === 3 && /dislike/i.test(text) && /7/.test(text) && /Aggressive/.test(text) && !/modeChosen/.test(text)) || J(c);
 });
-// Wai, 2026-11-19: no Watch only any more; a backup's Watch only list comes in off.
+// 2026-11-19: no Watch only any more; a backup's Watch only list comes in off.
 await t('lists turned off (Watch only in the backup counts as off), or added, are listed by name', () => {
   const data = { user: M.store.emptyUser(), filterLists: [
     { ...M.lists.ZOUNDHUB, enabled: false },

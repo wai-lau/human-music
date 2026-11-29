@@ -1,4 +1,7 @@
-// Contract: every verdict is rechecked monthly (2026-11-25). Replaces the exemption for list and Spotify-label verdicts and the AI exclusion
+// Specification test: every verdict is rechecked monthly (2026-11-25): everything expires after 1
+// month (adjustable); it is searched again after 1 month,
+// removed if proven human, else left on the list if inconclusive or there is no bandwidth to
+// investigate. Replaces the exemption for list and Spotify-label verdicts and the AI exclusion
 // of recheck-contract.check.mjs.
 // Interface:
 //   store.listDue(day, limit, days = 30) -> verdicts of any verdict word and any model (source

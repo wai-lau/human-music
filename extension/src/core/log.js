@@ -67,7 +67,7 @@
     return action + ': ' + reason;
   }
 
-  // The popup's three sections (Wai, 2026-11-15): blocks are what never reached the person
+  // The popup's three sections (2026-11-15): blocks are what never reached the person
   // ("adblocked"), actions what was done for them while playing, errors what didn't work.
   const SECTIONS = {
     removed: 'blocks', hidden: 'blocks',

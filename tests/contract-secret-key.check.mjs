@@ -1,4 +1,4 @@
-// Contract check (security hardening (c), Wai 2026-11-18: yes): the investigator key moves out of
+// Specification test (security hardening (c), 2026-11-18: yes): the investigator key moves out of
 // chrome.storage.local, which the content scripts on music pages can read, into the extension's own
 // IndexedDB (the extension's origin), which only extension pages and the worker reach.
 // Interface:

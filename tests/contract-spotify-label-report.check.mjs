@@ -1,4 +1,4 @@
-// Contract: the dev copy reports Spotify's "AI Persona" artists to the investigator (2026-11-25). Run from the repo root: node tests/contract-spotify-label-report.check.mjs
+// Specification test: the dev copy reports Spotify's "AI Persona" artists to the investigator (2026-11-25). Run from the repo root: node tests/contract-spotify-label-report.check.mjs
 //   content.js: a song, queue row or page item with aiTagged + aiTaggedIds (names and the Spotify
 //     artist IDs from the artist links) reports each tagged artist with an ID as its own item
 //     { credits: [name], channelIds: [id], spotifyAiLabel: true }, once per artist per page, even

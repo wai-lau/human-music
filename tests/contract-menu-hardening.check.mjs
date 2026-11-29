@@ -1,4 +1,4 @@
-// Contract check (hardening): the menus we open and the keys we send.
+// Specification test (hardening): the menus we open and the keys we send.
 //  - Escape goes only to the menu we opened, only while it is on screen; never when nothing opened.
 //  - If the person is typing once our menu is open: close our menu, click nothing.
 //  - YouTube Music "Remove from queue" is matched by icon, but "Remove from playlist" may share

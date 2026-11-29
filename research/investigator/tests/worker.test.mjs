@@ -139,7 +139,7 @@ run([
   }],
   // Review 2026-11-17 (service, finding 6): a timeout or crash dropped the artist until the
   // extension happened to send it again. It is retried twice, 15 minutes apart, then dropped.
-  // Scoring (Wai, 2026-11-18: scoring with the faceless guard), behind HM_SCORING until she approves
+  // Scoring (2026-11-18), behind HM_SCORING until the weights are approved
   // going live: Claude fills in the checklist, score.mjs decides, nothing else changes.
   ['scoring: the checklist is scored and stored as a claude-score verdict; the gut-number path is not used', async () => {
     const a = art('Forrest');

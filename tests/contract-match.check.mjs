@@ -1,4 +1,4 @@
-// Contract check for Task 2 (text + matching). Run from the repo root:
+// Specification test (text + matching). Run from the repo root:
 //   node tests/contract-match.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { load } = await import(process.cwd() + '/tests/load.mjs');
 const ctx = load(['src/core/text.js', 'src/core/match.js']);

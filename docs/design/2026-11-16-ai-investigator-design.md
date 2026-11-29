@@ -1,23 +1,23 @@
 # AI investigator: design
 
-Status: approved by Wai 2026-11-16; covers and the separate verdicts repo approved 2026-11-17; corrected the same day: the verdict list is published on GitHub, not served by the droplet (below).
+Status: approved 2026-11-16; covers and the separate verdicts repo approved 2026-11-17; corrected the same day: the verdict list is published on GitHub, not served by the droplet (below).
 
 ## Why
 
 The lists Human Music blocks from stop growing (Soul Over AI's newest entry is
-from February), while new AI-generated artists keep appearing. Wai spots them
-herself by their art and by having no history from before generative music
-tools. The investigator does that spotting for her, a step ahead of playback,
+from February), while new AI-generated artists keep appearing. The maintainer spots them
+by their art and by having no history from before generative music
+tools. The investigator does that spotting, a step ahead of playback,
 and remembers every answer so no artist is investigated twice. Its findings
 become a public list that every Human Music can use.
 
 This brings back the checker designed on 2026-11-11
-(`~/src/YTM-AI-Artist-Song-Blocker/docs/superpowers/specs/2026-11-11-ai-artist-checker-design.md`),
-which was then moved out of the extension into a research tool. Wai's newer
+(`~/src/YTM-AI-Artist-Song-Blocker/docs/design/2026-11-11-ai-artist-checker-design.md`),
+which was then moved out of the extension into a research tool. The newer
 target overrides that split for the sending part; the judging still happens
 outside the extension.
 
-## What Wai decided (2026-11-15/16)
+## What was decided (2026-11-15/16)
 
 - The feature: look ahead in the queue and check whether songs and artists
   from 2020 on are AI when they are on no list; save all findings with a
@@ -33,25 +33,25 @@ outside the extension.
   published list.
 - Where: on the droplet (wai-lau.net), which also serves the list.
 
-## Correction (Wai, 2026-11-16)
+## Correction (2026-11-16)
 
 Only the developer copy calls the investigator. The investigator updates a
 file in a public repo, and the extension downloads it from GitHub once in a
 while to keep the lists in sync.
 
 - The droplet runs the investigator only; it no longer serves
-  `verdicts.json`. Only Wai's copy ever contacts it.
+  `verdicts.json`. Only the development copy ever contacts it.
 - After each verdict, the investigator commits the updated
   `verdicts.json` to a public GitHub repo (which one is an open question:
   this repo is private today).
 - Every Human Music downloads the list from GitHub on its normal refresh
   schedule, like Soul Over AI; GitHub raw files allow any origin, so no
-  permission changes, and no ordinary user ever reaches Wai's server (no
-  visitor IP addresses in her logs; the store's "collects no data" answer
+  permission changes, and no ordinary user ever reaches the maintainer's server (no
+  visitor IP addresses in its logs; the store's "collects no data" answer
   stays true).
 - The droplet needs a write credential for that one repo (a deploy key),
-  set up with Wai's yes like the other setup steps.
-- **Which repo (Wai, 2026-11-17): a separate one, `wai-lau/human-music-verdicts`.**
+  set up by the owner like the other setup steps.
+- **Which repo (2026-11-17): a separate one, `wai-lau/human-music-verdicts`.**
   A deploy key on this repo could write the extension's code, and the
   investigator feeds strangers' text to Claude; a key for a repo that holds
   only `verdicts.json` can't reach the code at all. The extension reads
@@ -60,21 +60,20 @@ while to keep the lists in sync.
 Where the text below still says the droplet serves the list, this
 correction wins.
 
-## The key (Wai, 2026-11-16)
+## The key (2026-11-16)
 
 The endpoint for running the investigator is gated by the wai-lau.net admin
 keys, using a key derived from the admin key. The
-investigator answers at its public address (Wai's choice) but accepts only
+investigator answers at its public address but accepts only
 `Authorization: Bearer <key>` where key is
 `sha256("human-music-investigator:" + API_KEY)` in hex, API_KEY being
 exec-fn's admin key (exec-fn derives its login cookie the same way).
 
-**The investigator never holds the admin key** (Wai, 2026-11-16, the safer
-option, after a side agent pointed out that the service feeds text anyone
-can write to Claude, so a prompt injection could try to read what the
-service holds). A one-time step on the droplet, run by Wai (it reads exec-fn's
-API_KEY), prints the derived key once for her to paste into her developer
-copy, and writes only `sha256(derived key)` in hex to the investigator's
+**The investigator never holds the admin key** (decision 2026-11-16: the
+service feeds text anyone can write to Claude, so a prompt injection could
+try to read what the service holds). A one-time step on the droplet, run by
+the owner (it reads exec-fn's API_KEY), prints the derived key once to paste
+into the developer copy, and writes only `sha256(derived key)` in hex to the investigator's
 environment file as `HM_KEY_HASH`. The service hashes each presented key
 and compares it to `HM_KEY_HASH` with `crypto.timingSafeEqual`. So the
 service holds neither the admin key nor the derived key: reading its files
@@ -84,14 +83,14 @@ this document says "token", it means the derived key.
 
 ## Goals
 
-1. Wai's copy sends every upcoming song whose artist no list and no verdict
+1. The development copy sends every upcoming song whose artist no list and no verdict
    covers (title, artist, album, art link, artist IDs) to the investigator.
-2. The investigator, on Wai's Claude subscription, decides per artist: AI,
+2. The investigator, on the operator's Claude subscription, decides per artist: AI,
    people, or unsure, with a confidence (0-100) and short reasons with sources.
    Artists with releases from before 2020 are settled as people cheaply,
    without a deep investigation ("post-2019").
 3. Every verdict is stored on the droplet and never investigated again unless
-   Wai asks.
+   the operator asks.
 4. The droplet publishes all verdicts as a list; every Human Music reads it.
 5. The filtering mode decides what blocks: list-only ignores verdicts,
    optimal blocks AI verdicts at 95+, aggressive at 60+.
@@ -114,7 +113,7 @@ this document says "token", it means the derived key.
 - **Playback waiting on the investigator.** Sending is fire-and-forget; a
   slow, offline or broken investigator changes nothing about playback.
 - **Burning the subscription.** One investigation per artist, ever; a daily
-  cap; nothing from anyone but Wai's copy.
+  cap; nothing from anyone but the development copy.
 - **A page or a name steering the verdict.** Pages and metadata are data; the
   service enforces the decision rule, not just the prompt.
 
@@ -122,7 +121,7 @@ this document says "token", it means the derived key.
 
 ```mermaid
 flowchart TD
-    Q[Wai's Human Music: queue and playing song] --> K{On a list or has a verdict?}
+    Q[The development copy of Human Music: queue and playing song] --> K{On a list or has a verdict?}
     K -- yes --> A[Act as today]
     K -- no --> S[POST /api/investigate with the token]
     S --> J[(Droplet queue)]
@@ -160,7 +159,7 @@ flowchart TD
 - **Log:** a verdict block shows its reason as "AI-generated · Human Music
   verdicts · 97%".
 
-### In Wai's copy only (when an investigator token is set)
+### In the development copy only (when an investigator token is set)
 
 - **Sending.** Lookahead and the playing-song check collect artists that
   match no list entry and no verdict (any verdict, any confidence) and send
@@ -168,13 +167,13 @@ flowchart TD
   with `Authorization: Bearer <token>`. Each item: site, title, artist line
   and credited names, album, art URL, artist IDs when the page shows them.
   Each artist is sent at most once per day from a copy (kept in storage).
-- **Fresh verdicts.** While it has artists waiting, Wai's copy re-reads the
+- **Fresh verdicts.** While it has artists waiting, the development copy re-reads the
   verdict list every few minutes instead of waiting for the daily refresh, so
   a verdict can act on the next song by that artist.
 - **The token** is set in the popup (Behaviour, under "Investigator") and
   kept in its own storage key that only the worker and the popup read; the
   content script sees only an on/off setting (`investigate`). (Correction,
-  Claude's call while planning: `setAccessLevel` limits the whole local
+  Design assumption while planning: `setAccessLevel` limits the whole local
   storage area, which the content scripts must keep reading, so it can't
   shield one key. Pages can't read extension storage either way.) The worker
   does the sending, not the content script.
@@ -190,7 +189,7 @@ flowchart TD
   1. **Cheap pass:** look up the artist's release history (MusicBrainz and
      the like, or a short web search). Clear releases before 2020: verdict
      people, high confidence, no deep investigation.
-  2. **Investigation:** `claude -p` on Wai's subscription, with only web
+  2. **Investigation:** `claude -p` on the operator's subscription, with only web
      search and web fetch, and Read inside a scratch folder holding the art
      (downloaded by the service from image hosts it trusts, size-capped). It
      returns JSON: verdict, confidence, signal ids, reasons, sources.
@@ -208,7 +207,7 @@ flowchart TD
 - **Limits:** one investigation at a time; a daily cap (start at 100,
   adjustable); requests over size or without the token are refused.
 - **Runs as its own unprivileged user**, as a systemd service, with its own
-  Claude Code login (Wai logs in once). Its root-readable environment file
+  Claude Code login. Its root-readable environment file
   holds only the token's hash (see The key).
 
 ### Verdict list format
@@ -231,7 +230,7 @@ Reasons and sources stay on the droplet (shown at
 `/verdicts/<key>` for anyone who wants to check a verdict); the list carries
 only what extensions need, to keep it small.
 
-### A second opinion: SH Labs (Wai, 2026-11-16)
+### A second opinion: SH Labs (2026-11-16)
 
 Considered 2026-11-16: https://shlabs.music, as a comparison against the
 investigator. SH Labs (SubmitHub's technology
@@ -243,14 +242,14 @@ tracks a day, 10 a minute, but for Spotify IDs it hears only the 30-second
 preview (its docs warn those scores can differ from full-track ones); full
 tracks cost $50 a month.
 
-How the investigator uses it (Claude's reading, for Wai to check):
+How the investigator uses it (Claude's reading, for):
 
 - **For comparison, not for verdicts.** For each investigated artist with a
   Spotify ID (Spotify items carry one; for YouTube Music artists, when
   Claude's research finds them on Spotify), the service asks SH Labs about
   up to two tracks and stores the scores beside the verdict on the droplet.
   The calibration report then shows where the two agree and where they
-  don't; the disagreements are what Wai reviews.
+  don't; the disagreements are what the maintainer reviews.
 - **Never published.** SH Labs scores stay on the droplet and out of the
   public list: its terms forbid redistributing the service and using a
   result as the only basis for a decision against a person. Putting its
@@ -261,10 +260,10 @@ How the investigator uses it (Claude's reading, for Wai to check):
 - Start on the free plan; move to full tracks only if the previews turn out
   too noisy to compare.
 
-### Album art, safely (Wai, 2026-11-16)
+### Album art, safely (2026-11-16)
 
-Designed safely, after a side agent noted that the
-service plan had dropped the covers she asked for. A cover that looks
+The service plan had dropped the covers, so they were added back with a
+safe design. A cover that looks
 AI-made is a clue, never proof. The danger is how Claude sees it: the
 droplet holds keys, and any text inside a cover is written by strangers.
 
@@ -319,9 +318,9 @@ separate calls is simpler and leaves nothing to get wrong.
 ### Two more fences, from the live check (2026-11-16)
 
 - **Account connectors.** With only `--tools WebSearch,WebFetch`, `claude -p`
-  still loaded Wai's claude.ai connectors (Gmail, Google Drive, Calendar).
+  still loaded the operator's claude.ai connectors (Gmail, Google Drive, Calendar).
   `--permission-mode dontAsk` refuses them, but one setting would separate
-  a prompt injection from her mail. Every call adds `--strict-mcp-config`
+  a prompt injection from the operator's mail. Every call adds `--strict-mcp-config`
   (checked: the tool list drops to WebFetch and WebSearch, no MCP servers),
   plus `--restricted` and `--safe-mode`.
 - **Local addresses.** WebFetch runs on the machine itself: asked to fetch
@@ -334,7 +333,7 @@ separate calls is simpler and leaves nothing to get wrong.
   lookups work), and nginx reaches the service over a unix socket
   instead of `127.0.0.1:8140`.
 
-### The investigator's rules (Wai, 2026-11-17)
+### The investigator's rules (2026-11-17)
 
 Pre-2020 is auto-allowed; an artist listed as AI on a subscribed list is
 auto-failed; verdicts never wait for approval and publish once a day. Only
@@ -355,7 +354,7 @@ for multiple sources and lowers confidence if sources contradict; releasing
   contradicting source lowers the confidence by 20.
 - **Prolific releasing is a flag:** about five albums in one year (2024 or
   later) counts as the `short_heavy_catalogue` signal.
-- **No review step:** verdicts publish without Wai's approval, once a day.
+- **No review step:** verdicts publish without manual approval, once a day.
 
 ### Service changes after the 2026-11-17 review
 
@@ -399,7 +398,7 @@ mapped raw 45 to 95 on easy negatives (every known person has a Wikipedia articl
 was not accepted; the fix (1a63c31) keeps any verdict that didn't meet the rule under 95
 after mapping. Next: score each sign (open question), harder people in the sample.
 
-### Test cases (Wai, 2026-11-16)
+### Test cases (2026-11-16)
 
 Forrest Rose and The Broken Radios are AI-generated and on no list: the first
 live run must find both as AI. They also join the calibration's known-AI set.
@@ -416,29 +415,29 @@ A model's "95" is not a probability. Before Optimal ships, the investigator
 runs on a labelled sample: about 50 Soul Over AI artists (known AI) and about
 50 artists known to be people who started 2020 or later. The service then
 maps raw confidences so that "95" means at most about 1 wrong in 20 on that
-sample, and "60" its own measured rate. The report goes to Wai. Until then,
+sample, and "60" its own measured rate. The report goes to the maintainer. Until then,
 verdicts are published but the Optimal and Aggressive stops say "not ready".
 
 ## Approaches considered
 
 | | Chosen | Why not the others |
 |---|---|---|
-| Who judges | Wai's Claude subscription | The extension alone reaches 95% rarely; a per-user API key makes store users pay and send data. |
-| Who sends | Only Wai's copy, with a token | Strangers' requests on a personal subscription risk Anthropic's terms, cost her usage, and need privacy work. |
-| Where it runs | The droplet, always on, serving the list | WSL only runs while her PC is on; GitHub publishing adds a commit step. |
+| Who judges | The operator's Claude subscription | The extension alone reaches 95% rarely; a per-user API key makes store users pay and send data. |
+| Who sends | Only the development copy, with a token | Strangers' requests on a personal subscription risk Anthropic's terms, cost usage, and need privacy work. |
+| Where it runs | The droplet, always on, serving the list | A local machine only runs while it is on; GitHub publishing adds a commit step. |
 
-## Claude's calls (Wai can overrule)
+## Design assumptions
 
 - "No filtering" replaces Pause, in the header slider.
 - Store copies default to Optimal once calibration passes; until then
   List-only.
 - People and unsure verdicts never unblock anything a list blocks.
 - Reasons and sources stay on the droplet, not in the list.
-- Each artist is sent at most once a day from Wai's copy; the droplet
-  investigates each at most once ever (Wai can ask for a re-check).
+- Each artist is sent at most once a day from the development copy; the droplet
+  investigates each at most once ever.
 - The art is sent as a link; the droplet downloads it.
 
-## Settled after the builder check (Claude's calls unless marked)
+## Settled after the implementation check (design assumptions unless marked)
 
 1. **What gets sent.** Queue rows give what they have: title, credited names,
    and artist IDs on Spotify (YouTube Music queue rows carry none, checked
@@ -450,15 +449,15 @@ verdicts are published but the Optimal and Aggressive stops say "not ready".
    verdict at the mode's threshold, the same rule lists use today. Mix cards
    keep today's rule (every credit must be listed).
 3. **Name matches.** Verdict entries match by ID or by name, like the lists:
-   Wai decided on 2026-11-13 to keep "name or ID" for namesakes (a real
+   Decision 2026-11-13: keep "name or ID" for namesakes (a real
    namesake goes on Never skip). When IDs are learned later, the stored
    verdict gains them; it is not investigated again.
 4. **The cheap pass.** A pre-2020 release counts only when a source ties it
    to this artist (the same Spotify or YouTube ID, or one of the sent song
    titles in that discography). Anything less, or nothing found, goes to the
    deep investigation.
-5. **The subscription on a server.** Wai chose her subscription on the
-   droplet. She runs `claude setup-token` once there; the service uses that
+5. **The subscription on a server.** The operator's subscription runs on the
+   droplet. The operator runs `claude setup-token` once there; the service uses that
    long-lived token. When the login lapses or a usage limit is hit, the
    worker pauses the queue (nothing is lost) and `/api/status` says why;
    there is no fallback model.
@@ -467,15 +466,15 @@ verdicts are published but the Optimal and Aggressive stops say "not ready".
    first, then lookahead artists in the order received.
 7. **Unsure verdicts** are investigated again when the artist is sent again
    30 or more days later (new acts gain a history). AI and people verdicts
-   stay until Wai asks: `POST /api/recheck` (token) with an artist key, and a
+   stay until the operator asks: `POST /api/recheck` (token) with an artist key, and a
    small CLI on the droplet for the same.
 8. **Calibration sample.** Known AI: 50 random Soul Over AI artists. Known
    people, chosen to look like the hard cases: 50 artists that began in 2020
    or later with a small catalogue and a real footprint (an independent label
    or Bandcamp page, live dates, named members), from MusicBrainz, plus any
-   artist Wai has put on Never skip. If no mapping reaches 1 wrong in 20 at
+   artist put on Never skip. If no mapping reaches 1 wrong in 20 at
    95, Optimal stays "not ready" (its slider stop is disabled with that
-   note) and the decision rule tightens until it does. Claude runs it; Wai
+   note) and the decision rule tightens until it does. Claude runs it; the maintainer
    gets the report and decides when Optimal turns on.
 9. **CORS without a new permission.** The service answers the worker's
    preflight with `Access-Control-Allow-Origin` set to the extension's own
@@ -486,7 +485,7 @@ verdicts are published but the Optimal and Aggressive stops say "not ready".
 10. **Order of work.** The extension side first (slider, verdict list,
     sending code), tested against a hand-made verdicts file; then the
     droplet service; then calibration; then Optimal on.
-11. **The droplet** (Wai's answer needed): see the open question.
+11. **The droplet**: see the open question.
 
 ## The droplet (looked at read-only, 2026-11-16)
 
@@ -494,7 +493,7 @@ Ubuntu 24.04 with nginx (TLS for wai-lau.net), Node 22 and Claude Code.
 Access details and the other services on it are kept out of this public
 repo.
 
-**Setup steps (each needs Wai's yes before it runs):**
+**Setup steps (each needs):**
 
 1. A system user `human-music` (no login), its data in `/var/lib/human-music`.
 2. The service code from this repo's `research/investigator/` in
@@ -502,7 +501,7 @@ repo.
    there and matches the repo's tooling).
 3. `/etc/human-music/env` (owner root, group human-music, mode 640) with the
    token's hash `HM_KEY_HASH` (never the admin key or the token itself; see
-   The key) and `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token` that Wai
+   The key) and `CLAUDE_CODE_OAUTH_TOKEN`, from `claude setup-token` that the operator
    runs once.
 4. A systemd unit `human-music-investigator.service`: `User=human-music`,
    listening on `127.0.0.1:8140`, with `ProtectSystem=strict`,

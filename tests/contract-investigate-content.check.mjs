@@ -1,4 +1,4 @@
-// Contract check for the investigator plan, Task 4 (the content script reports unknown artists
+// Specification test for the investigator design (the content script reports unknown artists
 // and follows the mode). Uses a fake site, so only content.js is tested. Run from the repo root:
 //   node tests/contract-investigate-content.check.mjs
 const { load } = await import(process.cwd() + '/tests/load.mjs');

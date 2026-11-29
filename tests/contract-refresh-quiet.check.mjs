@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, finding 7): a list refresh that changes
+// Specification test (review 2026-11-17, page side, finding 7): a list refresh that changes
 // nothing (the worker rewrites the list data, then its record) made the tab log the playing
 // song again ("watched" or "played" once per refresh) and showed every hidden item until the
 // next pass hid it again (a flicker on each refresh).

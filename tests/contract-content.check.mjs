@@ -1,4 +1,4 @@
-// Contract check for Task 8a (content wiring: storage, playing song, lookahead, log). Run from the repo root:
+// Specification test (content wiring: storage, playing song, lookahead, log). Run from the repo root:
 //   node tests/contract-content.check.mjs   (from the repo root; tests/contracts.test.mjs runs them all)
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');

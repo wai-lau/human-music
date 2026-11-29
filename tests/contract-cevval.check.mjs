@@ -1,4 +1,4 @@
-// Contract check: Cevval's list as a built-in (Wai, 2026-11-16: Cevval only, of ytm-deslop's lists).
+// Specification test: Cevval's list as a built-in (2026-11-16).
 // A plain-text list of YouTube channel IDs, public domain (Unlicense). Run from the repo root:
 //   node tests/contract-cevval.check.mjs
 const { readFileSync } = await import('fs');

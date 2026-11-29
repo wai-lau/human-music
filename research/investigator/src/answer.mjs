@@ -111,7 +111,7 @@ export function siteOf(url) {
   return host.includes('.') ? host : '';
 }
 
-// The rule a verdict must meet to stand at 95 or more (Wai, 2026-11-17): a strong signal and
+// The rule a verdict must meet to stand at 95 or more (2026-11-17): a strong signal and
 // sources on at least two different sites. decide caps at 94 without it, and a calibration
 // mapping may not lift past 94 without it either (listjson.mjs, worker.mjs).
 export function mayPass94({ signals = [], sources = [] } = {}) {

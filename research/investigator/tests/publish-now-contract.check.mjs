@@ -1,4 +1,4 @@
-// Contract: an earlier publish due time takes effect without a restart. Twice (2026-11-18 and
+// Specification test: an earlier publish due time takes effect without a restart. Twice (2026-11-18 and
 // 2026-11-20) the list had to go out early: setting 'publish.stale' and an earlier
 // 'publish.dueAt' did nothing, because the service set its publish timer at start (or after a
 // verdict) and never looked at the stored due time again; a restart was the only way.

@@ -208,7 +208,7 @@ run([
     return (p.calls.permissions.length === 0 && lists.length === 2 && lists[1].id === 'community-list'
       && p.calls.messages.some(m => m.type === 'refresh' && m.id === 'community-list')) || JSON.stringify({ c: p.calls, lists });
   }],
-  // 2026-11-19, no Watch only toggle (a new list
+  // 2026-11-19: (a new list
   // started in Watch only before, 2026-11-13).
   ['a list added by URL acts at once and is on', async () => {
     const p = await open();
@@ -273,12 +273,12 @@ run([
     const keys = Object.keys(p.storage.data).sort().join(',');
     return (!('hm.list.a' in p.storage.data) && 'hm.list.soul-over-ai' in p.storage.data && data(p, 'hm.filterLists').length === 1) || keys;
   }],
-  // Wai, 2026-11-19: no Watch only anywhere (it lived under Behaviour, 2026-11-16).
+  // 2026-11-19: no Watch only anywhere (it lived under Behaviour, 2026-11-16).
   ['there is no Watch only switch anywhere', async () => {
     const p = await open();
     return (!p.$('watch-lists') && !/Watch only/.test(p.doc.body.textContent)) || p.doc.body.textContent.match(/.{40}Watch only.{40}/)?.[0];
   }],
-  // Filtering mode (investigator plan, Task 6).
+  // Filtering mode (investigator design).
   ['the slider shows the mode and saves it; leaving No filtering clears paused', async () => {
     const p = await open({ 'hm.settings': { mode: 'off', paused: true }, 'hm.filterLists': [{ id: 'hm-verdicts', name: 'Human Music verdicts', url: 'https://x.example/v.json', enabled: true, mode: 'act', builtIn: true, calibrated: true, count: 1 }] });
     const shown = p.$('mode').value === '0' && p.$('mode-label').textContent === 'No filtering' && p.$('paused') === null;

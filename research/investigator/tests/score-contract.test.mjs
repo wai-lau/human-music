@@ -1,5 +1,4 @@
-// Contract for src/score.mjs, evidence scoring (2026-11-18: scoring with the faceless guard).
-// Weights measured on 628 labelled artists (2026-11-19; before that 106); rules from research/calibration/signals-research.md: section 3
+// Specification test for src/score.mjs, evidence scoring (2026-11-18). Weights measured on 628 labelled artists (2026-11-19); rules from research/calibration/signals-research.md: section 3
 // (the signs and their points), section 4 (groups, caps, guards) and section 5 (worked examples,
 // used as the cases below). Run: node tests/score-contract.test.mjs (from research/investigator).
 //
@@ -146,7 +145,7 @@ await run([
     const ctx = {};
     runInNewContext(readFileSync(join(import.meta.dirname, '../../../extension/src/core/settings.js'), 'utf8'), ctx);
     const lowest = Math.min(...['optimal', 'aggressive'].map((m) => ctx.HM.settings.threshold(m)));
-    // Every strong AI sign short of S3 and S4, which are absolute (Wai, 2026-11-18) and S2, which
+    // Every strong AI sign short of S3 and S4, which are absolute (2026-11-18) and S2, which
     // lifts the guard.
     const heavy = { S1: 'found', M1: 'self_disclosed', M2: 'found', M3: 'found', M4: 'found', M5: 'found', W1: 'found', W2: 'found', M6: 'found', W3: 'found' };
     const cases = [{ P6: 'found' }, { P13: 'found' }, { P15: 'found' }, { P2: 'hard_date' }]

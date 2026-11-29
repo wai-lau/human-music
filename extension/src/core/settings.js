@@ -21,7 +21,7 @@
 
   const MODES = ['off', 'lists', 'optimal', 'aggressive'];
   // Set 2026-11-19, after the 628-artist experiment: Optimal 94, Aggressive 80
-  // (it was 95 and 60, 2026-11-15).
+  // (they were 95 and 60, 2026-11-15).
   const THRESHOLDS = { optimal: 94, aggressive: 80 };
 
   function sanitize(obj) {

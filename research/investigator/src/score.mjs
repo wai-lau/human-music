@@ -3,8 +3,7 @@
 // (combination rules), section 5 (worked examples).
 import { siteOf } from './answer.mjs';
 
-// Weights measured on 628 labelled artists, 312 known AI and 316 known people (2026-11-19;
-// before that 106 artists, 2026-11-18): every sign found 5 or more times takes its
+// Weights measured on 628 labelled artists, 312 known AI and 316 known people (2026-11-19): every sign found 5 or more times takes its
 // measured weight, rarer signs keep the research weights. See research/calibration/weights-628.md.
 export const SIGNS = {
   S1: { group: 'A', points: 18 },

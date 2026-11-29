@@ -1,4 +1,4 @@
-// Contract: the one-time lookahead raise (2026-11-23). Every saved lookahead becomes 10 once, except 0 (turned off on
+// Specification test: the one-time lookahead raise (2026-11-23). Every saved lookahead becomes 10 once, except 0 (turned off on
 // purpose); later changes are kept. Run from the repo root: node tests/contract-lookahead-raise.check.mjs
 const { readFileSync } = await import('fs');
 const { runInContext } = await import('vm');

@@ -151,7 +151,7 @@ await run([
   }],
   // 2026-11-17: publish once a day.
   // The three artists are judged made by people (the cheap pass), so nothing of them is public
-  // (Wai, 2026-11-18: only AI verdicts are published).
+  // (2026-11-18).
   ['publish is once a day, carries no made-by-people verdicts, and says calibrated: false', async () => {
     const t = await make();
     try {
@@ -171,7 +171,7 @@ await run([
   }],
   // Review 2026-11-17 (service, finding 7): the daily timer lived only in memory, so a service
   // restarted more often than daily never published. The due time is stored.
-  // Wai, 2026-11-18: the research weights approved; scoring is the default, HM_SCORING=off goes back.
+  // 2026-11-18: the research weights approved; scoring is the default, HM_SCORING=off goes back.
   ['the worker asks for the evidence checklist by default, and for a verdict with HM_SCORING=off', async () => {
     const modes = [];
     const inv = async (a, ev, o) => { modes.push((o && o.mode) || 'verdict'); return { ok: false, kind: 'invalid', detail: 'x' }; };
@@ -213,7 +213,7 @@ await run([
     try {
       queueThree(t.app);
       await t.app.kick();
-      await t.timers.advance(24 * 3600000); // publishing is once a day (Wai, 2026-11-17)
+      await t.timers.advance(24 * 3600000); // publishing is once a day (2026-11-17)
       if (t.calls.publish.length !== 1) return 'first: ' + t.calls.publish.length;
       await t.timers.advance(599000);
       if (t.calls.publish.length !== 1) return 'retried early: ' + t.calls.publish.length;
@@ -232,7 +232,7 @@ await run([
     try {
       queueThree(t.app);
       await t.app.kick();
-      await t.timers.advance(24 * 3600000); // publishing is once a day (Wai, 2026-11-17)
+      await t.timers.advance(24 * 3600000); // publishing is once a day (2026-11-17)
       await t.timers.advance(600000);
       return n === 2 || 'attempts ' + n;
     } finally { await t.stop(); }

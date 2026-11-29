@@ -1,4 +1,4 @@
-// Contract check (review 2026-11-17, page side, findings 4 and 12): two ways Spotify could act
+// Specification test (review 2026-11-17, page side, findings 4 and 12): two ways Spotify could act
 // on a person's song.
 // 1. Spotify's "key" for Next is the Next button itself (scripted keys are ignored), so the
 //    skipper's 750 ms fallback pressed Next a second time whenever Spotify took longer than

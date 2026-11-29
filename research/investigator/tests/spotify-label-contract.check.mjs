@@ -1,4 +1,4 @@
-// Contract: Spotify's "AI Persona" label as the investigator's first layer (2026-11-25). A logged-in copy of the extension reports a tagged artist with its Spotify
+// Specification test: Spotify's "AI Persona" label as the investigator's first layer (2026-11-25). A logged-in copy of the extension reports a tagged artist with its Spotify
 // artist ID and `spotifyAiLabel: true`; the server cannot see the tag itself.
 //   intake.parseRequest: the boolean counts only on an item whose single credit has a Spotify ID.
 //   queue.enqueue: a flagged artist is queued even with a verdict (unless that verdict is already

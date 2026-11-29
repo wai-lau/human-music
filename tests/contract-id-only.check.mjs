@@ -1,4 +1,4 @@
-// Contract check (Wai, 2026-11-18: switch to Zoundhub). Some list entries must match by their
+// Specification test (2026-11-18). Some list entries must match by their
 // IDs only, never by name: a Zoundhub artist whose name is shared with an artist Zoundhub rates
 // low (proof the name belongs to more than one act) must not skip a person with that name on
 // YouTube Music, where only the name shows. Such an entry carries idOnly: true.

@@ -1,5 +1,4 @@
-// Contract check: Zoundhub as a built-in list (2026-11-18: switch to Zoundhub now, with a
-// daily mirror). The list is the mirror in the verdicts repo (zoundhub.json), on and acting. New
+// Specification test: Zoundhub as a built-in list (2026-11-18). The list is the mirror in the verdicts repo (zoundhub.json), on and acting. New
 // installs start with Soul Over AI (frozen since March 2026) off; copies that already exist keep
 // Soul Over AI as their owner set it and gain Zoundhub at their next start.
 // Run from the repo root: node tests/contract-zoundhub-builtin.check.mjs
