@@ -11,8 +11,6 @@ research/fakeprint/.venv/
 research/fakeprint/data/
 research/fakeprint/__pycache__/
 
-# Local only, never in the public repo: internal audits and research lists
+# Local only: research lists
 # that sort real, named artists into AI and people.
-/docs/answered-questions.md
-/docs/audit-*.md
 /research/calibration/*.json

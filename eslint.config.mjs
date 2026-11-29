@@ -30,7 +30,8 @@ const noHtmlSinks = {
 };
 
 export default [
-  { ignores: ['node_modules/**', 'dist/**', '.claude/**', 'graphify-out/**', '.archaeology/**', 'e2e/.results/**'] },
+  // Local tool folders at the root (any name starting with a dot) are not part of the project.
+  { ignores: ['node_modules/**', 'dist/**', '.*/**', 'graphify-out/**', 'e2e/.results/**'] },
   {
     files: ['extension/**/*.js'],
     languageOptions: {
