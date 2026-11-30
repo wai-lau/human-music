@@ -125,7 +125,7 @@ flowchart TD
 
 | List | Matches when |
 |---|---|
-| Filter list artists (Soul Over AI, others) | a credited artist is that name, or the artist's channel ID is listed; an ID beats a name (2026-11-24 hardening) |
+| Filter list artists (Soul Over AI, others) | a credited artist is that name, or the artist's channel ID is listed; name OR ID: either one matches (the 2026-11-24 hardening briefly let an ID beat a name; reverted 2026-11-25) |
 | Your artists | a credited artist is that name |
 | Your songs | the title is that title, by that artist (title only when the entry has no artist, and then only on a song row: an album or playlist card with that title is left alone) (2026-11-24 hardening) |
 | Your keywords | the word appears as a whole word in the title or a credited artist; never the album or year (2026-11-13) |
@@ -324,7 +324,7 @@ Three tabs. Log comes first and the popup opens on it (2026-11-13).
 
 | Setting | Default |
 |---|---|
-| Lookahead distance | 3 (0 to 10; 0 = off) |
+| Lookahead distance | 10 (0 to 25; 0 = off) |
 | Auto-skip a playing match | on |
 | Auto-dislike | off |
 | Hide listed artists on pages | on |
@@ -554,7 +554,7 @@ for the panel to open (up to about 4 s live) and a removal (about 0.5 s).
 ### Spotify's AI label (2026-11-26)
 
 Spotify shows its own "AI Persona" tag (a `span[data-encore-id="tag"]`, English text) next
-to some AI artists, in the top result card and in song rows' artist lines. The adapter pairs
+to some AI artists, in the top result card and in song rows' artist lines. The search page draws the top result as `div[data-testid="top-result-card"]` with the tag inside the artist link, whose `title` attribute holds the plain name (checked live 2026-11-29). The adapter pairs
 each tag with the nearest artist link before it in the same line (the card's own artist for a
 top result) and puts the names on the item as `aiTagged`. The built-in rule list "Spotify's AI
 label" (`spotify-ai-label`, on by default, no address, never fetched) counts a tagged artist as
@@ -568,7 +568,12 @@ Firefox runs Manifest V3 with `background.scripts` (no service worker), needs
 combined manifest is checked live in Chrome, `scripts/build-firefox.sh` writes
 a Firefox copy of `extension/` to `dist/firefox/` with a Firefox manifest;
 the Chrome package stays as it is. The service worker's `importScripts` is
-skipped there (the core files are listed in `background.scripts`).
+skipped there (the core files are listed in `background.scripts`). The
+minimum is Firefox 140 (Android 142), the first to support
+`data_collection_permissions`. `npm run firefox:drive -- <url>` opens a page
+in a throwaway Firefox with the build installed, and `npm run firefox:lint`
+runs Mozilla's add-on checker (both 2026-11-29; YouTube Music and Spotify
+searches behave as in Chrome).
 
 ## Phases
 
