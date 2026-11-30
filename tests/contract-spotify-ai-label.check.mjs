@@ -38,6 +38,20 @@ await t('the top result card: a tag beside the card\'s own artist tags that arti
   const it = sp.readPageItems(pageWith(card), '/search/x')[0];
   return J(it.aiTagged) === J(['Act A']) || J(it.aiTagged);
 });
+// The top result as the live search page draws it (checked 2026-11-29): its own testid, and the
+// tag sits inside the artist link, whose title attribute carries the plain name.
+const topResult = (name, id, withTag = true) => el('div', { 'data-testid': 'top-result-card' }, el('div', {},
+  el('a', { title: name, href: `/artist/${id}` }, el('div', { 'data-encore-id': 'text' }, el('span', {}, name), ...(withTag ? [el('span', {}, tag())] : []))),
+  el('div', { 'data-encore-id': 'text' }, el('span', { 'data-encore-id': 'text' }, 'Artist'))));
+await t('the live top result card is a page item, credited and tagged by its plain name and ID', () => {
+  const items = sp.readPageItems(pageWith(topResult('Act A', A)), '/search/x');
+  const it = items[0];
+  return (items.length === 1 && J(it.credits) === J(['Act A']) && it.channelIds.includes(A) && J(it.aiTagged) === J(['Act A']) && J(it.aiTaggedIds) === J([A])) || J(items.map(x => ({ credits: x.credits, ids: x.channelIds, tagged: x.aiTagged, taggedIds: x.aiTaggedIds })));
+});
+await t('an untagged live top result card is read but not tagged', () => {
+  const it = sp.readPageItems(pageWith(topResult('Act B', B, false)), '/search/x')[0];
+  return (it && J(it.credits) === J(['Act B']) && !(it.aiTagged || []).length) || J(it && { credits: it.credits, tagged: it.aiTagged });
+});
 await t('the playing song: a tag beside an artist in the byline', () => {
   const bar = el('aside', { 'data-testid': 'now-playing-bar' }, el('div', { 'data-testid': 'now-playing-widget-v2' },
     el('a', { 'data-testid': 'context-item-link', href: '/album/x' }, 'Song'),

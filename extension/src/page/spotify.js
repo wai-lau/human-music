@@ -22,7 +22,8 @@
     rowTitle: '[data-encore-id="listRowTitle"], a[href*="/track/"]',
     more: '[data-testid="more-button"]',
     menu: '[data-testid="context-menu"], #context-menu',
-    pageItem: '[data-encore-id="listRow"], [data-testid="tracklist-row"], [data-encore-id="card"]',
+    // The search page's top result has its own testid (checked live 2026-11-29).
+    pageItem: '[data-encore-id="listRow"], [data-testid="tracklist-row"], [data-encore-id="card"], [data-testid="top-result-card"]',
     itemTitle: '[data-encore-id="cardTitle"], [data-encore-id="listRowTitle"], a[href*="/track/"]',
     notPage: 'aside, [data-testid="now-playing-bar"]',
   };
@@ -36,9 +37,23 @@
   const idOf = href => { const m = String(href || '').match(/\/artist\/([A-Za-z0-9]{22})/); return m ? m[1] : null; };
   const uniq = list => list.filter((v, i) => v && list.indexOf(v) === i);
 
+  // An artist link's name. The top result card puts Spotify's tag inside the link, so its text
+  // would end in "AI Persona": the link's title attribute (the plain name) wins, and without one
+  // any tag text is left out.
+  function linkName(a) {
+    const title = (a.getAttribute('title') || '').trim();
+    if (title) return title;
+    let name = text(a);
+    for (const t of a.querySelectorAll(SEL.tag)) {
+      const tt = text(t);
+      if (tt && name.endsWith(tt)) name = name.slice(0, -tt.length).trim();
+    }
+    return name;
+  }
+
   function artistsIn(el) {
     const links = [...el.querySelectorAll(SEL.artistLink)];
-    return { names: uniq(links.map(a => text(a))), ids: uniq(links.map(a => idOf(a.getAttribute('href')))) };
+    return { names: uniq(links.map(linkName)), ids: uniq(links.map(a => idOf(a.getAttribute('href')))) };
   }
 
   // Spotify's own "AI Persona" tag (checked live 2026-11-26): a span[data-encore-id="tag"] whose
@@ -58,7 +73,7 @@
       let line = last.parentElement;
       while (line && line !== root && !line.contains(node)) line = line.parentElement;
       if (!line || (strict && line === root)) continue;
-      out.push({ name: text(last), id: idOf(last.getAttribute('href')) || '' });
+      out.push({ name: linkName(last), id: idOf(last.getAttribute('href')) || '' });
     }
     return out.filter((p, i) => out.findIndex(q => q.name === p.name) === i);
   }
