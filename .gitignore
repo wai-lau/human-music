@@ -14,3 +14,6 @@ research/fakeprint/__pycache__/
 # Local only: research lists
 # that sort real, named artists into AI and people.
 /research/calibration/*.json
+
+# Firefox build used by the Firefox test driver (downloaded, not committed)
+/.firefox-test/
