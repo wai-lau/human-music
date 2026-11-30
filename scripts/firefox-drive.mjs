@@ -7,7 +7,8 @@
 //
 // Needs a one-time Firefox download into .firefox-test (gitignored):
 //   npx @puppeteer/browsers install firefox@stable --path .firefox-test
-// The script rebuilds dist/firefox first (scripts/build-firefox.sh).
+// The script rebuilds dist/firefox first (scripts/build-firefox.sh), which builds from the last
+// commit: commit a change before checking it here.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
