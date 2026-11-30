@@ -21,10 +21,9 @@ Upload the signed `.crx`. Name ("Human Music: AI Music Blocker"), version and ic
 **Description** (the guide's shape: an overview paragraph, then a short list of main features;
 developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 
-> Human Music keeps your YouTube Music and Spotify listening to music made by
-> people. It is for listeners who use music to connect with other humans. It
-> works from lists of AI-generated artists that you choose, and when it isn't
-> sure, the song plays.
+> Music is a way to connect with other people. Human Music keeps songs by
+> AI-generated artists out of your listening, working from lists you choose,
+> and when it isn't sure, the song plays.
 >
 > Main features:
 > • Takes songs by listed artists out of your queue before they play, and
@@ -32,8 +31,8 @@ developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 > • Hides or greys out their albums and songs on the home page, in search and
 >   on playlists
 > • Built-in lists: Zoundhub, Cevval's AI music list, Human Music's own
->   verdicts and Soul Over AI (CC BY 4.0), plus your own artists and any list
->   you subscribe to
+>   verdicts, Soul Over AI (CC BY 4.0) and, on Spotify, Spotify's own "AI
+>   Persona" label, plus your own artists and any list you subscribe to
 > • Turn any list off in one click, and one switch keeps a listed artist
 >   playing
 > • Human Music's verdicts cover new artists that no list has yet; you choose
