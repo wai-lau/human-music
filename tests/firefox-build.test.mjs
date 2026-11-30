@@ -41,7 +41,7 @@ run([
   ['background scripts = the core files the worker imports, then background.js', () =>
     JSON.stringify(ff.background.scripts) === JSON.stringify([...imported, 'src/background.js']) || JSON.stringify({ ff: ff.background.scripts, imported })],
   ['gecko id and a Firefox version with MV3 background scripts', () =>
-    (ff.browser_specific_settings.gecko.id === 'human-music@wai-lau' && parseInt(ff.browser_specific_settings.gecko.strict_min_version, 10) >= 127) || JSON.stringify(ff.browser_specific_settings)],
+    (ff.browser_specific_settings.gecko.id === 'human-music@wai-lau' && parseInt(ff.browser_specific_settings.gecko.strict_min_version, 10) >= 140) || JSON.stringify(ff.browser_specific_settings)],
   ['declares no data collection (AMO requires it for new extensions)', () =>
     JSON.stringify(ff.browser_specific_settings.gecko.data_collection_permissions) === '{"required":["none"]}' || JSON.stringify(ff.browser_specific_settings.gecko)],
   ['the build has no dev-copy, my-lists.json, capture.js or fingerprint.js, and the lists index does not name my-lists.json', () =>
