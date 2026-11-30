@@ -4,6 +4,8 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-11-29 | The project takes no position on AI-generated music in general; its docs and listing speak only about connecting with people through music. | The point is human connection, not a judgment of other music. |
+| 2026-11-29 | The Firefox build needs Firefox 140 or later (Android 142). | Those are the first versions that support the data collection declaration addons.mozilla.org requires. |
 | 2026-11-28 | Per-artist calibration files are kept out of the public repo; the aggregate results docs stay public. | Individual artist labels are not needed to reproduce the results. |
 | 2026-11-26 | Spotify's AI Persona tag works as a built-in list named Spotify's AI label: on by default, switchable in the Lists tab, and Never skip still wins. Only the English tag text is matched for now. | Spotify's own label is a strong signal; an unmatched language errs toward playing. |
 | 2026-11-25 | The icon stays the invader in a red no sign (a tan-on-green alternative was tried and dropped). | The original icon was preferred after comparing. |

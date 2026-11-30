@@ -46,9 +46,13 @@ with the artist's name and a link.
 
 Plain JavaScript, no build step. Load the `extension` folder unpacked from
 `chrome://extensions`. Run `npm test` for unit tests (Node 18+), and after
-`npm install`, `npm run lint` and `npm run e2e` (Node 20.19+). A Firefox build
-comes from `scripts/build-firefox.sh` but hasn't been tested yet. The
-investigator's code is in [`research/investigator`](research/investigator).
+`npm install`, `npm run lint` and `npm run e2e` (Node 20.19+).
+
+For Firefox (140 or later), `scripts/build-firefox.sh` writes a Firefox copy to
+`dist/firefox`. `npm run firefox:lint` runs Mozilla's add-on checker on it, and
+`npm run firefox:drive -- <url>` opens a page in a throwaway Firefox with it
+installed. The investigator's code is in
+[`research/investigator`](research/investigator).
 
 ## Credits and license
 

@@ -145,8 +145,9 @@ flowchart TD
   four-stop slider like uBlock Origin's, labelled with the current stop.
   - No filtering: Human Music does nothing (today's Pause).
   - List-only: today's behaviour.
-  - Optimal: list-only plus AI verdicts at 95 or more.
-  - Aggressive: list-only plus AI verdicts at 60 or more.
+  - Optimal: list-only plus AI verdicts at 94 or more.
+  - Aggressive: list-only plus AI verdicts at 80 or more.
+  (Originally 95 and 60; set to 94 and 80 on 2026-11-19 after the 628-artist experiment.)
   The setting `paused: true` migrates to No filtering.
 - **The verdict list** is a second built-in filter list, "Human Music
   verdicts", fetched from the droplet like any list (refresh setting applies;
