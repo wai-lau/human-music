@@ -51,7 +51,8 @@ Plain JavaScript, no build step. Load the `extension` folder unpacked from
 For Firefox (140 or later), `scripts/build-firefox.sh` writes a Firefox copy to
 `dist/firefox`. `npm run firefox:lint` runs Mozilla's add-on checker on it, and
 `npm run firefox:drive -- <url>` opens a page in a throwaway Firefox with it
-installed. The investigator's code is in
+installed (first download that Firefox once with
+`npx @puppeteer/browsers install firefox@stable --path .firefox-test`). The investigator's code is in
 [`research/investigator`](research/investigator).
 
 ## Credits and license
