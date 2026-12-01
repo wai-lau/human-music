@@ -6,7 +6,6 @@
 const { load } = await import(process.cwd() + '/tests/load.mjs');
 const { HM } = load(['src/core/text.js', 'src/core/lists.js', 'src/core/match.js']);
 const fails = [];
-const J = v => JSON.stringify(v);
 const t = (label, fn) => { try { const r = fn(); if (r !== true) fails.push(`${label}: ${r}`); } catch (e) { fails.push(`${label}: threw ${e.message}`); } };
 const EMPTY = { artists: [], songs: [], keywords: [], neverSkip: [] };
 const CH = 'UC' + 'a'.repeat(22);
