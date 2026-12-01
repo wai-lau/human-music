@@ -100,14 +100,15 @@ await t('mix with a person in it stays', async () => {
   await app(b, p);
   return J(hidden(p)) === J(['All AI Mix']) || J(hidden(p));
 });
-await t('player buttons: Block artist adds the whole credit, then skips', async () => {
+// Since 2026-12-01 the button blocks the song's lead artist, not the whole credit line.
+await t('player buttons: Block artist adds the lead artist, then skips', async () => {
   const b = boot({ artists: [] }); const p = page({ title: 'Song', artist: 'Band A & Band B' });
   const r = await app(b, p);
   const btns = [...p.doc.querySelectorAll('#hm-player-buttons button')];
   if (btns.length !== 1) return `buttons ${btns.length}`;
   btns.find(x => x.getAttribute('aria-label') === 'Block artist').click();
   await settle(r.clock, 300); await settle(r.clock, 60); await settle(r.clock, 260); r.a.checkPlaying(); await r.a.flush();
-  return (J(b.storage.data['hm.user'].artists) === J(['Band A & Band B']) && p.clicks.next === 1) || J({ user: b.storage.data['hm.user'], next: p.clicks.next });
+  return (J(b.storage.data['hm.user'].artists) === J(['Band A']) && p.clicks.next === 1) || J({ user: b.storage.data['hm.user'], next: p.clicks.next });
 });
 // Security audit 2026-11-17, finding 8: a page script's .click() (isTrusted false) must not add
 // an artist to the person's list.

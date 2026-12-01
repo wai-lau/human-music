@@ -73,5 +73,16 @@
     return new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'iu');
   }
 
-  globalThis.HM.text = { normalize, leadCredit, splitNames, safeParts, allNames, credits, wholeWord, titleKey };
+  // The name the block button adds for a song: its lead artist. The page's linked names first;
+  // else the first part the credit can be split into safely; else the whole lead credit (a band
+  // whose name holds a comma or "&" stays whole).
+  function blockName(artistLine, linkedNames) {
+    const linked = Array.isArray(linkedNames) ? linkedNames.filter(n => typeof n === 'string' && n.trim()) : [];
+    if (linked.length) return linked[0].trim();
+    const lead = leadCredit(artistLine);
+    const parts = safeParts(lead);
+    return parts.length ? parts[0] : lead;
+  }
+
+  globalThis.HM.text = { normalize, leadCredit, splitNames, safeParts, allNames, credits, wholeWord, titleKey, blockName };
 })();

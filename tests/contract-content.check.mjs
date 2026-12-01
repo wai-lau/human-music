@@ -84,10 +84,17 @@ else {
     const l = await log(b);
     return (p.clicks.next === 1 && l.length === 1 && l[0].event === 'skipped' && l[0].listName === 'Soul Over AI' && l[0].title === 'Dust on the Wind') || J({ clicks: p.clicks, l });
   });
-  await t('autoDislike: dislike, log disliked', async () => {
-    const b = boot({ settings: { autoDislike: true } }); const p = page();
+  // Since 2026-12-01 a dislike needs a sure match (an ID, the person's own lists, Spotify's
+  // label); a name-only match on a shared list is skipped without one.
+  await t('autoDislike, sure match (own list): dislike, log disliked', async () => {
+    const b = boot({ settings: { autoDislike: true }, user: { artists: ['The Velvet Sundown'] } }); const p = page();
     const { a } = await app(b, p); await a.flush();
     return (p.clicks.dislike === 1 && (await log(b))[0]?.event === 'disliked') || J({ clicks: p.clicks, l: await log(b) });
+  });
+  await t('autoDislike, name-only match on a shared list: Next without a dislike, log skipped', async () => {
+    const b = boot({ settings: { autoDislike: true } }); const p = page();
+    const { a } = await app(b, p); await a.flush();
+    return (p.clicks.dislike === 0 && p.clicks.next === 1 && (await log(b))[0]?.event === 'skipped') || J({ clicks: p.clicks, l: await log(b) });
   });
   await t('autoSkip off: no Next, log seen', async () => {
     const b = boot({ settings: { autoSkip: false } }); const p = page();

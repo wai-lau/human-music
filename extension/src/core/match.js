@@ -275,5 +275,21 @@
     return matchChain(index, title, normalizedCredits, channelIds, i.kind === 'song', taggedSet(index, i), rowTitles);
   }
 
-  globalThis.HM.match = { buildIndex, matchSong, matchItem, isKnown };
+  // A match sure enough for an action saved to the person's account (a dislike): the person's own
+  // lists, Spotify's own label, or a listed ID that is this song's channel or artist ID. A name
+  // alone on a shared list can be a same-named person, so it is not sure.
+  function isSure(index, match, song) {
+    try {
+      if (!index || !match || typeof match.listId !== 'string') return false;
+      if (match.listId.startsWith('user:')) return true;
+      if (index.aiLabel && match.listId === index.aiLabel.listId) return true;
+      if (match.rule === 'channel') return true;
+      const ids = song && Array.isArray(song.channelIds) ? song.channelIds : [];
+      return ids.some(id => { const e = index.actChannels && index.actChannels.get(id); return !!e && e.listId === match.listId; });
+    } catch (e) {
+      return false;
+    }
+  }
+
+  globalThis.HM.match = { buildIndex, matchSong, matchItem, isKnown, isSure };
 })();

@@ -117,7 +117,7 @@ flowchart TD
     C -- no --> P[Play]
     C -- yes, auto-skip on --> S[Skip: move on exactly one song; log it]
     C -- yes, auto-skip off --> W[Play; log it as seen]
-    S --> D{Auto-dislike on?}
+    S --> D{Auto-dislike on and a sure match?}
     D -- yes --> DL[Dislike too]
 ```
 
@@ -193,7 +193,9 @@ found in the old extension on 2026-11-11.
    when the video has loaded (its duration is a finite number above 0).
    Never jump to an arbitrary large time.
 5. Give up after 10 s. No timer keeps running after that.
-6. With auto-dislike on: press Dislike first. YouTube Music usually moves
+6. With auto-dislike on, and only for a sure match (an ID match, the person's
+   own lists, or Spotify's label; since 2026-12-01 a name-only match on a
+   shared list is skipped without a dislike): press Dislike first. YouTube Music usually moves
    on by itself after a dislike; only if the song hasn't changed after 2 s,
    run steps 2 to 5.
 7. A song that was already checked is never checked again while it plays.
@@ -224,7 +226,9 @@ One "Block artist" button just right of the repeat button, with a skip glyph
 (a circle with a slash, as on an UNO skip card). Decision 2026-11-12: the button matches the other player
 buttons, keeps their colors and spacing, and sits to the right of loop. It is built from a copy of the repeat button's own wrapper,
 so it has the controls' size, colours and spacing. Pressing it adds the
-playing song's whole credit to your artists and the song is skipped at once.
+playing song's lead artist to your artists (the first linked artist, or the
+first part the credit splits into safely; a band whose name holds a comma or
+"&" stays whole; 2026-12-01) and the song is skipped at once.
 Songs are blocked from the popup.
 
 ### Hiding on pages
