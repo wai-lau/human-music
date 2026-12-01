@@ -142,7 +142,16 @@
   if (setup.playing !== false) {
     const canvas = make('canvas', { width: '2', height: '2' });
     canvas.getContext('2d').fillRect(0, 0, 2, 2);
-    video.srcObject = canvas.captureStream(5);
+    const stream = canvas.captureStream(5);
+    // setup.audio: a real sound track too (a tone with high partials), so a recording has audio.
+    if (setup.audio) {
+      const ac = new AudioContext({ sampleRate: 44100 });
+      const out = ac.createMediaStreamDestination();
+      for (const f of [440, 9000, 12345]) { const o = ac.createOscillator(); o.frequency.value = f; const g = ac.createGain(); g.gain.value = 0.1; o.connect(g); g.connect(out); o.start(); }
+      for (const t of out.stream.getAudioTracks()) stream.addTrack(t);
+      window.__audioContext = ac;
+    }
+    video.srcObject = stream;
     video.play().catch(e => events.push({ type: 'play-failed', title: String(e) }));
   }
   render();
