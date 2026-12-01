@@ -1,4 +1,4 @@
-# Unit tests, lint and the investigator's tests on every push and pull request (2026-11-18). The end-to-end tests stay part of every release (`npm run release`).
+# Unit tests, lint, the Firefox add-on check and the investigator's tests on every push and pull request (2026-11-18). The end-to-end tests stay part of every release (`npm run release`).
 name: tests
 
 on:
@@ -29,5 +29,7 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm test
       - run: npm run lint
+      # Mozilla's add-on checker on the Firefox build (the same check addons.mozilla.org runs).
+      - run: npm run firefox:lint
       - run: npm test
         working-directory: research/investigator
