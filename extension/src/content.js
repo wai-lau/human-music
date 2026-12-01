@@ -7,8 +7,9 @@
   if (!Object.getOwnPropertyDescriptor(globalThis, 'HM')) globalThis.HM = {};
   const HM = globalThis.HM;
 
-  const rebuilds = key => key === HM.store.KEYS.user || key === HM.store.KEYS.settings || key === HM.store.KEYS.filterLists || key.startsWith(HM.store.listPrefix);
+  const rebuilds = key => key === HM.store.KEYS.user || key === HM.store.KEYS.settings || key === HM.store.KEYS.filterLists || key === HM.store.KEYS.heard || key.startsWith(HM.store.listPrefix);
   const rowKey = row => `${row.title}\n${row.artistLine}`;
+  const LOCAL_AUDIO_ID = 'local-audio';
   const safe = (fn, fallback) => { try { return fn(); } catch (e) { return fallback; } };
 
   // alive() turns false once this copy's extension is reloaded or removed: its chrome APIs
@@ -188,7 +189,7 @@
     let reloadGen = 0; // only the newest reload's index applies
     async function reload() {
       const gen = ++reloadGen;
-      const stored = await storage.get([HM.store.KEYS.user, HM.store.KEYS.settings, HM.store.KEYS.filterLists]);
+      const stored = await storage.get([HM.store.KEYS.user, HM.store.KEYS.settings, HM.store.KEYS.filterLists, HM.store.KEYS.heard]);
       if (gen !== reloadGen) return false;
       const user = { ...HM.store.emptyUser(), ...(stored[HM.store.KEYS.user] || {}) };
       const lists = Array.isArray(stored[HM.store.KEYS.filterLists]) ? stored[HM.store.KEYS.filterLists] : [];
@@ -201,8 +202,19 @@
       state.settings = HM.settings.sanitize(stored[HM.store.KEYS.settings]);
       const mode = HM.settings.effectiveMode(state.settings, calibrated);
       const threshold = HM.settings.threshold(mode);
+      // Local audio verdicts act like a list, only in Optimal and Aggressive, and only with the
+      // switch on; each one already needs two songs at 0.95 or more (HM.heard).
+      const heardList = [];
+      if (state.settings.localAudio !== false && (mode === 'optimal' || mode === 'aggressive') && HM.heard) {
+        const artists = safe(() => HM.heard.list(stored[HM.store.KEYS.heard]), []).map(a => ({
+          name: a.name,
+          channelId: a.ids.find(id => /^UC[\w-]{22}$/.test(id)),
+          confidence: a.confidence,
+        }));
+        if (artists.length) heardList.push({ id: LOCAL_AUDIO_ID, name: 'Heard by this browser', url: null, enabled: true, mode: 'act', builtIn: true, artists });
+      }
       state.index = HM.match.buildIndex({
-        filterLists: lists.map(l => ({ ...l, artists: (data[HM.store.listKey(l.id)] || {}).artists || [] })),
+        filterLists: lists.map(l => ({ ...l, artists: (data[HM.store.listKey(l.id)] || {}).artists || [] })).concat(heardList),
         user,
         threshold,
         site: /(^|\.)open\.spotify\.com$/.test(safe(() => doc.location.hostname, '') || '') ? 'spotify' : 'ytm',
@@ -310,7 +322,12 @@
 
     function capturePlayedSong(song) {
       if (!fingerprints) return;
-      if (!safe(() => fingerprints.enabled(), false)) return;
+      // The development copy records 30 s and sends the print for training; every copy with the
+      // switch on records 12 s and scores it here for local audio verdicts (nothing is sent).
+      const dev = safe(() => fingerprints.enabled(), false) === true;
+      const local = state.settings.localAudio !== false && !state.settings.paused && !!(HM.heard && HM.heardModel);
+      if (!dev && !local) return;
+      if (!dev && safe(() => doc.visibilityState === 'hidden', false)) return;
       if (state.captureRunning) return;
       const startKey = song.title + '\u0000' + song.artistLine;
       // A re-check of the same play (lists or settings changed) never records it again.
@@ -318,7 +335,8 @@
       state.recordedKey = startKey;
       state.captureRunning = true;
       state.captureSong = { title: song.title, artistLine: song.artistLine };
-      Promise.resolve().then(() => safe(() => fingerprints.capture(30, { mute: false }), null))
+      const seconds = dev ? 30 : 12;
+      Promise.resolve().then(() => safe(() => fingerprints.capture(seconds, { mute: false }), null))
         .catch(() => null)
         .then(async (captured) => {
           state.captureRunning = false;
@@ -327,15 +345,25 @@
           // Song changed during capture?
           const current = safe(() => site.readSong(doc), null);
           if (!songMatches(current, startKey)) return;
-          // Print and send
-          const fp = HM.fingerprint.fakeprint(captured);
-          fingerprints.send({
-            title: song.title,
-            artistLine: song.artistLine,
-            label: 'played',
-            seconds: 30,
-            print: Array.from(fp)
-          });
+          const print = safe(() => Array.from(HM.fingerprint.fakeprint(captured)), null);
+          if (!print) return;
+          if (local && captured.length >= 44100 * 5) {
+            const score = safe(() => HM.heard.score(print, HM.heardModel), 0);
+            const name = safe(() => HM.text.blockName(song.artistLine, song.credits), '');
+            const ids = Array.isArray(song.channelIds) ? song.channelIds.filter(id => typeof id === 'string') : [];
+            if (name) {
+              safe(() => HM.store.modify(storage, HM.store.KEYS.heard, cur => HM.heard.record(cur, { name, ids, title: song.title, score, at: now() })).catch(() => {}));
+            }
+          }
+          if (dev) {
+            fingerprints.send({
+              title: song.title,
+              artistLine: song.artistLine,
+              label: 'played',
+              seconds: 30,
+              print
+            });
+          }
         });
     }
 

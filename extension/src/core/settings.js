@@ -16,7 +16,9 @@
     refresh: 'daily',
     mode: 'lists',
     modeChosen: false,
-    investigate: false
+    investigate: false,
+    // Local audio verdicts: songs are scored in the browser as they play (2026-12-01).
+    localAudio: true
   };
 
   const MODES = ['off', 'lists', 'optimal', 'aggressive'];
@@ -37,7 +39,7 @@
     } else {
       out.lookahead = DEFAULTS.lookahead;
     }
-    const booleans = ['autoSkip', 'autoDislike', 'hidePageItems', 'playerButtons', 'plainPages'];
+    const booleans = ['autoSkip', 'autoDislike', 'hidePageItems', 'playerButtons', 'plainPages', 'localAudio'];
     for (const name of booleans) {
       if (typeof obj[name] === 'boolean') {
         out[name] = obj[name];
