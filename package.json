@@ -18,7 +18,8 @@
     "e2e": "playwright test -c e2e/playwright.config.mjs",
     "release": "node scripts/release.mjs release",
     "firefox:lint": "bash scripts/build-firefox.sh && web-ext lint --source-dir dist/firefox",
-    "firefox:drive": "node scripts/firefox-drive.mjs"
+    "firefox:drive": "node scripts/firefox-drive.mjs",
+    "live-check": "node scripts/live-check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
