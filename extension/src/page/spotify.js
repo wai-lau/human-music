@@ -242,6 +242,10 @@
       menu = doc.querySelector(SEL.menu);
       if (!menu) await wait(50);
     }
+    if (!menu) {
+      await PC.closeLateMenu(doc, () => doc.querySelector(SEL.menu));
+      return false;
+    }
     // The person may have started typing while the menu was opening: close ours, click nothing.
     if (menu && typeof opts.typing === 'function' && opts.typing()) {
       PC.dispatchEscape(doc, menu);
