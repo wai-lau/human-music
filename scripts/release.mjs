@@ -17,7 +17,7 @@
 //   { "publisherId": "...", "itemId": "...", "serviceAccountKey": "~/.keys/<service account>.json" }
 // ($HM_CWS_CONFIG points elsewhere.) The service account's JSON key is Google's own file.
 // Nothing here prints a key or a token.
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync } from 'fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync, existsSync } from 'fs';
 import { createSign } from 'crypto';
 import { execFileSync } from 'child_process';
 import { homedir, tmpdir } from 'os';
@@ -269,7 +269,11 @@ function loadConfig() {
   try { config = JSON.parse(readFileSync(path, 'utf8')); } catch (e) { throw new Error(`no config at ${path} (see the top of scripts/release.mjs)`, { cause: e }); }
   for (const k of ['publisherId', 'itemId', 'serviceAccountKey']) if (!config[k]) throw new Error(`${path} has no ${k}`);
   // scripts/with-release-keys.sh unlocks the key for one run and points HM_CWS_SA_KEY at it.
-  const serviceAccount = JSON.parse(readFileSync(process.env.HM_CWS_SA_KEY || home(config.serviceAccountKey), 'utf8'));
+  const saPath = process.env.HM_CWS_SA_KEY || home(config.serviceAccountKey);
+  if (!existsSync(saPath) && existsSync(home('~/.keys/human-music-release.tar.gpg'))) {
+    throw new Error('the release keys are locked: run it as scripts/with-release-keys.sh node scripts/release.mjs status (it asks for the passphrase)');
+  }
+  const serviceAccount = JSON.parse(readFileSync(saPath, 'utf8'));
   if (!serviceAccount.client_email || !serviceAccount.private_key) throw new Error('the service account key file has no client_email or private_key');
   return { config, serviceAccount };
 }
@@ -316,9 +320,13 @@ async function main(cmd, arg, arg2) {
         kind: arg || 'patch', head: arg2, ...deps, client, stage,
         writeVersion: v => writeFileSync(manifest, readFileSync(manifest, 'utf8').replace(/"version": "[^"]*"/, `"version": "${v}"`)),
       }));
+    } finally {
+      // Keep whatever was packed even when a later step (upload, publish) fails: the version may
+      // already be tagged and pushed, and its .crx and Firefox zip are still needed.
       mkdirSync(join(repo, 'dist'), { recursive: true });
       cpSync(stage, join(repo, 'dist'), { recursive: true });
-    } finally { rmSync(stage, { recursive: true, force: true }); }
+      rmSync(stage, { recursive: true, force: true });
+    }
     console.log(`done: ${version} is in Google's review queue; it goes live once approved`);
     return;
   }
