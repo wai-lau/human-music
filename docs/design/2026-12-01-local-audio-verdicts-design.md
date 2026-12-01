@@ -23,7 +23,16 @@ copy made from the player's own stream (2026-12-01):
 | Songs skipped as listed AI | 27 | 0.77 | 11 |
 | Songs that played (not on any list) | 99 | 0.19 | 1 |
 
-On previews, requiring two songs at 0.8 or more flagged 0 of 761 people.
+Joined with the server's verdicts (the artists the other checks judged), the same recordings give:
+
+| Player recordings, by the artist's verdict | Songs | Scored 0.8 or more | Artists with two songs, both 0.8 or more |
+|---|---|---|---|
+| Made by people | 88 (61 artists) | 0 | 0 of 21 |
+| AI | 27 (1 artist) | 11 | 1 of 1 |
+
+No made-by-people recording reached 0.8; the AI side is still a single artist, so the catch rate on
+the player's stream is not known yet. On previews, requiring two songs at 0.8 or more flagged 0 of
+761 people.
 
 ## Part 1: the extension
 
@@ -59,12 +68,12 @@ flowchart LR
 
 ## Part 2: the server
 
-- The audio layer keeps each preview's fakeprint (510 numbers) with the artist and the date.
+- The audio layer keeps each preview's fakeprint (510 numbers) with the artist and the date (live since 2026-12-01).
 - `export-training` writes one line per kept fakeprint with the artist's current verdict and the
   layer that made it, skipping verdicts the audio layer made itself (so the model never learns
   from its own calls). The development copy's player prints join the same export, labelled from
   the artist's verdict where one exists.
-- `research/fakeprint` gains a retraining script: it reads the export, cross-validates by artist,
+- `research/fakeprint/from_export.py` turns the export into the `.npz` that `train.py` reads (done); the retraining step: it reads the export, cross-validates by artist,
   and writes a candidate `model.json` with its catch rate and people-flagged rate. A candidate
   replaces the live model only when it flags no more people than the current one; the owner
   approves the numbers before a release or deploy carries it.
