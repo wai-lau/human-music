@@ -223,8 +223,11 @@
       const doSkip = () => {
         state.captureRunning = false;
         state.captureSong = null;
-        safe(() => state.skipper.skip({ dislikeFirst: state.settings.autoDislike }));
-        log(state.settings.autoDislike ? 'disliked' : 'skipped', song, match);
+        // A dislike is saved to the person's account: only for a sure match (an ID, their own
+        // lists, Spotify's label); a name-only match on a shared list is just skipped.
+        const dislike = !!state.settings.autoDislike && safe(() => HM.match.isSure(state.index, match, song), false) === true;
+        safe(() => state.skipper.skip({ dislikeFirst: dislike }));
+        log(dislike ? 'disliked' : 'skipped', song, match);
       };
       // Skip immediately if fingerprinting unavailable or already capturing, or while the page
       // is hidden: Chrome slows a background window's timers once it goes silent, and the muted
@@ -582,7 +585,8 @@
     function block() {
       const song = safe(() => site.readSong(doc), null);
       if (!song) return;
-      const credit = HM.text.leadCredit(song.artistLine);
+      // The lead artist, not the whole credit line: "A, B" as one entry blocked only that pairing.
+      const credit = HM.text.blockName(song.artistLine, song.credits);
       if (!credit) return;
       const failed = () => log('block-failed', song, null);
       Promise.resolve()
