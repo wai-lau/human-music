@@ -33,6 +33,8 @@ developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 > • Built-in lists: Zoundhub, Cevval's AI music list, Human Music's own
 >   verdicts, Soul Over AI (CC BY 4.0) and, on Spotify, Spotify's own "AI
 >   Persona" label, plus your own artists and any list you subscribe to
+> • Listens for AI-generated songs on YouTube Music in your browser (nothing
+>   is sent); an artist counts only once two songs sound clearly AI-generated
 > • Turn any list off in one click, and one switch keeps a listed artist
 >   playing
 > • Human Music's verdicts cover new artists that no list has yet; you choose

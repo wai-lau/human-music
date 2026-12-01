@@ -1,7 +1,7 @@
 # Privacy policy
 
 Human Music: AI Music Blocker, the browser extension in this repository.
-Last updated: 24 November 2026.
+Last updated: 1 December 2026.
 
 Human Music collects nothing about you and sends nothing about you anywhere. It reads the music
 pages you open so it can do its one job, and everything it keeps stays on your computer.
@@ -12,7 +12,12 @@ Human Music runs only on music.youtube.com and open.spotify.com. On those pages 
 that are playing, queued or shown on the home page and in search: the song title, the artist names,
 the album, the cover picture's address, and the artist's YouTube channel ID or Spotify ID. It
 compares them with the lists you have turned on, so it can skip a listed song, take it out of the
-queue, or hide it on the page. It reads nothing on any other website. Because it marks and hides items on those pages, the sites can tell the
+queue, or hide it on the page. It reads nothing on any other website.
+
+On YouTube Music it also listens to a song that plays on, for 12 seconds, unless you turn off
+"Listen for AI-generated music" in the popup. It turns those seconds into a score for how
+AI-generated the song sounds, right there in the browser, and then discards the audio. Only the
+score is kept, under the artist's name. Nothing it hears or works out leaves your computer. Because it marks and hides items on those pages, the sites can tell the
 extension is installed.
 
 ## What it keeps on your computer
@@ -22,6 +27,8 @@ It stores these in the browser's own extension storage, on your computer only:
 - your settings;
 - your own lists of artists, songs and keywords;
 - copies of the lists you subscribe to;
+- the audio scores described above: up to 10 songs per artist and 2,000 artists, which you can
+  clear from the popup;
 - a log of what it skipped, removed from the queue or hid, kept so you can check its work. The
   Web Store copy keeps up to 20,000 entries.
 
