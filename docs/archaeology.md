@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-01 | Rule checks that need no LLM (release history, album cadence) run on the server, not in the extension. | The extension keeps its promise to send nothing and asks for no extra site permissions; the verdicts still reach every copy through the daily list. |
 | 2026-12-01 | The extension analyses songs as they play (on by default, nothing leaves the browser); an artist gets a local AI verdict only when two different songs both score 0.95 or more on the audio model, and only then does it act. | Catches AI-generated artists no list has yet, while keeping the bar high enough that a real person is very unlikely to be skipped. |
 | 2026-12-01 | "Also dislike it" acts only on sure matches (an ID match, the user's own lists, or Spotify's label); a name-only match on a shared list is skipped without a dislike. | A dislike is saved to the account; a wrong skip is harmless, a wrong dislike is not. |
 | 2026-12-01 | The player's block button blocks the song's lead artist, not the whole credit line. | Blocking "A, B" as one entry blocked only that exact pairing. |
