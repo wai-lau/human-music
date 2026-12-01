@@ -266,14 +266,19 @@
       }
 
       // Wait for menu popup (up to 1500 ms)
-      const popup = await PC.waitFor(() => {
+      const findPopup = () => {
         const popups = doc.querySelectorAll(SEL.menuPopup);
         for (let i = 0; i < popups.length; i++) {
           if (popups[i].offsetParent !== null) return popups[i];
         }
         return null;
-      }, 1500, 50);
-      if (!popup) return false; // nothing opened: nothing to close
+      };
+      const popup = await PC.waitFor(findPopup, 1500, 50);
+      if (!popup) {
+        // Nothing opened yet: close it if it opens late, then give up for this pass.
+        await PC.closeLateMenu(doc, findPopup);
+        return false;
+      }
 
       // The person may have started typing while the menu was opening: close ours, click nothing.
         if (typeof opts.typing === 'function' && opts.typing()) {

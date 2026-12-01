@@ -135,6 +135,14 @@
     }
   }
 
+  // The row menu we asked for may open only after our wait gave up. Watch a little longer and
+  // close it if it shows, so it is not left open over the queue (where a click could land on a
+  // listed row's menu). Returns whether an Escape was sent.
+  async function closeLateMenu(doc, find, ms) {
+    const menu = await waitFor(find, ms || 1500, 50);
+    return menu ? dispatchEscape(doc, menu) : false;
+  }
+
   // Right-click on an element (for menu when the menu button isn't there).
   function rightClickFallback(doc, el) {
     const View = (doc.defaultView && doc.defaultView.MouseEvent) || MouseEvent;
@@ -151,6 +159,7 @@
     removeQueueRowWrap,
     waitFor,
     dispatchEscape,
+    closeLateMenu,
     menuVisible,
     rightClickFallback,
   };
