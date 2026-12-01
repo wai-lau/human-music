@@ -138,7 +138,7 @@
       }
 
       return {
-        skip({ dislikeFirst = false } = {}) {
+        skip({ dislikeFirst = false, unlikeFirst = false } = {}) {
           if (busy) return;
 
           busy = true;
@@ -155,6 +155,11 @@
             skipDone();
             if (onGiveUp) { try { onGiveUp(song); } catch (e) { /* reporting only */ } }
             return;
+          }
+
+          // A liked song loses its like first (clickUnlike presses Like only when it is on).
+          if (unlikeFirst && typeof page.clickUnlike === 'function') {
+            try { page.clickUnlike(); } catch (e) { /* the skip goes on */ }
           }
 
           if (dislikeFirst) {
