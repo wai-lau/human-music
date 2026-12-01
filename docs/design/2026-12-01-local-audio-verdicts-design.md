@@ -1,6 +1,6 @@
 # Local audio verdicts, and training the audio model on outcomes
 
-2026-12-01. Draft for approval.
+2026-12-01. Approved and built (part 1 on YouTube Music; part 2 live on the server).
 
 ## Why
 
@@ -55,10 +55,10 @@ flowchart LR
   by a list are skipped as today and not recorded.
 - **Scores.** Each artist keeps the best score of each distinct song (at most the last 10 songs
   per artist, stored locally), so one odd recording can't decide.
-- **Verdict.** With two or more distinct songs, the artist gets a local AI verdict whose
-  confidence is 100 x the lower of its two best scores. The filtering level decides whether it
-  acts, exactly as for the published verdicts: Optimal at 94 or more, Aggressive at 80 or more,
-  List only never. Never skip always wins.
+- **Verdict.** Only when two different songs each score 0.95 or more does the artist get a
+  local AI verdict (confidence 100 x the lower of the two). It then acts in Optimal and
+  Aggressive; List only never. A lower score never acts. Never skip always wins.
+- **Where.** YouTube Music only for now: the Spotify content script has no recording yet.
 - **Seen in the popup.** The log names it ("heard as AI, 2 songs, confidence 96"), and its
   "Always show" works as for any match. A list "Heard by this browser" in the Lists tab shows the
   artists and can be switched off or cleared.
@@ -84,6 +84,7 @@ flowchart LR
   only exists while it plays).
 - Sending local scores to the server from store copies.
 
-## Open for the owner
+## Decided
 
-- On by default with a switch to turn it off, or off by default until the numbers grow.
+- On by default, with a switch to turn it off (2026-12-01).
+- Acts only when very certain: two different songs at 0.95 or more (2026-12-01).

@@ -30,6 +30,11 @@ investigator I run on my own server, which checks new artists and publishes
 a [public list](https://github.com/wai-lau/human-music-verdicts) once a day.
 Each verdict is checked again every month.
 
+On YouTube Music it can also listen for itself: it scores each song as it plays,
+in your browser, and once two songs by the same artist sound clearly
+AI-generated, that artist is treated like a listed one. Nothing it hears leaves
+your computer, and a switch in the popup turns it off.
+
 Skipping a real musician is the worst mistake it can make, so when it isn't
 sure, the song plays. An artist on your Never skip list always plays.
 
