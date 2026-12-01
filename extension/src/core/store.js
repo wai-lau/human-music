@@ -11,7 +11,8 @@
       filterLists: 'hm.filterLists',
       log: 'hm.log',
       bundled: 'hm.bundled',
-      investigator: 'hm.investigator'
+      investigator: 'hm.investigator',
+      heard: 'hm.heard'
     },
     listPrefix: 'hm.list.',
     listKey: function (id) {
