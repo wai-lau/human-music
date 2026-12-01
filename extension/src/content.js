@@ -30,6 +30,7 @@
       clickNext: () => site.clickNext(doc),
       pressNextKey: () => site.pressNextKey(doc),
       clickDislike: () => site.clickDislike(doc),
+      clickUnlike: () => (site.clickUnlike ? site.clickUnlike(doc) : false),
       videoDuration: () => site.videoDuration(doc),
       videoSrc: () => (site.videoSrc ? site.videoSrc(doc) : null),
       videoState: () => (site.videoState ? site.videoState(doc) : null),
@@ -237,8 +238,11 @@
         state.captureSong = null;
         // A dislike is saved to the person's account: only for a sure match (an ID, their own
         // lists, Spotify's label); a name-only match on a shared list is just skipped.
-        const dislike = !!state.settings.autoDislike && safe(() => HM.match.isSure(state.index, match, song), false) === true;
-        safe(() => state.skipper.skip({ dislikeFirst: dislike }));
+        const sure = safe(() => HM.match.isSure(state.index, match, song), false) === true;
+        const dislike = !!state.settings.autoDislike && sure;
+        // Unlike too: only a song the person liked, and only for a sure match.
+        const unlike = !!state.settings.autoUnlike && sure;
+        safe(() => state.skipper.skip({ dislikeFirst: dislike, unlikeFirst: unlike }));
         log(dislike ? 'disliked' : 'skipped', song, match);
       };
       // Skip immediately if fingerprinting unavailable or already capturing, or while the page

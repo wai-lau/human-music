@@ -331,6 +331,7 @@ Three tabs. Log comes first and the popup opens on it (2026-11-13).
 | Lookahead distance | 10 (0 to 25; 0 = off) |
 | Auto-skip a playing match | on |
 | Auto-dislike | off |
+| Auto-unlike (YouTube Music; a liked song that is skipped for a sure match loses its like; a song not liked is never touched; 2026-12-01) | off |
 | Hide listed artists on pages | on |
 | Player buttons | on |
 | Pause Human Music | off (one switch stops everything) |

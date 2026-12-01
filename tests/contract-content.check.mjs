@@ -35,8 +35,8 @@ function boot({ settings = {}, user = {}, artists = ['The Velvet Sundown', 'Afte
   return { ctx, storage, builds: () => builds };
 }
 
-function page({ title = 'Dust on the Wind', artist = 'The Velvet Sundown', queue = [], nextMoves = true } = {}) {
-  const clicks = { next: 0, dislike: 0, removed: [] };
+function page({ title = 'Dust on the Wind', artist = 'The Velvet Sundown', queue = [], nextMoves = true, liked = false } = {}) {
+  const clicks = { next: 0, dislike: 0, unlike: 0, like: 0, removed: [] };
   const ti = el('div', { class: 'ytmusicTrackInfoTitle' }, title);
   const by = el('div', { class: 'ytmusicTrackInfoByline' }, `${artist} • Album • 2025`);
   const setSong = (a, b) => { ti.textContent = a; by.textContent = `${b} • Album • 2025`; };
@@ -46,6 +46,8 @@ function page({ title = 'Dust on the Wind', artist = 'The Velvet Sundown', queue
   next.addEventListener('click', goNext);
   const dis = el('button', { 'aria-pressed': 'false' });
   dis.addEventListener('click', () => { clicks.dislike++; dis.setAttribute('aria-pressed', 'true'); });
+  const like = el('button', { 'aria-pressed': liked ? 'true' : 'false' });
+  like.addEventListener('click', () => { if (like.getAttribute('aria-pressed') === 'true') { clicks.unlike++; like.setAttribute('aria-pressed', 'false'); } else { clicks.like++; like.setAttribute('aria-pressed', 'true'); } });
   const popup = el('ytmusic-menu-popup-renderer', {});
   const dropdown = el('tp-yt-iron-dropdown', { style: { display: 'none' } }, popup);
   const rows = queue.map(([qt, qa], i) => {
@@ -60,7 +62,7 @@ function page({ title = 'Dust on the Wind', artist = 'The Velvet Sundown', queue
     });
     return row;
   });
-  const doc = makeDocument(el('ytmusic-miniplayer', {}, ti, by, el('dislike-button-view-model', {}, dis), next), el('div', { id: 'queue' }, ...rows), dropdown);
+  const doc = makeDocument(el('ytmusic-miniplayer', {}, ti, by, el('like-button-view-model', {}, like), el('dislike-button-view-model', {}, dis), next), el('div', { id: 'queue' }, ...rows), dropdown);
   doc.addEventListener('keydown', e => { if (e.key === 'Escape') dropdown.style.display = 'none'; if (e.key === 'j') goNext(); });
   return { doc, clicks, setSong, queueTitles: () => [...doc.querySelectorAll('#queue ytmusic-player-queue-item')].map(r => r.querySelector('.song-title').textContent) };
 }
@@ -95,6 +97,28 @@ else {
     const b = boot({ settings: { autoDislike: true } }); const p = page();
     const { a } = await app(b, p); await a.flush();
     return (p.clicks.dislike === 0 && p.clicks.next === 1 && (await log(b))[0]?.event === 'skipped') || J({ clicks: p.clicks, l: await log(b) });
+  });
+  // "Also unlike it" (2026-12-01): a liked song that is skipped loses its like, only for a sure
+  // match (like the dislike); a song that is not liked is never touched (never liked by us).
+  await t('autoUnlike, liked, sure match: the like is removed, then Next', async () => {
+    const b = boot({ settings: { autoUnlike: true }, user: { artists: ['The Velvet Sundown'] } }); const p = page({ liked: true });
+    const { a } = await app(b, p); await a.flush();
+    return (p.clicks.unlike === 1 && p.clicks.like === 0 && p.clicks.next >= 1) || J({ clicks: p.clicks });
+  });
+  await t('autoUnlike, not liked: the like button is never pressed', async () => {
+    const b = boot({ settings: { autoUnlike: true }, user: { artists: ['The Velvet Sundown'] } }); const p = page();
+    const { a } = await app(b, p); await a.flush();
+    return (p.clicks.unlike === 0 && p.clicks.like === 0 && p.clicks.next === 1) || J({ clicks: p.clicks });
+  });
+  await t('autoUnlike, liked, name-only match on a shared list: like kept, Next', async () => {
+    const b = boot({ settings: { autoUnlike: true } }); const p = page({ liked: true });
+    const { a } = await app(b, p); await a.flush();
+    return (p.clicks.unlike === 0 && p.clicks.next === 1) || J({ clicks: p.clicks });
+  });
+  await t('autoUnlike off: a liked song keeps its like', async () => {
+    const b = boot({ user: { artists: ['The Velvet Sundown'] } }); const p = page({ liked: true });
+    const { a } = await app(b, p); await a.flush();
+    return (p.clicks.unlike === 0 && p.clicks.next === 1) || J({ clicks: p.clicks });
   });
   await t('autoSkip off: no Next, log seen', async () => {
     const b = boot({ settings: { autoSkip: false } }); const p = page();

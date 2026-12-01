@@ -153,6 +153,17 @@
     } catch (e) { /* no page to press on: nothing to do */ }
   }
 
+  // Removes the person's like from the playing song: presses Like only when it is on. Returns
+  // whether it pressed. A song that isn't liked is never touched.
+  function clickUnlike(doc) {
+    const player = findPlayer(doc);
+    if (!player) return false;
+    const likeBtn = player.el.querySelector(player.layout === 'new' ? SEL.likeNew : SEL.likeOld);
+    if (!likeBtn || likeBtn.getAttribute('aria-pressed') !== 'true') return false;
+    likeBtn.click();
+    return true;
+  }
+
   function clickDislike(doc) {
     const player = findPlayer(doc);
     if (!player) return false;
@@ -685,6 +696,7 @@
     clickNext,
     pressNextKey,
     clickDislike,
+    clickUnlike,
     videoDuration,
     videoSrc,
     seekTo,
