@@ -152,6 +152,24 @@ await t('a lists or settings change during a recording does not skip early or re
   r.release(); await settle(r.clock, 100); await settle(r.clock, 1000);
   return (early === 0 && r.captures.length === 1 && r.calls.next >= 1 && r.sent.length === 1) || J({ early, captures: r.captures.length, next: r.calls.next, sent: r.sent.length });
 });
+await t('the artist goes on Never skip during the recording: no skip when it ends', async () => {
+  const r = await start({ song: LISTED });
+  await r.storage.set({ 'hm.user': { artists: [], songs: [], keywords: [], neverSkip: ['The Velvet Sundown'] } });
+  await settle(r.clock, 400); await settle(r.clock, 400);
+  r.release(); await settle(r.clock, 100); await settle(r.clock, 1000);
+  return r.calls.next === 0 || J({ next: r.calls.next });
+});
+await t('filtering is paused during the recording: no skip when it ends, nor from the 20 s timer', async () => {
+  const a = await start({ song: LISTED });
+  await a.storage.set({ 'hm.settings': { ...a.HM.settings.DEFAULTS, autoSkip: true, autoDislike: false, investigate: false, paused: true } });
+  await settle(a.clock, 400); await settle(a.clock, 400);
+  a.release(); await settle(a.clock, 100); await settle(a.clock, 1000);
+  const b = await start({ song: LISTED, capture: 'hang' });
+  await b.storage.set({ 'hm.settings': { ...b.HM.settings.DEFAULTS, autoSkip: true, autoDislike: false, investigate: false, paused: true } });
+  await settle(b.clock, 400); await settle(b.clock, 400);
+  await settle(b.clock, 21000); await settle(b.clock, 1000);
+  return (a.calls.next === 0 && b.calls.next === 0) || J({ a: a.calls.next, b: b.calls.next });
+});
 await t('the song changes during a recording: the recording is cancelled (its mute ends at once)', async () => {
   const r = await start({ song: LISTED });
   r.box.song = OTHER; await r.app.checkPlaying(); await settle(r.clock, 100);
