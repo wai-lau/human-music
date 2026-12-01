@@ -44,8 +44,8 @@ run([
     (ff.browser_specific_settings.gecko.id === 'human-music@wai-lau' && parseInt(ff.browser_specific_settings.gecko.strict_min_version, 10) >= 140) || JSON.stringify(ff.browser_specific_settings)],
   ['declares no data collection (AMO requires it for new extensions)', () =>
     JSON.stringify(ff.browser_specific_settings.gecko.data_collection_permissions) === '{"required":["none"]}' || JSON.stringify(ff.browser_specific_settings.gecko)],
-  ['the build has no dev-copy, my-lists.json, capture.js or fingerprint.js, and the lists index does not name my-lists.json', () =>
-    (['dev-copy', 'lists/my-lists.json', 'src/core/capture.js', 'src/core/fingerprint.js'].every(f => !existsSync(join(out, f))) && !readFileSync(join(out, 'lists/index.json'), 'utf8').includes('my-lists')) || 'dev-only file present'],
+  ['the build has no dev-copy or my-lists.json, and the lists index does not name my-lists.json', () =>
+    (['dev-copy', 'lists/my-lists.json'].every(f => !existsSync(join(out, f))) && !readFileSync(join(out, 'lists/index.json'), 'utf8').includes('my-lists')) || 'dev-only file present'],
   ['no management permission is requested (getSelf needs none)', () => !(ff.permissions || []).includes('management') || 'management present'],
   ['everything else matches the packed Chrome manifest (no development-only permission)', () => {
     const strip = m => { const c = { ...m }; delete c.background; delete c.browser_specific_settings; return JSON.stringify(c); };

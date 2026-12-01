@@ -1,14 +1,16 @@
 // The store packages leave out what only the development copy uses. 2026-11-18: the committed manifest keeps unlimitedStorage, so the unpacked development copy keeps its
 // whole log, and every packed copy (Chrome .crx, Firefox zip) has it removed and keeps up to
 // HM.log.STORE_CAP entries inside Chrome's 10 MB.
-// Packed copies also drop the dormant audio-capture code and the owner's personal list backup
+// Packed copies also drop the owner's personal list backup
 // (lists/my-lists.json, which scripts/save-lists.sh fills): friends get neither.
 // Usage: node scripts/store-manifest.mjs <manifest.json>   (rewrites the staged folder in place)
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 export const DEV_ONLY_PERMISSIONS = ['unlimitedStorage'];
-export const DEV_ONLY_SCRIPTS = ['src/core/capture.js', 'src/core/fingerprint.js'];
+// Since 2026-12-01 the recording code ships in every copy: songs are scored in the browser for
+// local audio verdicts. Only sending stays with the development copy (its dev-copy marker).
+export const DEV_ONLY_SCRIPTS = [];
 export const DEV_ONLY_LISTS = 'lists/my-lists.json';
 
 export function storeManifest(manifest) {

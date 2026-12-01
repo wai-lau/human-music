@@ -10,7 +10,7 @@ import { join, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PERMISSIONS = ['scripting', 'storage'];
-const BANNED_FILES = ['dev-copy', 'lists/my-lists.json', 'src/core/capture.js', 'src/core/fingerprint.js'];
+const BANNED_FILES = ['dev-copy', 'lists/my-lists.json'];
 
 // Returns a list of problems (empty when the tree is fine).
 export function verifyTree(dir, { version = null, firefox = false } = {}) {
@@ -22,9 +22,6 @@ export function verifyTree(dir, { version = null, firefox = false } = {}) {
     problems.push(`permissions are ${JSON.stringify(manifest.permissions)}, not ${JSON.stringify(PERMISSIONS)}`);
   }
   if (version && manifest.version !== version) problems.push(`manifest version ${manifest.version} is not the release version ${version}`);
-  for (const cs of manifest.content_scripts || []) {
-    for (const f of cs.js || []) if (/(^|\/)(capture|fingerprint)\.js$/.test(f)) problems.push(`content script ${f} is listed in the manifest`);
-  }
   try {
     const index = JSON.parse(readFileSync(join(dir, 'lists/index.json'), 'utf8'));
     if ((index.files || []).some(f => f && f.file === 'my-lists.json')) problems.push('lists/index.json still lists my-lists.json');

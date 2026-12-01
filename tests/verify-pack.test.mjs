@@ -41,11 +41,11 @@ run([
     const d = fake(); writeFileSync(join(d, 'lists/index.json'), JSON.stringify({ files: [{ file: 'my-lists.json', kind: 'backup' }] }));
     return has(verifyTree(d), /index/);
   }],
-  ['capture.js and fingerprint.js files are refused', () => {
-    const p = verifyTree(fake({}, ['src/core/capture.js', 'src/core/fingerprint.js']));
-    return (has(p, /capture/) === true && has(p, /fingerprint/) === true) || JSON.stringify(p);
+  // Since 2026-12-01 the recording code ships in every copy (local audio verdicts).
+  ['capture.js and fingerprint.js now ship in store packs', () => {
+    const p = verifyTree(fake({ content_scripts: [{ js: ['src/core/capture.js'] }] }, ['src/core/capture.js', 'src/core/fingerprint.js']));
+    return !p.some(x => /capture|fingerprint/.test(x)) || JSON.stringify(p);
   }],
-  ['the manifest listing capture.js is refused', () => has(verifyTree(fake({ content_scripts: [{ js: ['src/core/capture.js'] }] })), /capture/)],
   ['unlimitedStorage (any extra permission) is refused', () => has(verifyTree(fake({ permissions: ['scripting', 'storage', 'unlimitedStorage'] })), /permissions/)],
   ['a missing permission is refused', () => has(verifyTree(fake({ permissions: ['storage'] })), /permissions/)],
   ['a wrong version is refused', () => has(verifyTree(fake(), { version: '1.2.4' }), /version/)],
@@ -61,7 +61,7 @@ run([
   }],
   ['the staged real extension passes verify-pack at its own version', () => stagedProblems.length === 0 || JSON.stringify(stagedProblems)],
   ['staging removed the dev-only files and the index entry', () =>
-    (!existsSync(join(staged, 'lists/my-lists.json')) && !existsSync(join(staged, 'src/core/capture.js')) && !existsSync(join(staged, 'src/core/fingerprint.js')) && !readFileSync(join(staged, 'lists/index.json'), 'utf8').includes('my-lists')) || 'files remain'],
+    (!existsSync(join(staged, 'lists/my-lists.json')) && existsSync(join(staged, 'src/core/capture.js')) && existsSync(join(staged, 'src/core/fingerprint.js')) && !readFileSync(join(staged, 'lists/index.json'), 'utf8').includes('my-lists')) || 'files remain'],
   ['the committed extension, unstaged, is refused (so the check can fail)', () => has(verifyTree(join(root, 'extension'), { version: real.version }), /permissions|capture|my-lists/)],
   ['the committed manifest sets minimum_chrome_version 110', () => real.minimum_chrome_version === '110' || String(real.minimum_chrome_version)],
 ]);
