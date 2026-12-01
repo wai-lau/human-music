@@ -249,7 +249,15 @@
       }, null);
     }
 
-    function beginCapture(song, match, startKey, doSkip) {
+    function beginCapture(song, match, startKey, doSkipNow) {
+      // The recording takes 12 s or more; lists, Never skip or the mode may change meanwhile.
+      // Skip only if the song is still one to skip, else just end the recording's state.
+      const doSkip = () => {
+        const cur = safe(() => site.readSong(doc), null);
+        if (!state.settings.paused && state.settings.autoSkip && cur && matchSong(cur)) { doSkipNow(); return; }
+        state.captureRunning = false;
+        state.captureSong = null;
+      };
       state.captureRunning = true;
       state.captureSong = { title: song.title, artistLine: song.artistLine };
       let settled = false;
