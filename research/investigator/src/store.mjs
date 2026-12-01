@@ -63,6 +63,14 @@ CREATE TABLE IF NOT EXISTS player_prints (
   seconds INTEGER NOT NULL,
   print TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS audio_prints (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL,
+  keys TEXT NOT NULL,
+  name TEXT NOT NULL,
+  print TEXT NOT NULL,
+  prob REAL NOT NULL
+);
 `;
 
 function checkVerdict(v) {
@@ -331,6 +339,23 @@ export function openStore(path) {
         SELECT id, at, title, artist_line as artistLine, label, seconds, print FROM player_prints ORDER BY id ASC
       `).all().map(row => ({
         ...row,
+        print: JSON.parse(row.print),
+      }));
+    },
+
+    putAudioPrint({ at, keys, name, print, prob }) {
+      const row = db.prepare(`
+        INSERT INTO audio_prints (at, keys, name, print, prob) VALUES (?, ?, ?, ?, ?)
+      `).run(at, JSON.stringify(keys), name, JSON.stringify(Array.from(print)), prob);
+      return row.lastInsertRowid;
+    },
+
+    listAudioPrints() {
+      return db.prepare(`
+        SELECT id, at, keys, name, print, prob FROM audio_prints ORDER BY id ASC
+      `).all().map(row => ({
+        ...row,
+        keys: JSON.parse(row.keys),
         print: JSON.parse(row.print),
       }));
     },

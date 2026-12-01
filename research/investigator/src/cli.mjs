@@ -20,9 +20,10 @@ import { decide } from './answer.mjs';
 import { DEFAULT_DATA_DIR, dbPath } from './main.mjs';
 import { createQueue } from './queue.mjs';
 import { openStore } from './store.mjs';
+import { artistKeys } from './names.mjs';
 
 const KEY_SHAPE = /^(sp|yt|nm):.{1,300}$/s;
-const USAGE = 'usage: node src/cli.mjs status | resume | recheck <key> | recheck-status | calibrate-run [--model opus|sonnet] [--seed N] [--soul-over-ai <path>] [--people <path>] | calibrate | accept-calibration | checklist-run --ai <path> --people <path> [--model opus|sonnet] | checklist-report [--model opus|sonnet] | shlabs-run --ai <path> --people <path> [--max N] | shlabs-report | export-prints';
+const USAGE = 'usage: node src/cli.mjs status | resume | recheck <key> | recheck-status | calibrate-run [--model opus|sonnet] [--seed N] [--soul-over-ai <path>] [--people <path>] | calibrate | accept-calibration | checklist-run --ai <path> --people <path> [--model opus|sonnet] | checklist-report [--model opus|sonnet] | shlabs-run --ai <path> --people <path> [--max N] | shlabs-report | export-prints | export-training';
 // In the repo the sample files sit beside the service; on the droplet pass their paths.
 const DEFAULT_SOA = new URL('../calibration/soul-over-ai.json', import.meta.url);
 const DEFAULT_PEOPLE = new URL('../../calibration/known-people.json', import.meta.url);
@@ -32,7 +33,7 @@ const val = (v) => (typeof v === 'string' && v.trim() !== '' ? v.trim() : undefi
 
 export async function runCli(argv, env, { out = (l) => console.log(l), now = () => new Date(), investigate = realInvestigate, fetchPage, shlabs } = {}) {
   const [command, ...rest] = argv;
-  if (!['status', 'resume', 'recheck', 'recheck-status', 'calibrate-run', 'calibrate', 'accept-calibration', 'checklist-run', 'checklist-report', 'shlabs-run', 'shlabs-report', 'export-prints'].includes(command)) {
+  if (!['status', 'resume', 'recheck', 'recheck-status', 'calibrate-run', 'calibrate', 'accept-calibration', 'checklist-run', 'checklist-report', 'shlabs-run', 'shlabs-report', 'export-prints', 'export-training'].includes(command)) {
     out(USAGE);
     return 1;
   }
@@ -154,6 +155,25 @@ export async function runCli(argv, env, { out = (l) => console.log(l), now = () 
       const prints = store.listPlayerPrints();
       for (const p of prints) {
         out(JSON.stringify(p));
+      }
+      return 0;
+    }
+
+    if (command === 'export-training') {
+      const labelled = (keys) => {
+        const v = store.findVerdict(keys);
+        if (!v || v.verdict === 'unsure' || v.model === 'fakeprint') return null;
+        return { verdict: v.verdict, confidence: v.confidence, model: v.model };
+      };
+      for (const p of store.listAudioPrints()) {
+        const v = labelled(p.keys);
+        if (v) out(JSON.stringify({ source: 'preview', at: p.at, name: p.name, prob: p.prob, print: p.print, ...v }));
+      }
+      for (const p of store.listPlayerPrints()) {
+        const name = String(p.artistLine).split(' • ')[0].split(/, | & /)[0].trim();
+        if (!name) continue;
+        const v = labelled(artistKeys({ name }));
+        if (v) out(JSON.stringify({ source: 'player', at: p.at, name, label: p.label, print: p.print, ...v }));
       }
       return 0;
     }

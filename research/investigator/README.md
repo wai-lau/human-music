@@ -106,7 +106,7 @@ Each file in `tests/` prints `N/N pass` and the run stops at the first failing f
 
 ## Owner commands
 
-Run as the service's user with the same environment file loaded: `node src/cli.mjs status`, `resume`, `recheck <key>`, `calibrate-run`, `calibrate` and `accept-calibration`. `resume` lifts a pause. `calibrate-run` investigates the labelled calibration sample (`--model opus|sonnet`, `--seed N`). `calibrate` fits the confidence mapping from the stored samples and prints the report; it does not run Claude. `accept-calibration` is the only command that turns the mapping on and marks the published list `calibrated: true`.
+Run as the service's user with the same environment file loaded: `node src/cli.mjs status`, `resume`, `recheck <key>`, `calibrate-run`, `calibrate` and `accept-calibration`. `resume` lifts a pause. `calibrate-run` investigates the labelled calibration sample (`--model opus|sonnet`, `--seed N`). `calibrate` fits the confidence mapping from the stored samples and prints the report; it does not run Claude. `accept-calibration` is the only command that turns the mapping on and marks the published list `calibrated: true`. `export-training` prints, one JSON object per line, every kept audio-model run and every player print together with the artist's verdict, leaving out artists with no verdict, unsure ones and verdicts the audio model made itself; it is what the model is retrained on.
 
 ## Install
 
