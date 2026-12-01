@@ -44,6 +44,8 @@ const cases = [
       'src/core/skipper.js',
       'src/core/capture.js',
       'src/core/fingerprint.js',
+      'src/core/heard-model.js',
+      'src/core/heard.js',
       'src/page/common.js',
       'src/page/ytm.js',
       'src/content.js'
