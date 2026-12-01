@@ -315,6 +315,12 @@ list = lists[HM.store.KEYS.filterLists][i];
         await wellKnownReady;
         const stored = (await storage.get(HM.store.listKey(id)))[HM.store.listKey(id)];
         const oldArtists = stored && Array.isArray(stored.artists) ? stored.artists : [];
+        // An update that comes back empty (an empty file, or an error page read as a text list)
+        // must not wipe a list that had entries: keep the stored copy and count a failed refresh.
+        if (oldArtists.length && !(listData.artists && listData.artists.length)) {
+          await recordFailure(id, 'The update was empty; kept the previous copy');
+          return false;
+        }
         const held = globalThis.HM.lists.checkUpdate(oldArtists, listData.artists, wellKnownNames, wellKnownIds);
 
         // Written under the records' lock and only while the list still has its record: a list

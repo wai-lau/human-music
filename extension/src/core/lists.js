@@ -276,7 +276,10 @@
       if (Array.isArray(rawUser.songs)) {
         for (const entry of rawUser.songs) {
           if (entry && typeof entry === 'object' && typeof entry.title === 'string' && entry.title !== '') {
-            songs.push(entry);
+            // An artist field that is present but blank or not text is dropped with its entry:
+            // kept, it would read as title-only and catch every artist's song with that title.
+            if (entry.artist == null) songs.push({ title: entry.title, artist: null });
+            else if (typeof entry.artist === 'string' && entry.artist.trim() !== '') songs.push({ title: entry.title, artist: entry.artist.trim() });
           }
         }
       }
