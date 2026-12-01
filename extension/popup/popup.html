@@ -160,6 +160,14 @@
         </div>
         <label class="switch"><input type="checkbox" id="plain-pages"><span class="track" aria-hidden="true"></span></label>
       </div>
+      <div class="setting">
+        <div class="setting-text">
+          <label for="local-audio">Listen for AI-generated music</label>
+          <p class="hint">Scores songs on YouTube Music as they play, in your browser; nothing is sent. With Optimal or Aggressive, an artist is skipped only once two of their songs sound clearly AI-generated.</p>
+          <p class="hint"><span id="local-audio-count"></span> <button type="button" id="local-audio-clear" class="link" hidden>Forget what it heard</button></p>
+        </div>
+        <label class="switch"><input type="checkbox" id="local-audio"><span class="track" aria-hidden="true"></span></label>
+      </div>
 
       <div id="investigator" class="investigator" hidden>
         <h3>Investigator</h3>
@@ -179,6 +187,7 @@
   <script src="../src/core/lists.js"></script>
   <script src="../src/core/settings.js"></script>
   <script src="../src/core/log.js"></script>
+  <script src="../src/core/heard.js"></script>
   <script src="model.js"></script>
   <script src="../src/core/secret.js"></script>
   <script src="popup.js"></script>
