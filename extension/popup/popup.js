@@ -374,13 +374,30 @@
 
   // --- Behaviour tab ------------------------------------------------------------------
 
-  const TOGGLES = { 'auto-skip': 'autoSkip', 'auto-dislike': 'autoDislike', 'hide-items': 'hidePageItems', 'player-buttons': 'playerButtons', 'plain-pages': 'plainPages' };
+  const TOGGLES = { 'auto-skip': 'autoSkip', 'auto-dislike': 'autoDislike', 'hide-items': 'hidePageItems', 'player-buttons': 'playerButtons', 'plain-pages': 'plainPages', 'local-audio': 'localAudio' };
 
   function renderSettings() {
     // Not while you're typing in it (review 2026-11-17: a log write reset a half-typed number).
     if (document.activeElement !== $('lookahead')) $('lookahead').value = String(state.settings.lookahead);
     for (const [id, key] of Object.entries(TOGGLES)) $(id).checked = !!state.settings[key];
+    renderHeard();
   }
+
+  // Local audio verdicts: how many artists two songs have marked, and a way to forget them.
+  function renderHeard() {
+    Promise.resolve(store.get(HM.store.KEYS.heard)).then(r => {
+      const heard = r && r[HM.store.KEYS.heard];
+      const artists = heard && heard.artists ? Object.keys(heard.artists).length : 0;
+      const marked = HM.heard ? HM.heard.list(heard).length : 0;
+      $('local-audio-count').textContent = artists
+        ? `Heard ${artists} ${artists === 1 ? 'artist' : 'artists'}; ${marked} sound${marked === 1 ? 's' : ''} AI-generated.`
+        : '';
+      $('local-audio-clear').hidden = !artists;
+    }).catch(() => {});
+  }
+  $('local-audio-clear').addEventListener('click', () => {
+    Promise.resolve(store.remove(HM.store.KEYS.heard)).then(renderHeard, renderHeard);
+  });
 
   // --- Filtering mode slider (header) ---------------------------------------------------------
   // Four stops on one track, like uBlock Origin's blocking-mode slider. Optimal and Aggressive
