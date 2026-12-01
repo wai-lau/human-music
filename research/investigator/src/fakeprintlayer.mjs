@@ -3,7 +3,7 @@
 // verdict at 90.
 import { fakeprint, probability } from './fakeprint.mjs';
 
-export function createFakeprintLayer({ fetch, decode, model, linker }) {
+export function createFakeprintLayer({ fetch, decode, model, linker, keep }) {
   const requestOpts = () => ({
     redirect: 'error',
     credentials: 'omit',
@@ -74,6 +74,9 @@ export function createFakeprintLayer({ fetch, decode, model, linker }) {
         const fp = fakeprint(samples);
         const prob = probability(fp, model);
         results.push(prob);
+        if (typeof keep === 'function') {
+          try { keep(artist, Array.from(fp), prob); } catch { /* a failed keep never changes the score */ }
+        }
       }
       return results;
     } catch {

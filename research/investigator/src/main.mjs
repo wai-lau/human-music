@@ -21,6 +21,7 @@ import { createFakeprintLayer } from './fakeprintlayer.mjs';
 import { decode as fpDecode } from './fakeprint.mjs';
 import { readFileSync } from 'node:fs';
 import { openStore } from './store.mjs';
+import { artistKeys } from './names.mjs';
 import { createWorker } from './worker.mjs';
 
 export const DEFAULT_SOCKET = '/run/human-music/investigator.sock';
@@ -87,6 +88,11 @@ export function createApp(env, deps = {}) {
         decode: fpDecode,
         model: fakeprintModel,
         linker: isrcLinker,
+        keep: (artist, print, prob) => {
+          try {
+            store.putAudioPrint({ at: now().toISOString(), keys: artistKeys(artist), name: artist.name, print, prob });
+          } catch { /* a run that cannot be stored still counts */ }
+        },
       }) : null);
   const fetchPage = deps.fetchPage || ((url) =>
     doFetch(url, { redirect: 'error', credentials: 'omit', signal: AbortSignal.timeout(20000) }).then(async (res) => {
