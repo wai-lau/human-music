@@ -72,14 +72,14 @@ argues one.
 
 ## Start here (2026-12-01)
 
-- On the Chrome Web Store: 0.1.10 live, 0.1.11 in review (Spotify top-result
-  fix, new description); addons.mozilla.org: 0.1.11 submitted. 0.1.12 waits
-  for 0.1.11 to pass review (the release script refuses meanwhile).
-- 0.1.12 (built, unreleased): local audio verdicts (every copy scores songs
-  in the browser; an artist acts like a listed one only when two songs score
-  0.95 or more, in Optimal and Aggressive; `src/core/heard.js`, design
-  `docs/design/2026-12-01-local-audio-verdicts-design.md`); dislikes only on
-  sure matches; "Also unlike it"; Block artist blocks the lead artist.
+- 0.1.12 is released (2026-12-02): local audio verdicts (every copy scores
+  songs in the browser; an artist acts like a listed one only when two songs
+  score 0.95 or more, in Optimal and Aggressive; `src/core/heard.js`, design
+  `docs/design/2026-12-01-local-audio-verdicts-design.md`), dislikes and
+  unlikes only on sure matches, Block artist blocks the lead artist.
+- The investigator: an AI verdict from the scored review needs a strong sign;
+  `node src/cli.mjs set-verdict <key> <word> [note]` records an owner verdict
+  that monthly rechecks skip; the review gets checked release facts from Deezer.
 - Matching is name OR ID (owner decision); the hardening's ID veto was
   reverted 2026-11-25. Store packs are checked by `scripts/verify-pack.mjs`
   before a release; the recording code now ships in every copy, only sending
