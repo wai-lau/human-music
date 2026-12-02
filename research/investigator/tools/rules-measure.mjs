@@ -8,9 +8,10 @@
 // research/calibration/rules-cache.json (local only, like the lists: it names real artists).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { factsFromAlbums } from '../src/releasefacts.mjs';
 
 const cal = resolve(import.meta.dirname, '../../calibration');
-const cachePath = join(cal, 'rules-cache.json');
+const cachePath = join(cal, 'rules-albums-cache.json');
 const read = (f) => { const d = JSON.parse(readFileSync(join(cal, f), 'utf8')); return Array.isArray(d) ? d : d.artists; };
 const samples = [
   ...read('ai-random.json').map((a) => ({ name: a.name, label: 'ai' })),
@@ -39,17 +40,8 @@ async function features(name) {
   if (exact.length !== 1) return { status: exact.length ? 'ambiguous' : 'not found' };
   const albums = await getJson(`https://api.deezer.com/artist/${exact[0].id}/albums?limit=300`);
   await sleep(150);
-  const dates = ((albums && albums.data) || []).map((a) => a.release_date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  if (!dates.length) return { status: 'no albums' };
-  const times = dates.map((d) => Date.parse(d));
-  const since2024 = times.filter((t) => t >= Date.parse('2024-01-01'));
-  let busiest = 0;
-  for (let i = 0; i < since2024.length; i++) {
-    let n = 0;
-    for (let j = i; j < since2024.length && since2024[j] - since2024[i] < 365 * 864e5; j++) n++;
-    busiest = Math.max(busiest, n);
-  }
-  return { status: 'ok', first: Number(dates[0].slice(0, 4)), before2020: Number(dates[0].slice(0, 4)) < 2020, busiest, albums: dates.length, fans: exact[0].nb_fan };
+  const data = ((albums && albums.data) || []).map((a) => ({ title: a.title, record_type: a.record_type, release_date: a.release_date }));
+  return { status: data.length ? 'ok' : 'no albums', id: exact[0].id, data };
 }
 
 let fetched = 0;
@@ -60,7 +52,7 @@ for (const s of samples) {
 }
 writeFileSync(cachePath, JSON.stringify(cache));
 
-const rows = samples.map((s) => ({ ...s, f: cache[s.name] })).filter((r) => r.f && r.f.status === 'ok');
+const rows = samples.map((s) => ({ ...s, f: cache[s.name] && cache[s.name].status === 'ok' ? factsFromAlbums(cache[s.name].id, cache[s.name].data) : null })).filter((r) => r.f);
 const by = (label) => rows.filter((r) => r.label === label);
 const ai = by('ai'), people = by('people');
 const count = (list, fn) => list.filter((r) => fn(r.f)).length;
@@ -68,12 +60,13 @@ const pct = (n, d) => `${n} of ${d} (${((100 * n) / Math.max(1, d)).toFixed(1)}%
 console.log(`labelled: ${samples.filter((s) => s.label === 'ai').length} AI, ${samples.filter((s) => s.label === 'people').length} people; one exact Deezer match with albums: ${ai.length} AI, ${people.length} people`);
 for (const st of ['not found', 'ambiguous', 'no albums']) console.log(`  ${st}: ${samples.filter((s) => cache[s.name] && cache[s.name].status === st).length}`);
 const RULES = [
-  ['10+ albums in some 12 months since 2024', (f) => f.busiest >= 10],
-  ['5+ albums in some 12 months since 2024', (f) => f.busiest >= 5],
-  ['first release 2024 or later', (f) => f.first >= 2024],
-  ['first release 2024+ AND 5+ albums in 12 months', (f) => f.first >= 2024 && f.busiest >= 5],
-  ['first release 2024+ AND 10+ albums in 12 months', (f) => f.first >= 2024 && f.busiest >= 10],
-  ['a release before 2020 (marks people)', (f) => f.before2020],
+  ['5+ albums/EPs in some 12 months since 2024', (f) => f.busiestAlbums12MonthsSince2024 >= 5],
+  ['10+ albums/EPs in some 12 months since 2024', (f) => f.busiestAlbums12MonthsSince2024 >= 10],
+  ['10+ singles in some 12 months since 2024', (f) => f.busiestSingles12MonthsSince2024 >= 10],
+  ['first release 2024 or later', (f) => f.firstReleaseYear >= 2024],
+  ['first release 2024+ AND 5+ albums/EPs in 12 months', (f) => f.firstReleaseYear >= 2024 && f.busiestAlbums12MonthsSince2024 >= 5],
+  ['first release 2024+ AND 10+ albums/EPs in 12 months', (f) => f.firstReleaseYear >= 2024 && f.busiestAlbums12MonthsSince2024 >= 10],
+  ['a release before 2020 (marks people)', (f) => f.anyReleaseBefore2020],
 ];
 console.log('\n| Rule | AI caught | People caught |\n|---|---|---|');
 for (const [label, fn] of RULES) console.log(`| ${label} | ${pct(count(ai, fn), ai.length)} | ${pct(count(people, fn), people.length)} |`);
