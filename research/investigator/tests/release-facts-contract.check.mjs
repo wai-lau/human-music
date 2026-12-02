@@ -41,7 +41,8 @@ await run([
   ['facts from the album list, with the request options', async () => {
     const { f, calls } = await facts(['2024-01-05', '2024-02-01', '2024-03-10', '2024-12-20', '2025-01-03', '2025-06-01', 'bad']);
     const okUrl = calls.length === 1 && calls[0].url === 'https://api.deezer.com/artist/7/albums?limit=300' && calls[0].init && calls[0].init.redirect === 'error' && calls[0].init.credentials === 'omit' && !!calls[0].init.signal;
-    const want = { deezerArtistId: 7, releases: 6, firstReleaseYear: 2024, anyReleaseBefore2020: false, busiest12MonthsSince2024: 4 };
+    // 2024-01-05 to 2025-01-03 is 364 days (2024 is a leap year): that window holds 5 releases.
+    const want = { deezerArtistId: 7, releases: 6, firstReleaseYear: 2024, anyReleaseBefore2020: false, busiest12MonthsSince2024: 5 };
     return (okUrl && J(f) === J(want)) || J({ f, calls: calls.map((c) => c.url) });
   }],
   ['a release before 2020 is reported; releases before 2024 do not count in the busiest window', async () => {
