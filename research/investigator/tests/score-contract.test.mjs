@@ -55,9 +55,14 @@ await run([
   }],
   // Section 5, Forrest Rose: 46 albums in 12 months, started 2024, nine genres; nobody found, no
   // bio, own-name label. +15.5 points, 97.3% raw, held to 94 without a strong sign.
-  ['Forrest Rose: catalogue and footprint, capped at 94 without a strong sign', () => {
+  // Since 2026-12-02 an AI verdict needs a strong sign: this profile (it was AI at 94) is unsure.
+  ['Forrest Rose: catalogue and footprint alone, no strong sign: unsure', () => {
     const r = score({ M4: 'found', W1: 'found', W2: 'found', M6: 'found', W5: 'found', W8: 'found' });
-    return (r.groups.C === 15 && r.groups.D === 10 && near(r.probability, 0.9724, 0.003) && r.verdict === 'ai' && r.confidence === 94) || J(r);
+    return (r.groups.C === 15 && r.groups.D === 10 && near(r.probability, 0.9724, 0.003) && r.verdict === 'unsure' && r.confidence === 59) || J(r);
+  }],
+  ['the same profile with our audio model (M3) is AI at 94', () => {
+    const r = score({ M3: 'found', M4: 'found', W1: 'found', W2: 'found', M6: 'found', W5: 'found', W8: 'found' });
+    return (r.verdict === 'ai' && r.confidence === 94) || J(r);
   }],
   ['Forrest Rose plus a Deezer AI tag, sources on two sites: past 95', () => {
     const r = score({ S1: 'found', M4: 'found', W1: 'found', W2: 'found', M6: 'found', W5: 'found', W8: 'found' }, { sources: TWO_SITES });
@@ -85,15 +90,17 @@ await run([
   }],
   // 2026-11-18, a new act with no bio under the measured weights: a verdict like
   // this should stop at 94. No strong sign means never above 94, so Optimal never skips it.
-  ['a new act with no bio (W1 + W5): AI but at most 94; in a faceless genre, unsure', () => {
+  // Since 2026-12-02 (strong sign required) a new act with no bio is unsure in any genre (it was AI at most 94).
+  ['a new act with no bio (W1 + W5): unsure, in any genre; never above 94', () => {
     const pop = score({ W1: 'found', W5: 'found' });
     const lofi = score({ W1: 'found', W5: 'found' }, { genres: ['lofi'] });
     const many = score({ W1: 'found', W5: 'found', W3: 'found', M6: 'found', W8: 'found', M5: 'found' });
-    return (pop.verdict === 'ai' && pop.confidence <= 94 && lofi.verdict === 'unsure' && many.confidence <= 94) || J({ pop, lofi, many: many.confidence });
+    return (pop.verdict === 'unsure' && pop.confidence <= 59 && lofi.verdict === 'unsure' && many.verdict === 'unsure' && many.confidence <= 59) || J({ pop, lofi, many: many.confidence });
   }],
-  ['outside faceless genres the same profile is not halved (capped at 94)', () => {
+  // Not halved outside faceless genres; since 2026-12-02 still unsure without a strong sign (it was AI at 94).
+  ['outside faceless genres the same profile is not halved, but stays unsure without a strong sign', () => {
     const r = score({ M5: 'found', W1: 'found', M6: 'found', W5: 'found', W4: 'found', W6: 'found' }, { genres: ['country'] });
-    return (r.faceless === false && r.groups.C === 15 && r.groups.D === 10 && r.verdict === 'ai' && r.confidence === 94) || J(r);
+    return (r.faceless === false && r.groups.C === 15 && r.groups.D === 10 && r.verdict === 'unsure' && r.confidence === 59) || J(r);
   }],
   ['faceless genres by name', () => {
     const yes = [['lofi'], ['Lo-Fi Beats'], ['chillhop'], ['dark ambient'], ['sleep music'], ['meditation'], ['study beats'], ['café jazz'], ['cafe jazz'], ['bossa nova'], ['playlist piano']];
@@ -154,10 +161,11 @@ await run([
     return (Number.isFinite(lowest) && bad.length === 0) || J({ lowest, bad });
   }],
   ['verdicts: ai at 60% or more, human at 5% or less, unsure between; confidence is the chance of the verdict', () => {
-    const ai = score({ M4: 'found' });                         // -9.54 + 14 = 4.46: 73.6%
+    // M4 alone scores 73.6%, AI before 2026-12-02; it needs a strong sign now, so M3 (audio) is added.
+    const ai = score({ M4: 'found', M3: 'found' });            // -9.54 + 14 + 10 = 14.46: 96.6%, held to 94
     const human = score({ P6: 'found', P8: 'found' });        // -25.54: 0.28%
     const unsure = score({ W7: 'found' });                     // -9.54 + 9 = -0.54: 46.9%
-    return (ai.verdict === 'ai' && ai.confidence === 74 && human.verdict === 'human' && human.confidence === 100 && unsure.verdict === 'unsure' && unsure.confidence === 47) || J([ai, human, unsure].map((r) => [r.verdict, r.confidence, r.probability]));
+    return (ai.verdict === 'ai' && ai.confidence === 94 && human.verdict === 'human' && human.confidence === 100 && unsure.verdict === 'unsure' && unsure.confidence === 47) || J([ai, human, unsure].map((r) => [r.verdict, r.confidence, r.probability]));
   }],
   ['a different prior moves the start', () => {
     const r = score({}, { opts: { prior: 0.4 } });

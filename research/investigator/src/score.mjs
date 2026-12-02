@@ -123,6 +123,12 @@ export function scoreChecklist(input, opts) {
     });
 
     if (!canExceed94) confidence = Math.min(confidence, 94);
+    // An AI verdict needs at least one strong sign (owner rule, 2026-12-02): an AI label (Deezer,
+    // YouTube Music), the artist's own statement, a tracker listing, a detector-led tracker, or
+    // our audio model. Footprint and catalogue signs alone, which small human producers share,
+    // stay unsure (they play).
+    const strongForAi = strongSign || signs.M2 === 'found' || signs.M3 === 'found';
+    if (!strongForAi) confidence = Math.min(confidence, 59);
     // Strong evidence of a person, without the artist's own AI disclosure: never an AI verdict, in
     // any mode (2026-11-20). The cap was 94, which kept these out of Optimal only while
     // Optimal was 95.

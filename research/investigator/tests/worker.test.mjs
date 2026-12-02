@@ -149,7 +149,8 @@ run([
     queue.enqueue([a]);
     const r = await w.runOne();
     const v = verdictOf(store, a);
-    return (r === 'done' && J(calls.modes) === J(['checklist']) && v && v.verdict === 'ai' && v.confidence === 94 && v.rawConfidence === 97 && v.model === 'claude-score'
+    // Weak signs only: unsure since 2026-12-02 (an AI verdict needs a strong sign; it was AI at 94).
+    return (r === 'done' && J(calls.modes) === J(['checklist']) && v && v.verdict === 'unsure' && v.confidence === 59 && v.rawConfidence === 97 && v.model === 'claude-score'
       && v.signals.includes('M4') && J(v.reasons) === J(['Many albums.'])) || J({ r, modes: calls.modes, v });
   }],
   ['scoring: a strong sign on two sites passes 95, in the store and in the published list', async () => {
