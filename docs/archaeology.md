@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-01 | Release-cadence facts (first release, busiest 12 months since 2024, any release before 2020) are computed in code from Deezer and given to the AI review as checked facts; they never settle an artist on their own. | Measured on the labelled artists, the best such rule still caught 5% of people, while the review weighing the same facts does far better. |
 | 2026-12-01 | New option "Also unlike it" (off by default): a liked song that is skipped for a sure match loses its like; YouTube Music only. | Lets a listener clear likes on songs they no longer want, without ever liking anything; Spotify turns a liked song's button into a playlist menu, so it is left out there. |
 | 2026-12-01 | Rule checks that need no LLM (release history, album cadence) run on the server, not in the extension. | The extension keeps its promise to send nothing and asks for no extra site permissions; the verdicts still reach every copy through the daily list. |
 | 2026-12-01 | The extension analyses songs as they play (on by default, nothing leaves the browser); an artist gets a local AI verdict only when two different songs both score 0.95 or more on the audio model, and only then does it act. | Catches AI-generated artists no list has yet, while keeping the bar high enough that a real person is very unlikely to be skipped. |
