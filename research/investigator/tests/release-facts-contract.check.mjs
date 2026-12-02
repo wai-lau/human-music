@@ -49,6 +49,10 @@ await run([
     const { f } = await facts(['2019-05-01', '2023-12-31', '2024-06-01']);
     return (f.anyReleaseBefore2020 === true && f.firstReleaseYear === 2019 && f.busiest12MonthsSince2024 === 1) || J(f);
   }],
+  ['a first release in 2020 is not before 2020', async () => {
+    const { f } = await facts(['2020-01-01', '2024-06-01']);
+    return (f.anyReleaseBefore2020 === false && f.firstReleaseYear === 2020) || J(f);
+  }],
   ['no link, no dated release, or a failed fetch: null', async () => {
     const a = (await facts(['2024-01-01'], { link: null })).f;
     const b = (await facts(['bad', ''])).f;
