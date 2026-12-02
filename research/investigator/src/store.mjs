@@ -261,7 +261,7 @@ export function openStore(path) {
       const retryCutoff = dayMinus(day, retryDaysFor(days));
       const dueRows = (cond, n) => db.prepare(`
         SELECT a.* FROM artists a LEFT JOIN rechecks r ON r.artist_id = a.id
-        WHERE a.source = 'live' AND ${cond} AND a.checked <= ?
+        WHERE a.source = 'live' AND a.model != 'owner' AND ${cond} AND a.checked <= ?
           AND (r.tried IS NULL OR r.tried <= ?)
         ORDER BY a.checked ASC, a.id ASC LIMIT ?
       `).all(cutoff, retryCutoff, n);

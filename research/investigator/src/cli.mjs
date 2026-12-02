@@ -23,7 +23,7 @@ import { openStore } from './store.mjs';
 import { artistKeys } from './names.mjs';
 
 const KEY_SHAPE = /^(sp|yt|nm):.{1,300}$/s;
-const USAGE = 'usage: node src/cli.mjs status | resume | recheck <key> | recheck-status | calibrate-run [--model opus|sonnet] [--seed N] [--soul-over-ai <path>] [--people <path>] | calibrate | accept-calibration | checklist-run --ai <path> --people <path> [--model opus|sonnet] | checklist-report [--model opus|sonnet] | shlabs-run --ai <path> --people <path> [--max N] | shlabs-report | export-prints | export-training';
+const USAGE = 'usage: node src/cli.mjs status | resume | recheck <key> | recheck-status | calibrate-run [--model opus|sonnet] [--seed N] [--soul-over-ai <path>] [--people <path>] | calibrate | accept-calibration | checklist-run --ai <path> --people <path> [--model opus|sonnet] | checklist-report [--model opus|sonnet] | shlabs-run --ai <path> --people <path> [--max N] | shlabs-report | export-prints | export-training | set-verdict <key> <ai|human|unsure> [note] | require-strong-sign';
 // In the repo the sample files sit beside the service; on the droplet pass their paths.
 const DEFAULT_SOA = new URL('../calibration/soul-over-ai.json', import.meta.url);
 const DEFAULT_PEOPLE = new URL('../../calibration/known-people.json', import.meta.url);
@@ -33,7 +33,7 @@ const val = (v) => (typeof v === 'string' && v.trim() !== '' ? v.trim() : undefi
 
 export async function runCli(argv, env, { out = (l) => console.log(l), now = () => new Date(), investigate = realInvestigate, fetchPage, shlabs } = {}) {
   const [command, ...rest] = argv;
-  if (!['status', 'resume', 'recheck', 'recheck-status', 'calibrate-run', 'calibrate', 'accept-calibration', 'checklist-run', 'checklist-report', 'shlabs-run', 'shlabs-report', 'export-prints', 'export-training'].includes(command)) {
+  if (!['status', 'resume', 'recheck', 'recheck-status', 'calibrate-run', 'calibrate', 'accept-calibration', 'checklist-run', 'checklist-report', 'shlabs-run', 'shlabs-report', 'export-prints', 'export-training', 'set-verdict', 'require-strong-sign'].includes(command)) {
     out(USAGE);
     return 1;
   }
@@ -67,6 +67,35 @@ export async function runCli(argv, env, { out = (l) => console.log(l), now = () 
       const was = store.getState('queue.paused');
       queue.resume();
       out(was === null ? 'not paused' : `resumed (was paused: ${was})`);
+      return 0;
+    }
+
+    // The owner's own verdict (2026-12-02): model 'owner', never rechecked.
+    if (command === 'set-verdict') {
+      const [key, word, ...note] = rest;
+      if (typeof key !== 'string' || !KEY_SHAPE.test(key) || !['ai', 'human', 'unsure'].includes(word)) {
+        out('usage: set-verdict <key> <ai|human|unsure> [note]   (key looks like sp:<id>, yt:<id> or nm:<name>)');
+        return 1;
+      }
+      const v = store.findVerdict([key]);
+      if (!v) { out(`no such artist: ${key}`); return 1; }
+      const confidence = word === 'unsure' ? 50 : 100;
+      store.putVerdict({ ...v, verdict: word, confidence, rawConfidence: confidence, signals: [], reasons: [note.join(' ').trim() || 'set by the owner'], model: 'owner', checked: now().toISOString().slice(0, 10), source: 'live' });
+      out(`${v.name}: ${word}, set by the owner (monthly rechecks skip it)`);
+      return 0;
+    }
+
+    // An AI verdict needs a strong sign (owner rule, 2026-12-02): applies it to stored verdicts.
+    if (command === 'require-strong-sign') {
+      const STRONG = ['S1', 'S2', 'S3', 'S4', 'M2', 'M3'];
+      let changed = 0;
+      for (const v of store.listPublishable()) {
+        if (v.verdict !== 'ai' || v.model !== 'claude-score') continue;
+        if ((v.signals || []).some((s) => STRONG.includes(s))) continue;
+        store.putVerdict({ ...v, verdict: 'unsure', confidence: Math.min(v.confidence, 59), source: v.source || 'live' });
+        changed++;
+      }
+      out(`${changed} AI verdicts without a strong sign are now unsure`);
       return 0;
     }
 
