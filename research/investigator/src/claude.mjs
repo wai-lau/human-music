@@ -20,6 +20,7 @@ export const SYSTEM_PROMPT = [
   'Use your judgment: look for several independent sources to support your conclusion. When you find sources that contradict your verdict, list their URLs in the contradictions field.',
   'If you discover the artist released music before 2020, answer human (pre_2020_release).',
   'Releasing about five albums in one year (2024 or later) is a flag for AI generation; treat it as short_heavy_catalogue.',
+  'When the message gives Checked release facts (computed by the service from the linked Deezer artist), use them instead of estimating release dates and counts. They may belong to a same-named artist if the link is wrong, so a conflict with what you find is a contradiction to report.',
   'Report only signals you found evidence for, with the https page that shows it in sources. Give short reasons.',
   'Answer only in the given JSON schema, nothing else.',
   'Answer unsure when the evidence is thin. Wrongly calling a real person AI is the worst mistake, so unsure is always safe.',
@@ -104,6 +105,8 @@ export function buildPrompt(artist, evidence = {}) {
     OPEN,
     body,
     CLOSE,
+    // Numbers the service computed itself (no free text), so they sit outside the data block.
+    ...(evidence.releaseFacts ? ['Checked release facts: ' + JSON.stringify(evidence.releaseFacts)] : []),
     'Research the artist with web search and fetch, then answer in the schema.',
   ].join('\n');
 }

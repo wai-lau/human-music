@@ -18,6 +18,7 @@ import { createServer } from './server.mjs';
 import { createShLabs } from './shlabs.mjs';
 import { createIsrcLinker } from './isrclink.mjs';
 import { createFakeprintLayer } from './fakeprintlayer.mjs';
+import { createReleaseFacts } from './releasefacts.mjs';
 import { decode as fpDecode } from './fakeprint.mjs';
 import { readFileSync } from 'node:fs';
 import { openStore } from './store.mjs';
@@ -70,6 +71,8 @@ export function createApp(env, deps = {}) {
   const shlabsKey = text(env.SHLABS_API_KEY);
   const shlabs = deps.shlabs !== undefined ? deps.shlabs : (shlabsKey ? createShLabs({ fetch: doFetch, key: shlabsKey, sleep }) : null);
   const isrcLinker = deps.isrcLinker !== undefined ? deps.isrcLinker : createIsrcLinker({ fetch: doFetch });
+  // Release-cadence facts for the AI review, from the same Deezer link (2026-12-01).
+  const releaseFacts = deps.releaseFacts !== undefined ? deps.releaseFacts : (isrcLinker ? createReleaseFacts({ fetch: doFetch, linker: isrcLinker }) : null);
   const aiLists = deps.aiLists !== undefined ? deps.aiLists : createAiLists({ fetch: doFetch, now: () => Date.now() });
 
   // Load the fakeprint model
@@ -195,6 +198,7 @@ export function createApp(env, deps = {}) {
     fetchPage,
     shlabsDailyCap,
     isrcLinker,
+    releaseFacts,
   });
 
   function kick() {

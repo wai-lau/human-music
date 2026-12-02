@@ -20,7 +20,7 @@ const STRONG_NAMES = { S1: 'deezer_ai_label', S2: 'own_disclosure', S3: 'youtube
 
 const cut = (s, n = 300) => String(s ?? '').slice(0, n);
 
-export function createWorker({ store, queue, cheapPass, investigate, shlabs, schedulePublish, mapping, now, fetchArt, lookArt, scoring = false, aiLists, fakeprintLayer, fetchPage, shlabsDailyCap, isrcLinker }) {
+export function createWorker({ store, queue, cheapPass, investigate, shlabs, schedulePublish, mapping, now, fetchArt, lookArt, scoring = false, aiLists, fakeprintLayer, fetchPage, shlabsDailyCap, isrcLinker, releaseFacts }) {
   const lastError = (msg) => {
     try { store.setState('queue.lastError', cut(msg)); } catch { /* nothing more to do */ }
   };
@@ -242,7 +242,12 @@ export function createWorker({ store, queue, cheapPass, investigate, shlabs, sch
 
       // Scoring (2026-11-18): Claude fills in the evidence checklist and score.mjs decides.
       // Off until the weights are approved the weights going live (HM_SCORING=on).
-      const res = scoring ? await investigate(artist, {}, { mode: 'checklist' }) : await investigate(artist, {});
+      // Release-cadence facts computed in code go to the review as checked facts (2026-12-01).
+      let evidence = {};
+      if (releaseFacts) {
+        try { const f = await releaseFacts.factsFor(artist); if (f) evidence = { releaseFacts: f }; } catch { /* the review runs without them */ }
+      }
+      const res = scoring ? await investigate(artist, evidence, { mode: 'checklist' }) : await investigate(artist, evidence);
       if (!res || res.ok !== true || (scoring && !res.checklist)) {
         const kind = res && res.kind;
         const reason = `${kind || 'error'}: ${cut(res && res.detail)}`;
