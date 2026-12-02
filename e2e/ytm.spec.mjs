@@ -165,3 +165,33 @@ test('the toolbar icon counts the songs skipped in the tab', async ({ context, s
     return tab ? chrome.action.getBadgeText({ tabId: tab.id }) : null;
   })).toBe('1');
 });
+
+// Account actions (2026-12-01): a dislike or an unlike only for a sure match (an ID, your own
+// lists, Spotify's label); a song that isn't liked is never touched by "Also unlike it".
+const acts = list => list.filter(e => ['like', 'unlike', 'dislike'].includes(e.type)).map(e => e.type);
+test('also dislike, own list: Dislike, then on', async ({ context, setState }) => {
+  await setState({ user: { artists: [AI] }, settings: { lookahead: 0, autoDislike: true } });
+  const page = await openSite(context, YTM, { songs: [{ title: 'Made Song', artist: AI }, { title: 'Next Song', artist: PERSON }] });
+  await expect.poll(async () => acts(await events(page))).toEqual(['dislike']);
+});
+test('also dislike, name-only match on a shared list: no Dislike, just Next', async ({ context, setState }) => {
+  const shared = (await import('./fixtures.mjs')).LISTED.name;
+  await setState({ settings: { lookahead: 0, autoDislike: true } });
+  const page = await openSite(context, YTM, { songs: [{ title: 'Made Song', artist: shared }, { title: 'Next Song', artist: PERSON }] });
+  await expect.poll(async () => nexts(await events(page)).length).toBe(1);
+  expect(acts(await events(page))).toEqual([]);
+});
+test('also unlike, own list, liked song: the like is removed, then Next', async ({ context, setState }) => {
+  await setState({ user: { artists: [AI] }, settings: { lookahead: 0, autoUnlike: true } });
+  const page = await openSite(context, YTM, { songs: [{ title: 'Made Song', artist: AI }, { title: 'Next Song', artist: PERSON }], liked: true });
+  await expect.poll(async () => nexts(await events(page)).length).toBe(1);
+  expect(acts(await events(page))).toEqual(['unlike']);
+  await expect(page.locator('like-button-view-model button')).toHaveAttribute('aria-pressed', 'false');
+});
+test('also unlike, song not liked: Like is never pressed', async ({ context, setState }) => {
+  await setState({ user: { artists: [AI] }, settings: { lookahead: 0, autoUnlike: true } });
+  const page = await openSite(context, YTM, { songs: [{ title: 'Made Song', artist: AI }, { title: 'Next Song', artist: PERSON }] });
+  await expect.poll(async () => nexts(await events(page)).length).toBe(1);
+  await page.waitForTimeout(1000);
+  expect(acts(await events(page))).toEqual([]);
+});

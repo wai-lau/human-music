@@ -27,6 +27,8 @@
     <span class="ctl"><button aria-label="Next">Next</button></span>
     <span class="ctl"><button aria-label="Repeat off"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M0 0h24v24H0z"></path></svg></button></span>
   </div>
+  <like-button-view-model><button aria-label="Like" aria-pressed="false">Like</button></like-button-view-model>
+  <dislike-button-view-model><button aria-label="Dislike" aria-pressed="false">Dislike</button></dislike-button-view-model>
   <video muted playsinline></video>
 </ytmusic-miniplayer>
 <div id="queue"></div>
@@ -136,6 +138,16 @@
       $('#results').append(item);
     }
   }
+
+  // Like and Dislike, as on the real player: aria-pressed shows the state; setup.liked starts it liked.
+  const likeBtn = $('like-button-view-model button'), dislikeBtn = $('dislike-button-view-model button');
+  if (setup.liked) likeBtn.setAttribute('aria-pressed', 'true');
+  likeBtn.addEventListener('click', () => {
+    const on = likeBtn.getAttribute('aria-pressed') === 'true';
+    likeBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    events.push({ type: on ? 'unlike' : 'like' });
+  });
+  dislikeBtn.addEventListener('click', () => { dislikeBtn.setAttribute('aria-pressed', 'true'); events.push({ type: 'dislike' }); });
 
   // A video that is really playing (a silent canvas stream), unless setup.playing is false.
   const video = $('video');
