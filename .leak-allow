@@ -4,3 +4,5 @@
 ^research/investigator/tests/art\.test\.mjs: login/email: p@i\.scdn\.co$
 # Test fixture: a made-up service account beside a fake key.
 ^tests/release-keys\.test\.mjs: login/email: x@y\.iam\.gserviceaccount\.com$
+# The public Soul Over AI list (CC BY 4.0): artist names that match a private name by chance.
+^(extension/lists|research/calibration)/soul-over-ai\.json: named person:
