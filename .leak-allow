@@ -1,0 +1,6 @@
+# public-leak-check: matches that are meant to be public. One regex per line, tried on
+# the bare value and on "<path>: <kind>: <value>".
+# Test fixture: a URL with a user part, for the image-host check.
+^research/investigator/tests/art\.test\.mjs: login/email: p@i\.scdn\.co$
+# Test fixture: a made-up service account beside a fake key.
+^tests/release-keys\.test\.mjs: login/email: x@y\.iam\.gserviceaccount\.com$

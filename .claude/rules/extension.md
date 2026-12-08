@@ -1,0 +1,26 @@
+---
+paths:
+  - "extension/**"
+  - "scripts/{build-firefox.sh,pack-crx.sh,pack-firefox.sh,store-manifest.mjs,verify-pack.mjs}"
+---
+
+# Extension rules
+
+Loaded when a file under `extension/` or a pack script is read or edited. Spec:
+`docs/design/2026-11-11-human-music-design.md`; decisions: `docs/archaeology.md`.
+
+- Each file in `extension/` is an IIFE that sets `globalThis.HM.<name>`: plain scripts, no
+  build step, no dependencies.
+- YouTube Music page facts (selectors, what works) are in the spec; they were checked live
+  on 2026-11-11 and YouTube changes them without notice. A change to a page selector
+  updates the stand-in page in `e2e/pages/` too.
+- Local audio verdicts (0.1.12, released 2026-12-02): every copy scores songs in the
+  browser; an artist acts like a listed one only when two songs score 0.95 or more, in
+  Optimal and Aggressive (`extension/src/core/heard.js`, design
+  `docs/design/2026-12-01-local-audio-verdicts-design.md`).
+- Dislikes and unlikes act only on sure matches. Block artist blocks the lead artist.
+- Matching is name OR ID (owner decision); the hardening's ID veto was reverted
+  2026-11-25.
+- The recording code ships in every copy; only sending stays with the dev copy, which
+  records audio fingerprints for training and sends them.
+- Store packs are checked by `scripts/verify-pack.mjs` before a release.

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# pre-commit: staged added lines stay within the line-length limits (100 characters,
+# markdown table rows 160). Enable once per clone:
+#   git config core.hooksPath scripts/git-hooks
+# The checker is the owner's shared ~/bin/line-length-check; a missing checker warns and
+# lets the commit go.
+checker=$(command -v line-length-check || true)
+[ -z "$checker" ] && [ -x "$HOME/bin/line-length-check" ] && checker=$HOME/bin/line-length-check
+if [ -n "$checker" ]; then
+  "$checker" || exit 1
+else
+  echo "pre-commit: line-length-check not found (PATH or ~/bin); long lines NOT checked" >&2
+fi

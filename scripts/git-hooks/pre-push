@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# pre-push: no owner quotes, logins or named people reach a public remote. git passes the
+# remote name and URL as arguments and the pushed refs on stdin. The checker is the
+# owner's shared ~/bin/public-leak-check; an intended-public address is allowed with a
+# regex line in the tracked .leak-allow file. A missing checker warns and lets the push go.
+checker=$(command -v public-leak-check || true)
+[ -z "$checker" ] && [ -x "$HOME/bin/public-leak-check" ] && checker=$HOME/bin/public-leak-check
+if [ -n "$checker" ]; then
+  "$checker" pre-push "$1" "$2" || exit 1
+else
+  echo "pre-push: public-leak-check not found (PATH or ~/bin); push NOT checked" >&2
+fi
