@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-08 | Synthesized voices (Hatsune Miku and similar) count for nothing in a song's credits: a song credited only to voices is skipped, a voice credited with a person plays, and any credited artist listed as AI still skips the song. | The producers behind a voice are the people; a voice alone shows no person, and adding unlisted names must not let an AI artist through. |
 | 2026-12-08 | Hooks in `scripts/git-hooks` check commits for line length and pushes for private details. | The same checks as the owner's other repos. |
 | 2026-12-08 | Public history rewritten without the owner's quoted words or the old answer log; release tags moved to new commits. | Her words stay local. |
 | 2026-12-02 | An AI verdict from the scored review needs at least one strong sign (an AI label from Deezer or YouTube Music, the artist's own statement, a tracker listing, a detector-led tracker, or the audio model); without one the artist is unsure and plays. The owner can set a verdict that monthly rechecks leave alone. | 18 of 22 scored AI verdicts rested only on signs that small human producers share; one turned out to be a real, verified producer. |

@@ -78,7 +78,10 @@
         if (metas) return undefined;
         // Every built-in list starts on. Soul Over AI was off for new installs from 2026-11-18
         // (frozen since March 2026); it stays a separate list from Zoundhub, on by default: it still has 375 artists Zoundhub lacks and YouTube channel IDs.
-        return [{ ...globalThis.HM.lists.SOUL_OVER_AI }, { ...globalThis.HM.lists.HM_VERDICTS }, { ...globalThis.HM.lists.CEVVAL }, { ...globalThis.HM.lists.ZOUNDHUB }, { ...globalThis.HM.lists.SPOTIFY_AI_LABEL }];
+        const L = globalThis.HM.lists;
+        return [L.SOUL_OVER_AI, L.HM_VERDICTS, L.CEVVAL, L.ZOUNDHUB, L.SPOTIFY_AI_LABEL,
+          L.SYNTH_VOICES]
+          .map(function (l) { return { ...l }; });
       });
 
       // Only when missing, and under the key's lock: a popup edit made first is never overwritten.
@@ -100,7 +103,9 @@
     // Built-in upkeep at every start, whatever happened to the bundled import.
     async function ensureBuiltIns() {
       const HM = globalThis.HM;
-      const BUILT_INS = [HM.lists.SOUL_OVER_AI, HM.lists.HM_VERDICTS, HM.lists.CEVVAL, HM.lists.ZOUNDHUB, HM.lists.SPOTIFY_AI_LABEL];
+      const L = HM.lists;
+      const BUILT_INS = [L.SOUL_OVER_AI, L.HM_VERDICTS, L.CEVVAL, L.ZOUNDHUB, L.SPOTIFY_AI_LABEL,
+        L.SYNTH_VOICES];
       // No list meta yet means install has not run: leave the storage to it. Built-in lists
       // take their name, address and format from the code, so a list that moves (the verdict
       // list did, 2026-11-17) follows on the next start, and a missing one comes back. The
@@ -119,7 +124,7 @@
           if (code.format === undefined) delete fixed.format; else fixed.format = code.format;
           return fixed;
         });
-        for (const code of [HM.lists.HM_VERDICTS, HM.lists.CEVVAL, HM.lists.ZOUNDHUB, HM.lists.SPOTIFY_AI_LABEL]) {
+        for (const code of BUILT_INS.slice(1)) {
           if (!next.some(function (m) { return m && m.id === code.id; })) { next = next.concat([{ ...code }]); changed = true; }
         }
         return changed ? next : undefined;

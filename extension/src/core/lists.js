@@ -68,6 +68,32 @@
     lastError: null
   };
 
+  // Synthesized voices count for nothing in a song's credits (owner decision, 2026-12-08): the
+  // producers behind a voice are the people. A voice credited with anyone else is dropped and
+  // the rest decide; a song credited only to voices is skipped. A rule list: no entries to fetch.
+  const SYNTH_VOICES = {
+    id: 'synth-voices',
+    name: 'Synthesized voices',
+    enabled: true,
+    mode: 'act',
+    builtIn: true,
+    rule: true,
+    lastRefresh: null,
+    count: 0,
+    lastError: null
+  };
+  // Distinctive voice names only, in Latin and Japanese spelling. A name a real person also
+  // uses (Meiko, Kaito, Gumi, IA, Flower, Una, Rime, Sekai) stays off: a singer credited alone
+  // under it would be skipped as "voice only", the worst mistake this extension can make.
+  const VOICE_NAMES = [
+    'Hatsune Miku', '初音ミク', 'Kasane Teto', '重音テト', 'Kagamine Rin', '鏡音リン',
+    'Kagamine Len', '鏡音レン', 'Megurine Luka', '巡音ルカ', 'Yuzuki Yukari', '結月ゆかり',
+    'Tohoku Kiritan', '東北きりたん', 'Zundamon', 'ずんだもん', 'Otomachi Una', '音街ウナ',
+    'Kaai Yuki', '歌愛ユキ', '可不', '星界', '理芽', 'Kizuna Akari', '紲星あかり'
+  ];
+  // Artist IDs of those voices where known (Spotify).
+  const VOICE_IDS = ['6pNgnvzBa6Bthsv8SrZJYl'];
+
   const FREQUENCIES = {
     '6h': 21600000,
     '12h': 43200000,
@@ -441,6 +467,9 @@
     CEVVAL: CEVVAL,
     ZOUNDHUB: ZOUNDHUB,
     SPOTIFY_AI_LABEL: SPOTIFY_AI_LABEL,
+    SYNTH_VOICES: SYNTH_VOICES,
+    VOICE_NAMES: VOICE_NAMES,
+    VOICE_IDS: VOICE_IDS,
     FREQUENCIES: FREQUENCIES,
     parseFilterList: parseFilterList,
     parseFilterText: parseFilterText,

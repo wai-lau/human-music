@@ -1,6 +1,6 @@
 (function () {
   if (!Object.getOwnPropertyDescriptor(globalThis, 'HM')) globalThis.HM = {};
-  const { normalize, credits, wholeWord, titleKey } = globalThis.HM.text;
+  const { normalize, credits, wholeWord, titleKey, allNames, leadCredit } = globalThis.HM.text;
 
   function result(listId, listName, rule, entry, mode, confidence) {
     const r = { listId, listName, rule, entry, mode };
@@ -39,9 +39,20 @@
 
     // Spotify's own AI Persona tag, as a rule list: no entries; the item says who is tagged.
     let aiLabel = null;
+    // Synthesized voices, as a rule list (2026-12-08): they count for nothing in the credits.
+    let voices = null;
     for (const list of filterLists) {
       if (!list.enabled) continue;
       if (list.id === 'spotify-ai-label') { aiLabel = { listId: list.id, listName: list.name }; continue; }
+      if (list.id === 'synth-voices') {
+        const L = globalThis.HM.lists || {};
+        voices = {
+          listId: list.id, listName: list.name,
+          names: new Set((L.VOICE_NAMES || []).map(normalize).filter(Boolean)),
+          ids: new Set(L.VOICE_IDS || []),
+        };
+        continue;
+      }
       const artists = Array.isArray(list.artists) ? list.artists : [];
       for (const a of artists) {
         if (!a) continue;
@@ -99,6 +110,7 @@
       actArtists, actChannels, watchArtists, watchChannels,
       userArtists, userSongs, userKeywords, neverSkip,
       aiLabel,
+      voices,
       labelArtists,
       known,
     };
@@ -207,15 +219,44 @@
     return null;
   }
 
+  // Synthesized voices count for nothing: the credited names without them, and the IDs without
+  // theirs. null when no voice is credited (or the rule list is off).
+  function withoutVoices(index, names, channelIds) {
+    const v = index.voices;
+    if (!v) return null;
+    const isVoice = n => v.names.has(normalize(n));
+    if (!names.some(isVoice) && !channelIds.some(id => v.ids.has(id))) return null;
+    return {
+      names: names.filter(n => !isVoice(n)),
+      ids: channelIds.filter(id => !v.ids.has(id)),
+      voice: names.find(isVoice) || '',
+    };
+  }
+  function voiceResult(index, name) {
+    const v = index.voices;
+    return result(v.listId, v.listName, 'artist', name || v.listName, 'act');
+  }
+
   function matchSong(index, song) {
     const s = song || {};
     const title = s.title || '';
     const artistLine = s.artistLine || '';
-    const channelIds = s.channelIds || [];
-    const normalizedCreditedArtists = credits(artistLine, Array.isArray(s.credits) ? s.credits : null);
+    let channelIds = s.channelIds || [];
+    const linked = Array.isArray(s.credits) && s.credits.length ? s.credits : null;
+    let normalizedCreditedArtists = credits(artistLine, linked);
 
     for (const credit of normalizedCreditedArtists) {
       if (index.neverSkip.has(credit)) return null;
+    }
+
+    // A voice credited alone: skipped. With anyone else: dropped, and the rest decide (a listed
+    // AI artist still skips; adding names never lets one through).
+    const names = linked || allNames(leadCredit(artistLine));
+    const v = withoutVoices(index, names, channelIds);
+    if (v) {
+      if (!v.names.length) return voiceResult(index, v.voice);
+      normalizedCreditedArtists = credits(v.names.join(', '), linked ? v.names : null);
+      channelIds = v.ids;
     }
 
     return matchChain(index, title, normalizedCreditedArtists, channelIds, true, taggedSet(index, s), [title]);
@@ -224,17 +265,30 @@
   function matchItem(index, item) {
     const i = item || {};
     const title = i.title || '';
-    const creditsList = i.credits || [];
-    const channelIds = i.channelIds || [];
+    let creditsList = i.credits || [];
+    let channelIds = i.channelIds || [];
     const featured = i.featured;
-    const normalizedCredits = creditsList.map(normalize);
+    let normalizedCredits = creditsList.map(normalize);
 
     for (const credit of normalizedCredits) {
       if (index.neverSkip.has(credit)) return null;
     }
     // A mix lists every name in it (`names`); `credits` may also hold the whole line.
-    const required = featured && Array.isArray(i.names) ? i.names.map(normalize) : normalizedCredits;
+    let required = featured && Array.isArray(i.names) ? i.names.map(normalize) : normalizedCredits;
     if (featured) for (const name of required) if (index.neverSkip.has(name)) return null;
+
+    // Synthesized voices count for nothing (as in matchSong): voices only, hidden; otherwise
+    // the rest decide.
+    const allCredited = featured && Array.isArray(i.names) ? i.names : creditsList;
+    const v = withoutVoices(index, allCredited, channelIds);
+    if (v) {
+      if (!v.names.length) return voiceResult(index, v.voice);
+      const keep = new Set(v.names.map(normalize));
+      creditsList = creditsList.filter(n => keep.has(normalize(n)));
+      normalizedCredits = creditsList.map(normalize);
+      required = featured ? v.names.map(normalize) : normalizedCredits;
+      channelIds = v.ids;
+    }
 
     // A mix card (featured artists) matches only when every credit is listed: one person in
     // the mix keeps it. It acts only if every credit is on your artists or an act list;

@@ -9,6 +9,15 @@
 
   // The log lives in segments (HM.log.createLogStore). The popup only reads and clears the log, so the cap does not matter here.
   const logStore = HM.log.createLogStore(store, {});
+  // What a rule list (no entries of its own) does, for its row in the Lists tab.
+  function ruleInfo(list) {
+    if (list.id === 'synth-voices') {
+      return 'Skips songs credited only to a synthesized voice (such as Hatsune Miku); '
+        + 'a voice with a person plays';
+    }
+    return "Uses Spotify's own AI Persona tag";
+  }
+
   function getLogStore() { return Promise.resolve(logStore); }
 
   // Latest copies, kept so click handlers can act synchronously (Chrome only grants
@@ -223,7 +232,9 @@
           list.rule ? null : iconButton('refresh', `Refresh ${list.name}`, () => refreshList(list.id)),
           list.builtIn ? null : iconButton('remove', `Remove ${list.name}`,
             () => removeList(list))),
-        node('div', { class: 'list-info' }, list.rule ? "Uses Spotify's own AI Persona tag" : `${count} ${list.count === 1 ? 'artist' : 'artists'} · ${updated}`,
+        node('div', { class: 'list-info' },
+          list.rule ? ruleInfo(list)
+            : `${count} ${list.count === 1 ? 'artist' : 'artists'} · ${updated}`,
           list.lastError ? node('span', { class: 'error', textContent: `Last update failed: ${HM.popup.plainError(list.lastError)}` }) : null,
           list.held && !list.enabled ? node('span', { class: 'error', textContent: `Switched off: ${list.held.reason}` }) : null)));
     }

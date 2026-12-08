@@ -566,6 +566,15 @@ label" (`spotify-ai-label`, on by default, no address, never fetched) counts a t
 listed, after Never skip and the person's own lists; a mix hides only when every artist is
 listed or tagged. Other languages and other tag text do not match, which errs toward playing.
 
+### Synthesized voices (2026-12-08)
+
+A synthesized voice such as Hatsune Miku is not a person; the producers who write for it are.
+The built-in rule list "Synthesized voices" (`synth-voices`, on, never fetched) makes voices
+count for nothing in a song's credits: a voice credited with anyone else is dropped and the
+rest decide as usual, so a listed AI artist still skips the song and adding names never lets
+one through; a song credited only to voices is skipped. The names (`HM.lists.VOICE_NAMES`)
+are distinctive voice names only: a name a real person also uses (Meiko, Gumi) stays off.
+
 ### Firefox
 
 Firefox runs Manifest V3 with `background.scripts` (no service worker), needs
