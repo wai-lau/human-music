@@ -83,10 +83,12 @@ await t('off: no match', () => HM.match.matchSong(index({ enabled: false }), son
 await t('an untagged artist does not match', () => HM.match.matchSong(index(), { ...song, aiTagged: [] }) === null || 'matched');
 await t('Never skip wins', () => HM.match.matchSong(index({}, { neverSkip: ['act a'] }), song) === null || 'matched');
 const card = { title: 'Mix', credits: ['Act A', 'Act B'], names: ['Act A', 'Act B'], channelIds: [A, B], featured: true, kind: 'other' };
-await t('a mix hides only when every artist is tagged', () => {
+// Since 2026-12-08 one tagged artist among a song's credits hides it (it needed every one).
+await t('a card crediting several artists hides when one is tagged', () => {
   const one = HM.match.matchItem(index(), { ...card, aiTagged: ['Act A'] });
   const both = HM.match.matchItem(index(), { ...card, aiTagged: ['Act A', 'Act B'] });
-  return (one === null && both && both.listId === 'spotify-ai-label') || J({ one, both });
+  const label = (m) => !!m && m.listId === 'spotify-ai-label';
+  return (label(one) && label(both)) || J({ one, both });
 });
 await t('a mix: one tagged, the other on Your artists, matches', () => {
   const m = HM.match.matchItem(index({}, { artists: ['Act B'] }), { ...card, aiTagged: ['Act A'] });

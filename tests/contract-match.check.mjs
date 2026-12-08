@@ -59,13 +59,15 @@ eq('user before filter list', ms(idx([SOA([{ name: 'Some Band' }])], { artists: 
 eq('neverSkip wins', ms(idx([SOA([{ name: 'The Velvet Sundown' }])], { neverSkip: ['The Velvet Sundown'], artists: ['The Velvet Sundown'] }), 'X', 'The Velvet Sundown • A'), null);
 
 // page items
-const it = (i, title, credits, channelIds, featured) =>
-  pick(match.matchItem(i, { title, credits, channelIds, featured }));
+const it = (i, title, credits, channelIds, featured, collection) =>
+  pick(match.matchItem(i, { title, credits, channelIds, featured, collection }));
 eq('item artist', it(idx([SOA([{ name: '1950 SoulClub' }])]), 'EP', ['1950 SoulClub', 'Lewis Hanton'], [], false)?.rule, 'artist');
 eq('item channel', it(idx([SOA([{ name: 'Z', channelId: 'UCOCi_VDTQPFn9fZtfqnpVag' }])]), 'X', ['Someone'], ['UCOCi_VDTQPFn9fZtfqnpVag'], false)?.rule, 'channel');
 const mix = idx([SOA([{ name: 'The Velvet Sundown' }, { name: '10mm' }])]);
-eq('mix with a human', it(mix, 'Replay Mix', ['The Velvet Sundown', 'ILLENIUM'], [], true), null);
-eq('mix all listed', it(mix, 'Mix', ['The Velvet Sundown', '10mm'], [], true)?.rule, 'artist');
+// Mix and playlist cards are collections (2026-12-08): every name shown must be listed.
+const SUNDOWN = 'The Velvet Sundown';
+eq('mix with a human', it(mix, 'Replay Mix', [SUNDOWN, 'ILLENIUM'], [], true, true), null);
+eq('mix all listed', it(mix, 'Mix', [SUNDOWN, '10mm'], [], true, true)?.rule, 'artist');
 eq('mix ignores keywords', it(idx([], { keywords: ['mix'] }), 'Mix', ['A', 'B'], [], true), null);
 eq('item neverSkip', it(idx([SOA([{ name: 'A' }])], { neverSkip: ['B'] }), 'X', ['A', 'B'], [], false), null);
 
