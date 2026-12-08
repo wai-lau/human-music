@@ -301,6 +301,14 @@
   // Home and search only. Credits come from artist links (and an artist card's own title);
   // subtitles are never read: on Spotify they are often playlist descriptions. A list row's
   // title is the track's name, not a credit (review 2026-11-17).
+  const SPOTIFY_MADE = /^\/playlist\/37i9dQZF1/;
+  function spotifyMadeFor(el, title) {
+    const link = el.querySelector('a[href*="/playlist/"]');
+    if (!link || !SPOTIFY_MADE.test(link.getAttribute('href') || '') || !title) return null;
+    const m = /^This Is (.+)$/.exec(title) || /^(.+) (?:Radio|Mix)$/.exec(title);
+    return m ? m[1].trim() || null : null;
+  }
+
   function readPageItems(doc, path) {
     return safe(() => {
       if (typeof path !== 'string' || !(path === '/' || path.startsWith('/search'))) return [];
@@ -321,6 +329,11 @@
           credits = uniq(ownId && title ? [title, ...names] : names);
         }
         if (!ownId && names.length > 1) featured = true;
+        // A playlist Spotify itself makes for one artist ("This Is X", "X Radio", "X Mix"; its
+        // ID starts 37i9dQZF1) is that artist's item (2026-12-08). A person's playlist with the
+        // same title has another ID and is left alone.
+        const made = spotifyMadeFor(el, title);
+        if (made) { credits = [made]; featured = false; }
         const kind = el.getAttribute('data-testid') === 'tracklist-row' ? 'song' : 'other';
         const item = { title, credits, channelIds: uniq(ownId ? [ownId, ...ids] : ids), featured, kind, el };
         let pairs = taggedPairs(el, true);
