@@ -396,7 +396,7 @@ The same 100 labelled artists (50 Soul Over AI, 50 known people from 2020 on; se
 Opus stays. Neither model reached
 95 on any artist: web search alone rarely finds a strong sign. The fit the run produced
 mapped raw 45 to 95 on easy negatives (every known person has a Wikipedia article), so it
-was not accepted; the fix (1a63c31) keeps any verdict that didn't meet the rule under 95
+was not accepted; the fix (1e47139) keeps any verdict that didn't meet the rule under 95
 after mapping. Next: score each sign (open question), harder people in the sample.
 
 ### Test cases (2026-11-16)
