@@ -493,13 +493,14 @@
       // Every name is kept: dropping one would let a mix with a person in it count as all listed.
       if (parts.length === 1 && subtitle.includes(', ')) {
         const mixCredits = dedupe(subtitle.split(', ').map(p => p.trim()));
-        return { title, credits: mixCredits, channelIds: [], featured: true };
+        return { title, credits: mixCredits, channelIds: [], featured: true, collection: true };
       }
 
       // A playlist listing several artists is a mix of their songs, not their work: it never
       // hides for one name in it (review 2026-11-17). A playlist by one artist still does.
       if (typeWord && typeWord.toLowerCase() === 'playlist' && creditParts.length > 0 && creditParts[0].includes(', ')) {
-        return { title, credits: dedupe(creditParts[0].split(', ').map(p => p.trim()).filter(Boolean)), channelIds: [], featured: true };
+        const listed = dedupe(creditParts[0].split(', ').map(p => p.trim()).filter(Boolean));
+        return { title, credits: listed, channelIds: [], featured: true, collection: true };
       }
 
       // Normal: first remaining part is the credit

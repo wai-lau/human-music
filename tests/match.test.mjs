@@ -256,7 +256,9 @@ run([
       user: { artists: [], songs: [], keywords: [], neverSkip: [] }
     });
     const m = match.matchItem(idx, {
-      title: 'Replay Mix', credits: ['The Velvet Sundown', 'ILLENIUM'], channelIds: [], featured: true
+      title: 'Replay Mix', credits: ['The Velvet Sundown', 'ILLENIUM'], channelIds: [],
+      featured: true,
+      collection: true, // a mix card lists a sample of artists (2026-12-08)
     });
     return m === null;
   }],
@@ -307,7 +309,10 @@ run([
       { id: 'a', name: 'A', enabled: true, mode: 'act', artists: [{ name: 'Alpha' }] },
       { id: 'w', name: 'W', enabled: true, mode: 'watch', artists: [{ name: 'Beta' }] }],
       user: { artists: [], songs: [], keywords: [], neverSkip: [] } });
-    return match.matchItem(idx, { title: 'Mix', credits: ['Alpha', 'Beta'], channelIds: [], featured: true })?.mode === 'watch';
+    const item = {
+      title: 'Mix', credits: ['Alpha', 'Beta'], channelIds: [], featured: true, collection: true,
+    };
+    return match.matchItem(idx, item)?.mode === 'watch';
   }],
   // Each entry matches its own kind of field (2026-11-13): keywords never hit the album or year.
   ['leadCredit: the part before the first " • "', () =>

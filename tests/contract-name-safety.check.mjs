@@ -75,19 +75,23 @@ await t('verdicts: an unsure same name is ID-only', () => {
 await t('verdicts: a lone ai name still matches', () => song(idx([list([{ name: 'Drift', verdict: 'ai', confidence: 0.99 }], { id: 'hm-verdicts' })], {}, 0.5), 'x', 'Drift') !== null || 'no match');
 
 // 4. multi-credit cards are mixes
-await t('YTM linked card: one of two listed does not hide', () => {
+// Since 2026-12-08 one listed AI artist among a song's credits hides it (it needed every one).
+await t('YTM linked song card: one of two listed hides', () => {
   const doc = makeDocument(el('ytmusic-responsive-list-item-renderer', {}, el('div', { class: 'title-column' }, el('div', { class: 'title' }, 'Duet')),
     el('div', { class: 'secondary-flex-columns' }, 'Song • ', el('a', { href: `channel/${UC1}` }, 'AI Act'), ' & ', el('a', { href: `channel/${UC2}` }, 'Real Person'))));
   const [item] = HM.ytm.readPageItems(doc, '/search');
   const one = match.matchItem(idx([list(['AI Act'])]), item);
   const both = match.matchItem(idx([list(['AI Act', 'Real Person'])]), item);
-  return (item.featured === true && one === null && both !== null) || J({ f: item.featured, one, both });
+  const ok = item.featured === true && one !== null && both !== null;
+  return ok || J({ f: item.featured, one, both });
 });
-await t('Spotify card with two artists: one listed does not hide', () => {
+await t('Spotify song row with two artists: one listed hides (since 2026-12-08)', () => {
   const doc = makeDocument(el('div', { 'data-encore-id': 'listRow' }, el('a', { href: `/track/${'t'.repeat(22)}` }, el('span', { 'data-encore-id': 'listRowTitle' }, 'Duet')),
     el('a', { href: `/artist/${SP_A}` }, 'AI Act'), el('a', { href: `/artist/${SP_B}` }, 'Real Person')));
   const [item] = HM.spotify.readPageItems(doc, '/');
-  return (item.featured === true && match.matchItem(idx([list(['AI Act'])]), item) === null && match.matchItem(idx([list(['AI Act', 'Real Person'])]), item) !== null) || 'wrong';
+  const one = match.matchItem(idx([list(['AI Act'])]), item);
+  const both = match.matchItem(idx([list(['AI Act', 'Real Person'])]), item);
+  return (item.featured === true && one !== null && both !== null) || 'wrong';
 });
 
 // 5. artist-less user songs match song rows only
