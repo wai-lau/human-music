@@ -25,9 +25,9 @@ the people who made it. The project takes no position on AI-generated music in g
 - **Clean room.** This replaces an unlicensed extension (YTM AI Artist & Song Blocker).
   Never copy its code, icons or text, and don't open its source (deleted from `~/src`
   2026-11-25; archived in `~/.archaeology/`). The spec describes all the behavior needed.
-  Background from before this repo is in the docs of the owner's fork of the old repo
-  (github.com/wai-lau/YTM-AI-Artist-Song-Blocker): reading those docs is fine, its code
-  is not.
+  Background from before this repo: `docs/design/2026-11-11-ai-artist-checker-design.md`
+  and the 2026-11-11 rows of `docs/archaeology.md` (the owner's fork of the old repo was
+  deleted 2026-12-08).
 - **No upstream contact.** Nothing goes to the old extension's repo.
 - **Two parts.** `extension/` is the whole package, loaded unpacked as is. The
   investigator lives in `research/investigator` and is never bundled: Wai runs it on her

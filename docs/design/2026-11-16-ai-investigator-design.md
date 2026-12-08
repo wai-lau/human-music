@@ -12,7 +12,7 @@ and remembers every answer so no artist is investigated twice. Its findings
 become a public list that every Human Music can use.
 
 This brings back the checker designed on 2026-11-11
-(`~/src/YTM-AI-Artist-Song-Blocker/docs/design/2026-11-11-ai-artist-checker-design.md`),
+(`2026-11-11-ai-artist-checker-design.md`),
 which was then moved out of the extension into a research tool. The newer
 target overrides that split for the sending part; the judging still happens
 outside the extension.
