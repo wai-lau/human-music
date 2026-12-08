@@ -5,6 +5,7 @@ Product and design decisions for Human Music, newest first.
 | When | Decision | Why |
 |---|---|---|
 | 2026-12-08 | Hooks in `scripts/git-hooks` check commits for line length and pushes for private details. | The same checks as the owner's other repos. |
+| 2026-12-08 | Public history rewritten without the owner's quoted words or the old answer log; release tags moved to new commits. | Her words stay local. |
 | 2026-12-02 | An AI verdict from the scored review needs at least one strong sign (an AI label from Deezer or YouTube Music, the artist's own statement, a tracker listing, a detector-led tracker, or the audio model); without one the artist is unsure and plays. The owner can set a verdict that monthly rechecks leave alone. | 18 of 22 scored AI verdicts rested only on signs that small human producers share; one turned out to be a real, verified producer. |
 | 2026-12-01 | Release-cadence facts (first release, busiest 12 months since 2024, any release before 2020) are computed in code from Deezer and given to the AI review as checked facts; they never settle an artist on their own. | Measured on the labelled artists, the best such rule still caught 5% of people, while the review weighing the same facts does far better. |
 | 2026-12-01 | New option "Also unlike it" (off by default): a liked song that is skipped for a sure match loses its like; YouTube Music only. | Lets a listener clear likes on songs they no longer want, without ever liking anything; Spotify turns a liked song's button into a playlist menu, so it is left out there. |
