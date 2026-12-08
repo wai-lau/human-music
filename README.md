@@ -30,6 +30,10 @@ investigator I run on my own server, which checks new artists and publishes
 a [public list](https://github.com/wai-lau/human-music-verdicts) once a day.
 Each verdict is checked again every month.
 
+A synthesized voice such as Hatsune Miku isn't a person; the producers who
+write for it are. So a song credited to a producer and the voice plays, and a
+song credited only to the voice is skipped.
+
 On YouTube Music it can also listen for itself: it scores each song as it plays,
 in your browser, and once two songs by the same artist sound clearly
 AI-generated, that artist is treated like a listed one. Nothing it hears leaves

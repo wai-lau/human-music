@@ -19,6 +19,9 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
   Optimal and Aggressive (`extension/src/core/heard.js`, design
   `docs/design/2026-12-01-local-audio-verdicts-design.md`).
 - Dislikes and unlikes act only on sure matches. Block artist blocks the lead artist.
+- Synthesized voices (built-in rule list `synth-voices`, names in `HM.lists.VOICE_NAMES`)
+  count for nothing in credits: voice only is skipped, voice plus anyone else is decided by
+  the rest. Keep the names distinctive: a name a real person uses never goes on it.
 - Matching is name OR ID (owner decision); the hardening's ID veto was reverted
   2026-11-25.
 - The recording code ships in every copy; only sending stays with the dev copy, which
