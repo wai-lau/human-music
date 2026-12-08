@@ -38,7 +38,7 @@ the people who made it. The project takes no position on AI-generated music in g
   `human-music`.
 - **License.** MIT, copyright "wai-lau". Credit Soul Over AI (CC BY 4.0) in the popup and
   README.
-- **Only Wai releases** (owner rule, 2026-11-17), with `npm run release` (two phases:
+- **Only Wai releases** (2026-11-17), with `npm run release` (two phases:
   checks and tests with no key unlocked, then `release.mjs sign` under
   `scripts/with-release-keys.sh`). The steps are in `docs/store-listing.md`.
 - **The dev copy's load path sets its extension ID.** Load it unpacked from
