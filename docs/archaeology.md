@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-09 | A playlist or mix card naming a listed AI artist beside others stays, but the listed names and the commas they leave are hidden from its subtitle (YouTube Music). | The songs are already hidden and skipped, so the card should not advertise them; hiding the whole playlist would hide the people in it. |
 | 2026-12-08 | On Spotify, a list entry that carries a Spotify ID matches only that artist; a same-named artist with another ID plays. YouTube Music keeps matching by name or ID. | A user found a human artist hidden because an AI artist on a list shared the name; on Spotify the page shows the same kind of ID the list stores. |
 | 2026-12-08 | Rows and cards on home and search pages follow the song rule: one listed AI artist among the credits hides it, synthesized voices are ignored. | The every-artist rule let rows with an AI artist and one more name stay visible. |
 | 2026-12-08 | Playlists the site itself makes for a listed artist ("This Is X", "X Radio" on Spotify, the matching mixes on YouTube Music) are hidden; playlists people make are left alone. | They are made from the listed artist's own songs. |
