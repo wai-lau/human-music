@@ -188,8 +188,15 @@
     // Half the list or 100 names, but never more than 500 in one refresh: a hacked list could
     // otherwise add thousands a day to a big list and nobody would notice. A real list grows by
     // dozens per refresh; a one-off big import is a few hundred at most.
-    if (oldNames.size > 0 && added.length > Math.min(MAX_ADDED_AT_ONCE, Math.max(100, oldNames.size / 2))) {
-      return { reason: 'added ' + added.length + ' names at once' };
+    // Entries with no name (a text list such as Cevval's gives channel IDs only) count by ID.
+    const idOnly = a => (a && !(typeof a.name === 'string' && a.name !== '')
+      ? a.channelId || a.spotifyId || '' : '');
+    const oldIdOnly = new Set(oldArtists.map(idOnly).filter(Boolean));
+    const addedIds = new Set(newArtists.map(idOnly).filter(k => k && !oldIdOnly.has(k)));
+    const size = oldNames.size + oldIdOnly.size;
+    const grew = added.length + addedIds.size;
+    if (size > 0 && grew > Math.min(MAX_ADDED_AT_ONCE, Math.max(100, size / 2))) {
+      return { reason: 'added ' + grew + (addedIds.size ? ' entries' : ' names') + ' at once' };
     }
     return null;
   }

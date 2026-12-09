@@ -1,6 +1,7 @@
 import { load, run } from './load.mjs';
 
 const ctx = load(['src/core/text.js', 'src/core/store.js', 'src/core/lists.js']);
+const { checkUpdate, parseFilterText } = ctx.HM.lists;
 const { parseFilterList, isRefreshDue, importBackup, exportBackup, mergeUser, SOUL_OVER_AI } = ctx.HM.lists;
 
 function deepEqual(a, b) {
@@ -111,6 +112,20 @@ run([
     const b = { artists: [], songs: [{ title: 'love', artist: 'SOME BAND • Album' }], keywords: [], neverSkip: [] };
     const r = mergeUser(a, b);
     return r.songs.length === 1 || 'got ' + r.songs.length;
+  }],
+  ['checkUpdate: a list of channel IDs only (a text list) is held when it balloons', () => {
+    const id = (p, i) => ({ channelId: 'UC' + (p + String(i)).padStart(22, 'x') });
+    const old = Array.from({ length: 1000 }, (_, i) => id('a', i));
+    const grown = old.concat(Array.from({ length: 501 }, (_, i) => id('b', i)));
+    const r = checkUpdate(old, grown, [], []);
+    return (r && /501 entries at once/.test(r.reason)) || 'got ' + JSON.stringify(r);
+  }],
+  ['checkUpdate: a text list that grows by dozens passes', () => {
+    const text = n => Array.from({ length: n }, (_, i) => 'UC' + String(i).padStart(22, '0'))
+      .join('\n');
+    const ids = n => parseFilterText(text(n)).artists;
+    const r = checkUpdate(ids(1000), ids(1035), [], []);
+    return r === null || 'held: ' + r.reason;
   }],
   ['SOUL_OVER_AI has expected shape', () => {
     return SOUL_OVER_AI.id === 'soul-over-ai' &&
