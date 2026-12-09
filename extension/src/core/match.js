@@ -365,5 +365,28 @@
     }
   }
 
-  globalThis.HM.match = { buildIndex, matchSong, matchItem, isKnown, isSure };
+  // The names on a playlist or mix card (`collection: true`) that are listed to act, for the
+  // page to take out of its subtitle while the card stays (owner decision, 2026-12-08): their
+  // songs are hidden and skipped anyway. Names come from the credits split at ", ", " & " and
+  // " and ", the same points the page trims at. Never skip wins; watch lists trim nothing.
+  function listedNames(index, item) {
+    if (!index || !item || item.collection !== true || !Array.isArray(item.credits)) return [];
+    const ids = item.channelIds || [];
+    const tagged = taggedSet(index, item);
+    const out = [];
+    const names = item.credits.flatMap(c => String(c).split(/ & | and /));
+    for (const raw of names) {
+      const name = raw.trim();
+      const key = normalize(name);
+      if (!key || index.neverSkip.has(key) || out.includes(name)) continue;
+      const act = index.actArtists.get(key);
+      const listed = index.userArtists.some(a => a.key === key)
+        || (act && sameArtist(act, ids, index.site))
+        || (tagged && tagged.has(key));
+      if (listed) out.push(name);
+    }
+    return out;
+  }
+
+  globalThis.HM.match = { buildIndex, matchSong, matchItem, listedNames, isKnown, isSure };
 })();

@@ -154,7 +154,6 @@ export class Element extends EventTarget {
     this.childNodes = [];
     this.parentNode = null;
     this.style = {};
-    this.ownerDocument = null;
     const self = this;
     this.classList = {
       contains: k => (self.getAttribute('class') || '').split(/\s+/).includes(k),
@@ -197,6 +196,7 @@ export class Element extends EventTarget {
   get textContent() { return this.childNodes.map(n => n.textContent).join(''); }
   set textContent(v) { for (const c of this.childNodes) c.parentNode = null; this.childNodes = v === '' || v == null ? [] : [new Text(v)]; this.childNodes.forEach(c => { c.parentNode = this; }); notify(this, 'childList'); }
   get innerText() { return this.textContent; }
+  get ownerDocument() { return this._doc(); }
   get isConnected() { let n = this; while (n.parentNode) n = n.parentNode; return n.nodeType === 9; }
   get isContentEditable() { return this.getAttribute('contenteditable') === 'true' || this.getAttribute('contenteditable') === ''; }
   _doc() { let n = this; while (n.parentNode) n = n.parentNode; return n.nodeType === 9 ? n : null; }
@@ -265,6 +265,7 @@ class Document extends EventTarget {
   get children() { return [this.documentElement]; }
   get activeElement() { return this._active && this._active.isConnected ? this._active : this.body; }
   createElement(tag) { return new Element(tag); }
+  createTextNode(data) { return new Text(data); }
   createElementNS(ns, tag) { return new Element(tag); }
   querySelector(sel) { return this.documentElement.matches(sel) ? this.documentElement : this.documentElement.querySelector(sel); }
   querySelectorAll(sel) { return [...(this.documentElement.matches(sel) ? [this.documentElement] : []), ...this.documentElement.querySelectorAll(sel)]; }
