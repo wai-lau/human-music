@@ -5,7 +5,8 @@ the item takes verified uploads only, so a release uploads the signed
 `dist/human-music-<version>.crx` that `npm run release` packs (see "Releasing
 from the terminal" below); a plain zip of `extension/` is no longer accepted.
 The store pack leaves out `extension/lists/my-lists.json` (personal lists) and the
-development-only audio files; `scripts/verify-pack.mjs` checks the pack before a release.
+`unlimitedStorage` permission (`scripts/store-manifest.mjs`); the audio code ships in every copy
+since 0.1.12. `scripts/verify-pack.mjs` checks the pack before a release.
 
 ## Package tab
 
