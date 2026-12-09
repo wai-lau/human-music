@@ -581,6 +581,12 @@
         const wasHidden = safe(() => item.el.hasAttribute('data-hm-hidden'), true);
         reportLabelled(item);
         const match = matchPageItem(item);
+        // A playlist or mix card that stays loses its listed names (owner decision, 2026-12-08).
+        if (site.trimNames && item.collection) {
+          const names = match && match.mode === 'act'
+            ? [] : safe(() => HM.match.listedNames(state.index, item), []);
+          safe(() => site.trimNames(item, names));
+        }
         if (!wasHidden && (!match || match.mode !== 'act')) continue;
         if (match && match.mode === 'act') {
           if (!wasHidden) {

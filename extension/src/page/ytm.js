@@ -493,14 +493,20 @@
       // Every name is kept: dropping one would let a mix with a person in it count as all listed.
       if (parts.length === 1 && subtitle.includes(', ')) {
         const mixCredits = dedupe(subtitle.split(', ').map(p => p.trim()));
-        return { title, credits: mixCredits, channelIds: [], featured: true, collection: true };
+        return {
+          title, credits: mixCredits, channelIds: [], featured: true, collection: true,
+          namesEl: subtitleEl,
+        };
       }
 
       // A playlist listing several artists is a mix of their songs, not their work: it never
       // hides for one name in it (review 2026-11-17). A playlist by one artist still does.
       if (typeWord && typeWord.toLowerCase() === 'playlist' && creditParts.length > 0 && creditParts[0].includes(', ')) {
         const listed = dedupe(creditParts[0].split(', ').map(p => p.trim()).filter(Boolean));
-        return { title, credits: listed, channelIds: [], featured: true, collection: true };
+        return {
+          title, credits: listed, channelIds: [], featured: true, collection: true,
+          namesEl: subtitleEl,
+        };
       }
 
       // Normal: first remaining part is the credit
@@ -568,6 +574,11 @@
 
   function unhideItem(el) {
     HM.pageCommon.unhideItem(el);
+  }
+
+  // A collection card's subtitle without its listed names (see HM.pageCommon.trimNames).
+  function trimNames(item, names) {
+    if (item && item.namesEl) HM.pageCommon.trimNames(item.namesEl, names);
   }
 
   function unhideAll(doc) {
@@ -709,6 +720,7 @@
     hideItem,
     unhideItem,
     unhideAll,
+    trimNames,
     readListRows,
     markRow,
     unmarkRow,
