@@ -69,7 +69,10 @@ test('import merges a backup and refuses lists that are not https', async ({ con
   await expect.poll(async () => (await readStore('hm.user')).artists).toEqual(['Already There', 'Imported Act']);
   expect((await readStore('hm.settings')).lookahead).toBe(5);
   const lists = await readStore('hm.filterLists');
-  expect(lists.map(l => l.id).filter(id => id !== 'cevval').sort()).toEqual(['hm-verdicts', 'ok-list', 'soul-over-ai', 'spotify-ai-label', 'zoundhub']); // the built-ins stay; only the https list joins
+  // The built-ins stay (synthesized voices joined them 2026-12-08); only the https list joins.
+  const BUILT_INS = ['hm-verdicts', 'soul-over-ai', 'spotify-ai-label', 'synth-voices', 'zoundhub'];
+  expect(lists.map(l => l.id).filter(id => id !== 'cevval').sort())
+    .toEqual([...BUILT_INS, 'ok-list'].sort());
   expect(lists.find(l => l.id === 'ok-list').enabled).toBe(false); // arrives off: turning on asks for the site
   // The list name is shown as text, never as markup.
   await expect(popup.locator('.list-name').filter({ hasText: '<b>Good</b> list' })).toHaveCount(1);
