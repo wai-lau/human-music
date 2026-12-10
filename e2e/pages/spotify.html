@@ -120,11 +120,24 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  // Home and search: one card per setup.items, its artist linked by ID.
+  // Home and search: one card per setup.items, its artist linked by ID. An item may set
+  // href (an artist card links /artist/<id>, a playlist /playlist/<id>), artists (several
+  // credited artists, each { artist, id, tagged }) and by (a playlist's "By Spotify" line).
   if (location.pathname === '/' || location.pathname.startsWith('/search')) {
     for (const it of setup.items || []) {
-      const card = make('div', { 'data-encore-id': 'card', 'data-e2e': it.title });
-      card.append(make('a', { href: '/track/e2e-' + it.title.length, 'data-encore-id': 'cardTitle' }, it.title), artistLine(it));
+      const card = make('div', { 'data-encore-id': 'card', 'data-e2e': it.e2e || it.title });
+      const href = it.href || '/track/e2e-' + it.title.length;
+      card.append(make('a', { href, 'data-encore-id': 'cardTitle' }, it.title));
+      if (it.artists) {
+        const line = make('span', { class: 'artist-line' });
+        it.artists.forEach((a, i) => {
+          if (i) line.append(document.createTextNode(', '));
+          line.append(artistLink(a.artist, a.id));
+          if (a.tagged) line.append(make('span', { 'data-encore-id': 'tag' }, 'AI Persona'));
+        });
+        card.append(line);
+      } else if (it.artist) card.append(artistLine(it));
+      if (it.by) card.append(make('span', {}, it.by));
       $('#main').append(card);
     }
   }
