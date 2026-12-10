@@ -22,8 +22,9 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
 - Synthesized voices (built-in rule list `synth-voices`, names in `HM.lists.VOICE_NAMES`)
   count for nothing in credits: voice only is skipped, voice plus anyone else is decided by
   the rest. Keep the names distinctive: a name a real person uses never goes on it.
-- Matching is name OR ID (owner decision); the hardening's ID veto was reverted
-  2026-11-25.
+- Matching is name OR ID on YouTube Music (owner decision; the hardening's ID veto was
+  reverted 2026-11-25). On Spotify an entry with a Spotify ID matches only that artist
+  (2026-12-08): a same-named artist with another ID plays.
 - The recording code ships in every copy; only sending stays with the dev copy, which
   records audio fingerprints for training and sends them.
 - Store packs are checked by `scripts/verify-pack.mjs` before a release.

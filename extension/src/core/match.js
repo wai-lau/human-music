@@ -111,6 +111,7 @@
       userArtists, userSongs, userKeywords, neverSkip,
       aiLabel,
       voices,
+      site,
       labelArtists,
       known,
     };
@@ -132,12 +133,19 @@
   // The rules in order, after Never skip: your songs, your artists, your keywords, then act
   // lists (name, then channel ID), then watch lists. Each rule tests only its own field (2026-11-13):
   // keywords see the title and the credited artists, never the album or year.
-  // Name OR ID matches (this catches re-uploads; a namesake is fixed
-  // with Never skip). A different ID never vetoes a name: one artist often has several
+  // On YouTube Music, name OR ID matches (this catches re-uploads; a namesake is fixed with
+  // Never skip): a different channel ID never vetoes a name, since one artist often has several
   // YouTube channels (Breaking Rust is UCODbKiVoR8lWDPl39uf803Q on Soul Over AI and
   // UCTH2Iy0erLYQSPRILNaG2sg on YouTube Music), and the 2026-11-24 veto let it play.
-  function sameArtist() {
-    return true;
+  // Name OR ID (decision 2026-11-25), except on Spotify (decision 2026-12-08): there the page
+  // shows each artist's Spotify ID, the same kind of ID the list stores, so an entry with a
+  // Spotify ID matches only that artist and a same-named artist with another ID is a namesake.
+  // No Spotify ID on the page, or none on the entry: the name decides, as before.
+  const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;
+  function sameArtist(entry, channelIds, site) {
+    if (site !== 'spotify' || !entry || !entry.spotifyId) return true;
+    const ids = (channelIds || []).filter(id => SPOTIFY_ID.test(id));
+    return !ids.length || ids.includes(entry.spotifyId);
   }
 
   // The credited artists Spotify tags "AI Persona" (item.aiTagged, names), when the label list
@@ -179,7 +187,7 @@
 
     for (const credit of normalizedCreditedArtists) {
       const act = index.actArtists.get(credit);
-      if (act && sameArtist(act, channelIds)) {
+      if (act && sameArtist(act, channelIds, index.site)) {
         return result(act.listId, act.listName, 'artist', act.entry, 'act', act.confidence);
       }
     }
@@ -205,7 +213,7 @@
     }
     for (const credit of normalizedCreditedArtists) {
       const watch = index.watchArtists.get(credit);
-      if (watch && sameArtist(watch, channelIds)) {
+      if (watch && sameArtist(watch, channelIds, index.site)) {
         return result(watch.listId, watch.listName, 'artist', watch.entry, 'watch');
       }
     }
@@ -305,11 +313,13 @@
       for (const credit of required) {
         const mine = index.userArtists.find(a => a.key === credit);
         if (mine) found.push(result('user:artists', 'Your artists', 'artist', mine.name, 'act'));
-        else if (index.actArtists.has(credit)) {
+        else if (index.actArtists.has(credit)
+          && sameArtist(index.actArtists.get(credit), channelIds, index.site)) {
           const act = index.actArtists.get(credit);
           found.push(result(act.listId, act.listName, 'artist', act.entry, 'act', act.confidence));
         }
-        else if (index.watchArtists.has(credit)) {
+        else if (index.watchArtists.has(credit)
+          && sameArtist(index.watchArtists.get(credit), channelIds, index.site)) {
           const watch = index.watchArtists.get(credit);
           found.push(result(watch.listId, watch.listName, 'artist', watch.entry, 'watch'));
         }

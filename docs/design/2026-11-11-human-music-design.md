@@ -499,7 +499,8 @@ Every Soul Over AI record carries a Spotify artist ID (1375 of 1375) and most
 a YouTube channel ID (1279). Lists keep both (`spotifyId`, `channelId`), and a
 song or page item whose artist links carry a listed ID matches that artist
 whatever name it shows. On Spotify every artist link carries its ID, so
-Spotify matching is by ID first.
+Spotify matching is by ID first: since 2026-12-08 an entry with a Spotify ID
+matches only that ID there, and a same-named artist with another ID plays.
 
 ### Spotify page facts (checked live 2026-11-13, logged in)
 
