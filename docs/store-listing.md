@@ -22,15 +22,16 @@ icon come from `manifest.json`.
 **Description** (the guide's shape: an overview paragraph, then a short list of main features;
 developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 
-> Music is a way to connect with other people. Human Music keeps songs by
-> AI-generated artists out of your listening, working from lists you choose,
-> and when it isn't sure, the song plays.
+> Music is a way to connect with other people. Human Music blocks AI-generated
+> artists on YouTube Music and Spotify, working from lists you choose, and when
+> it isn't sure, the song plays.
 >
 > Main features:
-> • Takes songs by listed artists out of your queue before they play, and
->   skips one if it starts anyway
-> • Hides or greys out their albums and songs on the home page, in search and
->   on playlists
+> • Skips AI songs: takes songs by listed artists out of your queue before they
+>   play, and skips one if it starts anyway
+> • Hides or greys out AI artists, their albums and songs on the home page, in
+>   search and on playlists, including Spotify's own This Is, Radio and Mix
+>   playlists for them
 > • Built-in lists: Zoundhub, Cevval's AI music list, Human Music's own
 >   verdicts, Soul Over AI (CC BY 4.0) and, on Spotify, Spotify's own "AI
 >   Persona" label, plus your own artists and any list you subscribe to
