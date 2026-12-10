@@ -51,12 +51,15 @@ developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 **Support:** https://github.com/wai-lau/human-music/issues
 (The guide: a website and a support page "can help build trust with users".)
 
-**Category:** Entertainment. **Language:** English.
+**Category:** Entertainment (the dashboard still showed Accessibility on 2026-12-10).
+**Language:** English.
 
 **Screenshots** (1280x800, in this order; files in `~/store-shots/`; the guide prefers the
 maximum of five):
 
 1. `1-greyed-out.png`: songs by listed artists greyed out on a playlist.
+   Captioned like the others by `scripts/frame-store-shot.py`; the framed copy is
+   `docs/store/shots/1-greyed-out.png`.
 2. `2-ytm-oldnew.png`: the same YouTube Music search for an AI-generated artist (Breaking Rust), without and with Human Music, side by side.
 3. `3-spotify-oldnew.png`: the same search on Spotify, without and with Human Music.
 4. `4-blocked.png`: the log's Blocked section.
