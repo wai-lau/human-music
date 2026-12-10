@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Chrome Web Store small promo tile (440x280): the icon on a white circle with a drop shadow,
-over a background photo. Usage: scripts/make-promo-tile.py <background> <out.png>"""
+over a background image. Usage: scripts/make-promo-tile.py <background> <out.png> [contain]
+By default the background is cropped to fill the tile; `contain` fits all of it instead."""
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -28,10 +29,11 @@ def contain(img, w, h):
     return fill
 
 
-def main(bg_path, out_path):
+def main(bg_path, out_path, fit='cover'):
     w, h = W * S, H * S
-    canvas = contain(Image.open(bg_path).convert('RGB'), w, h).convert('RGBA')
-    d = round(h * 0.46)                       # white circle diameter
+    bg = Image.open(bg_path).convert('RGB')
+    canvas = (contain(bg, w, h) if fit == 'contain' else cover(bg, w, h, 0.5)).convert('RGBA')
+    d = round(h * 0.5)                       # white circle diameter
     cx, cy = w // 2, h // 2
     box = (cx - d // 2, cy - d // 2, cx + d // 2, cy + d // 2)
     shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
@@ -51,4 +53,4 @@ def main(bg_path, out_path):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])
