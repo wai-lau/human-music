@@ -90,26 +90,6 @@ test('search results by a listed artist are hidden, others stay', async ({ conte
   await expect(page.locator('[data-e2e="Real Song"]')).toBeVisible();
 });
 
-// Owner decision, 2026-12-08: a playlist card naming a listed artist beside others stays, without
-// the listed name; switching the artist off brings the name back.
-test('a playlist card loses a listed name and keeps the rest', async ({
-  context, setState, worker,
-}) => {
-  await setState({ user: { artists: [AI] } });
-  const page = await openSite(context, 'https://music.youtube.com/search?q=e2e', {
-    songs: [{ title: 'Real Song', artist: PERSON }],
-    cards: [{ title: 'Chill Mix', subtitle: `Playlist • ${PERSON}, ${AI}, Bon Iver` }],
-  });
-  const sub = page.locator('[data-e2e="Chill Mix"] .subtitle');
-  await expect(sub).toHaveText(`Playlist • ${PERSON}, Bon Iver`, { useInnerText: true });
-  await expect(page.locator('[data-e2e="Chill Mix"]')).toBeVisible();
-  await worker.evaluate(async () => {
-    const u = (await chrome.storage.local.get('hm.user'))['hm.user'];
-    await chrome.storage.local.set({ 'hm.user': { ...u, artists: [] } });
-  });
-  await expect(sub).toHaveText(`Playlist • ${PERSON}, ${AI}, Bon Iver`, { useInnerText: true });
-});
-
 test('Block artist adds the playing credit to your artists and skips it', async ({ context, setState, readStore }) => {
   await setState({ settings: { lookahead: 0 } });
   const page = await openSite(context, YTM, { songs: [{ title: 'Some Song', artist: 'E2E Blockable' }, { title: 'After', artist: PERSON }] });

@@ -111,7 +111,6 @@
       userArtists, userSongs, userKeywords, neverSkip,
       aiLabel,
       voices,
-      site,
       labelArtists,
       known,
     };
@@ -133,19 +132,12 @@
   // The rules in order, after Never skip: your songs, your artists, your keywords, then act
   // lists (name, then channel ID), then watch lists. Each rule tests only its own field (2026-11-13):
   // keywords see the title and the credited artists, never the album or year.
-  // On YouTube Music, name OR ID matches (this catches re-uploads; a namesake is fixed with
-  // Never skip): a different channel ID never vetoes a name, since one artist often has several
+  // Name OR ID matches (this catches re-uploads; a namesake is fixed
+  // with Never skip). A different ID never vetoes a name: one artist often has several
   // YouTube channels (Breaking Rust is UCODbKiVoR8lWDPl39uf803Q on Soul Over AI and
   // UCTH2Iy0erLYQSPRILNaG2sg on YouTube Music), and the 2026-11-24 veto let it play.
-  // Name OR ID (decision 2026-11-25), except on Spotify (decision 2026-12-08): there the page
-  // shows each artist's Spotify ID, the same kind of ID the list stores, so an entry with a
-  // Spotify ID matches only that artist and a same-named artist with another ID is a namesake.
-  // No Spotify ID on the page, or none on the entry: the name decides, as before.
-  const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;
-  function sameArtist(entry, channelIds, site) {
-    if (site !== 'spotify' || !entry || !entry.spotifyId) return true;
-    const ids = (channelIds || []).filter(id => SPOTIFY_ID.test(id));
-    return !ids.length || ids.includes(entry.spotifyId);
+  function sameArtist() {
+    return true;
   }
 
   // The credited artists Spotify tags "AI Persona" (item.aiTagged, names), when the label list
@@ -187,7 +179,7 @@
 
     for (const credit of normalizedCreditedArtists) {
       const act = index.actArtists.get(credit);
-      if (act && sameArtist(act, channelIds, index.site)) {
+      if (act && sameArtist(act, channelIds)) {
         return result(act.listId, act.listName, 'artist', act.entry, 'act', act.confidence);
       }
     }
@@ -213,7 +205,7 @@
     }
     for (const credit of normalizedCreditedArtists) {
       const watch = index.watchArtists.get(credit);
-      if (watch && sameArtist(watch, channelIds, index.site)) {
+      if (watch && sameArtist(watch, channelIds)) {
         return result(watch.listId, watch.listName, 'artist', watch.entry, 'watch');
       }
     }
@@ -298,11 +290,9 @@
       channelIds = v.ids;
     }
 
-    // Several artists. A collection (a playlist or mix card listing a sample of artists) is not
-    // their work: it hides only when every name shown is listed. A song, album or video credited
-    // to several artists follows the song rule (2026-12-08): one listed AI artist hides it, so
-    // adding names never lets an AI artist through. Text credits are split only at safe points
-    // (`credits`), so "Earth, Wind & Fire" is never hidden by "Fire". Voices were dropped above.
+    // A mix card (featured artists) matches only when every credit is listed: one person in
+    // the mix keeps it. It acts only if every credit is on your artists or an act list;
+    // otherwise (some only on watch lists) it is a watch match.
     if (featured) {
       if (required.length === 0) return null;
       // The whole line may itself be one listed act ("Earth, Wind & Fire").
@@ -310,33 +300,24 @@
         const whole = matchChain(index, '', [normalize(i.whole)], [], false);
         if (whole && whole.rule === 'artist') return whole;
       }
-      const collection = i.collection === true;
-      const names = collection ? required : normalizedCredits;
       const found = [];
       const tagged = taggedSet(index, i);
-      for (const credit of names) {
+      for (const credit of required) {
         const mine = index.userArtists.find(a => a.key === credit);
         if (mine) found.push(result('user:artists', 'Your artists', 'artist', mine.name, 'act'));
-        else if (index.actArtists.has(credit)
-          && sameArtist(index.actArtists.get(credit), channelIds, index.site)) {
+        else if (index.actArtists.has(credit)) {
           const act = index.actArtists.get(credit);
           found.push(result(act.listId, act.listName, 'artist', act.entry, 'act', act.confidence));
         }
-        else if (index.watchArtists.has(credit)
-          && sameArtist(index.watchArtists.get(credit), channelIds, index.site)) {
+        else if (index.watchArtists.has(credit)) {
           const watch = index.watchArtists.get(credit);
           found.push(result(watch.listId, watch.listName, 'artist', watch.entry, 'watch'));
         }
         else if (tagged && tagged.has(credit)) found.push(labelResult(index, tagged.get(credit)));
-        else if (collection) return null;
+        else return null;
       }
-      if (!found.length) return null;
-      if (collection) {
-        const allAct = found.every(f => f.mode === 'act');
-        const first = allAct ? found[0] : found.find(f => f.mode === 'watch');
-        return result(first.listId, first.listName, 'artist', first.entry, first.mode);
-      }
-      const first = found.find(f => f.mode === 'act') || found[0];
+      const allAct = found.every(f => f.mode === 'act');
+      const first = allAct ? found[0] : found.find(f => f.mode === 'watch');
       return result(first.listId, first.listName, 'artist', first.entry, first.mode);
     }
 
@@ -365,28 +346,5 @@
     }
   }
 
-  // The names on a playlist or mix card (`collection: true`) that are listed to act, for the
-  // page to take out of its subtitle while the card stays (owner decision, 2026-12-08): their
-  // songs are hidden and skipped anyway. Names come from the credits split at ", ", " & " and
-  // " and ", the same points the page trims at. Never skip wins; watch lists trim nothing.
-  function listedNames(index, item) {
-    if (!index || !item || item.collection !== true || !Array.isArray(item.credits)) return [];
-    const ids = item.channelIds || [];
-    const tagged = taggedSet(index, item);
-    const out = [];
-    const names = item.credits.flatMap(c => String(c).split(/ & | and /));
-    for (const raw of names) {
-      const name = raw.trim();
-      const key = normalize(name);
-      if (!key || index.neverSkip.has(key) || out.includes(name)) continue;
-      const act = index.actArtists.get(key);
-      const listed = index.userArtists.some(a => a.key === key)
-        || (act && sameArtist(act, ids, index.site))
-        || (tagged && tagged.has(key));
-      if (listed) out.push(name);
-    }
-    return out;
-  }
-
-  globalThis.HM.match = { buildIndex, matchSong, matchItem, listedNames, isKnown, isSure };
+  globalThis.HM.match = { buildIndex, matchSong, matchItem, isKnown, isSure };
 })();

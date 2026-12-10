@@ -14,7 +14,6 @@ const OPTIONAL = {
   'video source (tells one track\'s video from the next)': ['videoSrc'],
   'unlike (YouTube Music; Spotify turns a liked song\'s button into a playlist menu)': ['clickUnlike'],
   'marked rows (rows that will be skipped look unavailable)': ['readListRows', 'markRow', 'unmarkRow'],
-  'trimmed names (playlist cards lose listed names; YouTube Music)': ['trimNames'],
 };
 
 const ctx = load(['src/core/text.js', 'src/page/common.js', 'src/page/ytm.js', 'src/page/spotify.js'], { setTimeout, clearTimeout });

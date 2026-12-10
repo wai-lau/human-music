@@ -61,112 +61,7 @@
     try {
       const hidden = doc.querySelectorAll('[data-hm-hidden]');
       for (let i = 0; i < hidden.length; i++) unhideItem(hidden[i]);
-      const trimmed = doc.querySelectorAll('[data-hm-trimmed]');
-      for (let i = 0; i < trimmed.length; i++) trimNames(trimmed[i], []);
     } catch (e) { /* ignore */ }
-  }
-
-  // Takes listed names out of a playlist or mix card's subtitle ("Playlist • A, AI, B" shows
-  // "Playlist • A, B"), with the separator each one leaves (owner decision, 2026-12-08). The
-  // text is wrapped in hidden spans, never deleted, so the page reads the same credits on the
-  // next pass and the card does not flip. An empty `names` puts everything back. A part
-  // between " • " marks keeps at least one name, or it is left alone.
-  const LIST_SEP = /, | & | and /g;
-  function textNodes(node, out = []) {
-    for (const c of node.childNodes || []) {
-      if (c.nodeType === 3) out.push(c);
-      else if (c.nodeType === 1 && !c.hasAttribute('data-hm-trim')) textNodes(c, out);
-    }
-    return out;
-  }
-  function untrim(el) {
-    const spans = el.querySelectorAll('[data-hm-trim]');
-    for (let i = 0; i < spans.length; i++) {
-      const span = spans[i];
-      const parent = span.parentNode;
-      if (!parent) continue;
-      while (span.firstChild || (span.childNodes && span.childNodes.length)) {
-        parent.insertBefore(span.firstChild || span.childNodes[0], span);
-      }
-      parent.removeChild(span);
-    }
-    el.removeAttribute('data-hm-trimmed');
-  }
-  // [start, end) ranges of `line` to hide.
-  function trimRanges(line, keys) {
-    const out = [];
-    let at = 0;
-    for (const part of line.split(' • ')) {
-      const tokens = [];
-      let last = 0;
-      LIST_SEP.lastIndex = 0;
-      for (let m; (m = LIST_SEP.exec(part));) {
-        tokens.push({ s: last, e: m.index });
-        last = m.index + m[0].length;
-      }
-      tokens.push({ s: last, e: part.length });
-      for (const tk of tokens) tk.cut = keys.has(part.slice(tk.s, tk.e).trim().toLowerCase());
-      const kept = tokens.filter(tk => !tk.cut);
-      if (kept.length && kept.length < tokens.length) {
-        // Before the first kept name, between kept names past the separator just before the
-        // next one, and after the last kept name: everything there that is cut goes.
-        let prevEnd = 0;
-        for (let k = 0; k < kept.length; k++) {
-          const idx = tokens.indexOf(kept[k]);
-          if (k === 0) {
-            if (kept[k].s > 0) out.push([at, at + kept[k].s]);
-          } else if (tokens.indexOf(kept[k - 1]) !== idx - 1) {
-            const sepStart = tokens[idx - 1].e;
-            out.push([at + prevEnd, at + sepStart]);
-          }
-          prevEnd = kept[k].e;
-        }
-        if (prevEnd < part.length) out.push([at + prevEnd, at + part.length]);
-      }
-      at += part.length + 3;
-    }
-    return out;
-  }
-  function trimNames(el, names) {
-    try {
-      if (!el) return;
-      const want = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean).sort();
-      const sig = want.join('|');
-      const had = el.hasAttribute('data-hm-trimmed');
-      if ((el.getAttribute('data-hm-trimmed') || '') === sig && (sig || !had)) return;
-      untrim(el);
-      if (!want.length) return;
-      const nodes = textNodes(el);
-      const line = nodes.map(n => n.data).join('');
-      const ranges = trimRanges(line, new Set(want));
-      if (!ranges.length) return;
-      const doc = el.ownerDocument;
-      let pos = 0;
-      for (const node of nodes) {
-        const s = pos;
-        const e = pos + node.data.length;
-        pos = e;
-        const cuts = ranges.filter(([a, b]) => a < e && b > s)
-          .map(([a, b]) => [Math.max(a, s) - s, Math.min(b, e) - s]);
-        if (!cuts.length) continue;
-        const text = node.data;
-        const parent = node.parentNode;
-        let i = 0;
-        for (const [a, b] of cuts) {
-          if (a > i) parent.insertBefore(doc.createTextNode(text.slice(i, a)), node);
-          const span = doc.createElement('span');
-          span.setAttribute('data-hm-trim', '');
-          span.hidden = true;
-          if (span.style) span.style.display = 'none';
-          span.appendChild(doc.createTextNode(text.slice(a, b)));
-          parent.insertBefore(span, node);
-          i = b;
-        }
-        if (i < text.length) parent.insertBefore(doc.createTextNode(text.slice(i)), node);
-        parent.removeChild(node);
-      }
-      el.setAttribute('data-hm-trimmed', sig);
-    } catch (e) { /* ignore: the subtitle stays as the page drew it */ }
   }
 
   // { time, paused } of the playing video, or null when there is none.
@@ -260,7 +155,6 @@
     hideItem,
     unhideItem,
     unhideAll,
-    trimNames,
     videoState,
     removeQueueRowWrap,
     waitFor,
