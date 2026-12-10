@@ -14,6 +14,8 @@ changed after the 2026-11-17 review:
 - A search card for a person is read from its own title, subtitle and links, not the
   song rows inside it. A playlist card naming several artists counts as a collection; one
   by a single listed artist still hides.
+  Playlists Spotify makes for one artist ("This Is X", "X Radio", "X Mix", playlist
+  IDs starting `37i9dQZF1`) count as X's (2026-12-08).
 - Queue removal does nothing while any menu is open, and stops before the next removal
   once filtering is off or the lists are gone.
 - The skipper presses Next again or seeks only while the song is readable and is still
