@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Chrome Web Store small promo tile (440x280): the icon on a white circle with a drop shadow,
-over a background image. Usage: scripts/make-promo-tile.py <background> <out.png> [contain]
-By default the background is cropped to fill the tile; `contain` fits all of it instead."""
+"""Chrome Web Store promo tiles: the icon on a white circle with a drop shadow, over a
+background image. Usage: scripts/make-promo-tile.py <background> <out.png> [contain] [WxH]
+Size defaults to the small tile, 440x280; the marquee is 1400x560. By default the background
+is cropped to fill the tile; `contain` fits all of it instead (pass `cover` to keep the crop
+and give a size)."""
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 
-W, H, S = 440, 280, 4  # final size; drawn at S times and scaled down for smooth edges
+S = 4  # drawn at S times the final size and scaled down for smooth edges
 ICON = 'docs/icon-source.png'
 
 
@@ -29,7 +31,8 @@ def contain(img, w, h):
     return fill
 
 
-def main(bg_path, out_path, fit='cover'):
+def main(bg_path, out_path, fit='cover', size='440x280'):
+    W, H = (int(n) for n in size.split('x'))
     w, h = W * S, H * S
     bg = Image.open(bg_path).convert('RGB')
     canvas = (contain(bg, w, h) if fit == 'contain' else cover(bg, w, h, 0.5)).convert('RGBA')
@@ -53,4 +56,4 @@ def main(bg_path, out_path, fit='cover'):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
