@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-08 | On Spotify, a list entry that carries a Spotify ID matches only that artist; a same-named artist with another ID plays. YouTube Music keeps matching by name or ID. | A user found a human artist hidden because an AI artist on a list shared the name; on Spotify the page shows the same kind of ID the list stores. |
 | 2026-12-08 | Synthesized voices (Hatsune Miku and similar) count for nothing in a song's credits: a song credited only to voices is skipped, a voice credited with a person plays, and any credited artist listed as AI still skips the song. | The producers behind a voice are the people; a voice alone shows no person, and adding unlisted names must not let an AI artist through. |
 | 2026-12-08 | Hooks in `scripts/git-hooks` check commits for line length and pushes for private details. | The same checks as the owner's other repos. |
 | 2026-12-08 | Public history rewritten without the owner's quoted words or the old answer log; release tags moved to new commits. | Her words stay local. |
