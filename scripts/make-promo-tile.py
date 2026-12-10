@@ -17,10 +17,21 @@ def cover(img, w, h, focus_y=0.35):
     return img.crop((x, y, x + w, y + h))
 
 
+def contain(img, w, h):
+    """The whole photo, scaled to fit the height, over a blurred, darkened copy that fills
+    the sides, so the photo is barely cropped."""
+    fill = cover(img, w, h).filter(ImageFilter.GaussianBlur(h * 0.05))
+    fill = Image.blend(fill, Image.new('RGB', (w, h), (0, 0, 0)), 0.35)
+    scale = min(w / img.width, h / img.height)
+    fit = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    fill.paste(fit, ((w - fit.width) // 2, (h - fit.height) // 2))
+    return fill
+
+
 def main(bg_path, out_path):
     w, h = W * S, H * S
-    canvas = cover(Image.open(bg_path).convert('RGB'), w, h).convert('RGBA')
-    d = round(h * 0.62)                       # white circle diameter
+    canvas = contain(Image.open(bg_path).convert('RGB'), w, h).convert('RGBA')
+    d = round(h * 0.46)                       # white circle diameter
     cx, cy = w // 2, h // 2
     box = (cx - d // 2, cy - d // 2, cx + d // 2, cy + d // 2)
     shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
