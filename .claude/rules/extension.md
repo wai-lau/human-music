@@ -25,6 +25,8 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
 - Matching is name OR ID on YouTube Music (owner decision; the hardening's ID veto was
   reverted 2026-11-25). On Spotify an entry with a Spotify ID matches only that artist
   (2026-12-08): a same-named artist with another ID plays.
+- Several credits (2026-12-08): one listed AI artist hides a song, album or video row; mix
+  and playlist cards (`collection: true`, set by the page readers) need every name listed.
 - The recording code ships in every copy; only sending stays with the dev copy, which
   records audio fingerprints for training and sends them.
 - Store packs are checked by `scripts/verify-pack.mjs` before a release.
