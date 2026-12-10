@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Chrome Web Store small promo tile (440x280): the icon on a white circle with a drop shadow,
+over a background photo. Usage: scripts/make-promo-tile.py <background> <out.png>"""
+import sys
+from PIL import Image, ImageDraw, ImageFilter
+
+W, H, S = 440, 280, 4  # final size; drawn at S times and scaled down for smooth edges
+ICON = 'docs/icon-source.png'
+
+
+def cover(img, w, h, focus_y=0.35):
+    """Scale to cover w x h, crop around a vertical focus point (0 top, 1 bottom)."""
+    scale = max(w / img.width, h / img.height)
+    img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    x = (img.width - w) // 2
+    y = min(max(0, round(img.height * focus_y - h / 2)), img.height - h)
+    return img.crop((x, y, x + w, y + h))
+
+
+def main(bg_path, out_path):
+    w, h = W * S, H * S
+    canvas = cover(Image.open(bg_path).convert('RGB'), w, h).convert('RGBA')
+    d = round(h * 0.62)                       # white circle diameter
+    cx, cy = w // 2, h // 2
+    box = (cx - d // 2, cy - d // 2, cx + d // 2, cy + d // 2)
+    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    off = round(d * 0.04)
+    shadow_box = (box[0], box[1] + off, box[2], box[3] + off)
+    ImageDraw.Draw(shadow).ellipse(shadow_box, fill=(0, 0, 0, 150))
+    canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(d * 0.06)))
+    disc = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(disc).ellipse(box, fill=(255, 255, 255, 255))
+    canvas = Image.alpha_composite(canvas, disc)
+    icon_d = round(d * 0.80)
+    icon = Image.open(ICON).convert('RGBA').resize((icon_d, icon_d), Image.LANCZOS)
+    mask = Image.new('L', (icon_d, icon_d), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, icon_d - 1, icon_d - 1), fill=255)
+    canvas.paste(icon, (cx - icon_d // 2, cy - icon_d // 2), mask)
+    canvas.convert('RGB').resize((W, H), Image.LANCZOS).save(out_path, optimize=True)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
