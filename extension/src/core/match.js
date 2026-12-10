@@ -298,9 +298,11 @@
       channelIds = v.ids;
     }
 
-    // A mix card (featured artists) matches only when every credit is listed: one person in
-    // the mix keeps it. It acts only if every credit is on your artists or an act list;
-    // otherwise (some only on watch lists) it is a watch match.
+    // Several artists. A collection (a playlist or mix card listing a sample of artists) is not
+    // their work: it hides only when every name shown is listed. A song, album or video credited
+    // to several artists follows the song rule (2026-12-08): one listed AI artist hides it, so
+    // adding names never lets an AI artist through. Text credits are split only at safe points
+    // (`credits`), so "Earth, Wind & Fire" is never hidden by "Fire". Voices were dropped above.
     if (featured) {
       if (required.length === 0) return null;
       // The whole line may itself be one listed act ("Earth, Wind & Fire").
@@ -308,9 +310,11 @@
         const whole = matchChain(index, '', [normalize(i.whole)], [], false);
         if (whole && whole.rule === 'artist') return whole;
       }
+      const collection = i.collection === true;
+      const names = collection ? required : normalizedCredits;
       const found = [];
       const tagged = taggedSet(index, i);
-      for (const credit of required) {
+      for (const credit of names) {
         const mine = index.userArtists.find(a => a.key === credit);
         if (mine) found.push(result('user:artists', 'Your artists', 'artist', mine.name, 'act'));
         else if (index.actArtists.has(credit)
@@ -324,10 +328,15 @@
           found.push(result(watch.listId, watch.listName, 'artist', watch.entry, 'watch'));
         }
         else if (tagged && tagged.has(credit)) found.push(labelResult(index, tagged.get(credit)));
-        else return null;
+        else if (collection) return null;
       }
-      const allAct = found.every(f => f.mode === 'act');
-      const first = allAct ? found[0] : found.find(f => f.mode === 'watch');
+      if (!found.length) return null;
+      if (collection) {
+        const allAct = found.every(f => f.mode === 'act');
+        const first = allAct ? found[0] : found.find(f => f.mode === 'watch');
+        return result(first.listId, first.listName, 'artist', first.entry, first.mode);
+      }
+      const first = found.find(f => f.mode === 'act') || found[0];
       return result(first.listId, first.listName, 'artist', first.entry, first.mode);
     }
 

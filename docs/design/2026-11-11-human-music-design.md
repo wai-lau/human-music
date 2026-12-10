@@ -12,8 +12,8 @@ changed after the 2026-11-17 review:
 - Hidden page items are checked again on later passes and shown once they no longer
   match an acting list (YouTube Music reuses item elements).
 - A search card for a person is read from its own title, subtitle and links, not the
-  song rows inside it. A playlist card naming several artists counts as a mix; one by a
-  single listed artist still hides.
+  song rows inside it. A playlist card naming several artists counts as a collection; one
+  by a single listed artist still hides.
 - Queue removal does nothing while any menu is open, and stops before the next removal
   once filtering is off or the lists are gone.
 - The skipper presses Next again or seeks only while the song is readable and is still
@@ -250,10 +250,13 @@ Like an ad blocker, Human Music hides matching items so they never show.
   **Mix cards** (a subtitle that is only a comma list of featured artists,
   like "ILLENIUM, GameChops, El Jazzy Chavo") hide only when every named
   artist is listed: one AI artist in a mix doesn't hide the human ones.
-  (2026-11-24 hardening) Any card or row that names several artists is a
-  mix, linked or plain text, on both sites, and every artist in it must be
-  listed. A text line whose whole is itself a listed act ("Earth, Wind &
-  Fire") hides as that act. **(design assumption)** Watch-mode lists never hide.
+  (2026-12-08, replacing the 2026-11-24 every-artist rule for credits) A
+  song, album or video row crediting several artists follows the song rule:
+  one listed AI artist among its credits hides it, so a second name never
+  lets it through. Text credits split only at safe points, and a line whose
+  whole is a listed act ("Earth, Wind & Fire") hides as that act. Mix and
+  playlist cards (`collection: true`) still need every name shown listed.
+  **(design assumption)** Watch-mode lists never hide.
 - **Undo:** pausing Human Music or switching hiding off shows everything
   again at once.
 - **Log:** a hidden item gets one log line ("Hidden on page"), at most once
@@ -564,8 +567,9 @@ to some AI artists, in the top result card and in song rows' artist lines. The s
 each tag with the nearest artist link before it in the same line (the card's own artist for a
 top result) and puts the names on the item as `aiTagged`. The built-in rule list "Spotify's AI
 label" (`spotify-ai-label`, on by default, no address, never fetched) counts a tagged artist as
-listed, after Never skip and the person's own lists; a mix hides only when every artist is
-listed or tagged. Other languages and other tag text do not match, which errs toward playing.
+listed, after Never skip and the person's own lists; a song row hides when one credited
+artist is tagged, a mix or playlist card only when every artist is listed or tagged. Other
+languages and other tag text do not match, which errs toward playing.
 
 ### Synthesized voices (2026-12-08)
 
