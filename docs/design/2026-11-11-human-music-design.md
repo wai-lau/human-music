@@ -255,7 +255,9 @@ Like an ad blocker, Human Music hides matching items so they never show.
   one listed AI artist among its credits hides it, so a second name never
   lets it through. Text credits split only at safe points, and a line whose
   whole is a listed act ("Earth, Wind & Fire") hides as that act. Mix and
-  playlist cards (`collection: true`) still need every name shown listed.
+  playlist cards (`collection: true`) still need every name shown listed;
+  one that stays has its listed names (and the separators they leave)
+  hidden from its subtitle on YouTube Music (2026-12-09).
   **(design assumption)** Watch-mode lists never hide.
 - **Undo:** pausing Human Music or switching hiding off shows everything
   again at once.

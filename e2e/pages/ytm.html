@@ -137,6 +137,13 @@
       item.append(credit);
       $('#results').append(item);
     }
+    // Playlist and mix cards: a title and a plain-text subtitle, as on the home page.
+    for (const c of setup.cards || []) {
+      const card = make('ytmusic-two-row-item-renderer', { 'data-e2e': c.title });
+      card.append(make('div', { class: 'title' }, c.title),
+        make('div', { class: 'subtitle' }, c.subtitle));
+      $('#results').append(card);
+    }
   }
 
   // Like and Dislike, as on the real player: aria-pressed shows the state; setup.liked starts it liked.
