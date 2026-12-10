@@ -11,8 +11,7 @@ since 0.1.12. `scripts/verify-pack.mjs` checks the pack before a release.
 ## Package tab
 
 Upload the signed `.crx`. Name ("Human Music: YTM and Spotify AI Music Blocker"), version and
-icon come from
-`manifest.json`.
+icon come from `manifest.json`.
 
 ## Store listing tab
 
