@@ -29,6 +29,8 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
   and playlist cards (`collection: true`, set by the page readers) need every name listed;
   one that stays has its listed names hidden (`listedNames`, `trimNames`; text kept in
   hidden spans so the next read is the same).
+- Spotify-made "This Is / Radio / Mix" playlists (IDs `37i9dQZF1…`) count as their artist's
+  (2026-12-08).
 - The recording code ships in every copy; only sending stays with the dev copy, which
   records audio fingerprints for training and sends them.
 - Store packs are checked by `scripts/verify-pack.mjs` before a release.
