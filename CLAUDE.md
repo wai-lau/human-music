@@ -33,7 +33,8 @@ the people who made it. The project takes no position on AI-generated music in g
   investigator lives in `research/investigator` and is never bundled: Wai runs it on her
   own server, and it publishes its verdicts once a day to the public list
   wai-lau/human-music-verdicts that the extension subscribes to.
-- **Name.** Display name "Human Music: AI Music Blocker" (owner rule, 2026-11-17), short
+- **Name.** Display name "Human Music: YTM and Spotify AI Music Blocker" (owner rule, 2026-12-10;
+  was "Human Music: AI Music Blocker" from 2026-11-17), short
   name "Human Music" (with a space) where room is tight, such as the popup header; repo
   `human-music`.
 - **License.** MIT, copyright "wai-lau". Credit Soul Over AI (CC BY 4.0) in the popup and

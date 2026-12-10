@@ -5,7 +5,7 @@ assumption that has not been reviewed yet.
 
 2026-11-17 note: where the text below differs from the code, the code wins. The
 Pause switch became the four-stop filtering-mode slider (see the investigator
-design); the display name is "Human Music: AI Music Blocker"; Spotify is
+design); the display name is "Human Music: YTM and Spotify AI Music Blocker"; Spotify is
 supported next to YouTube Music (see "Firefox and Spotify"); and these behaviours
 changed after the 2026-11-17 review:
 

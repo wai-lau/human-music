@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Human Music: AI Music Blocker",
+  "name": "Human Music: YTM and Spotify AI Music Blocker",
   "short_name": "Human Music",
   "version": "0.1.12",
   "minimum_chrome_version": "110",

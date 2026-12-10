@@ -1,6 +1,6 @@
 # Privacy policy
 
-Human Music: AI Music Blocker, the browser extension in this repository.
+Human Music: YTM and Spotify AI Music Blocker, the browser extension in this repository.
 Last updated: 1 December 2026.
 
 Human Music collects nothing about you and sends nothing about you anywhere. It reads the music

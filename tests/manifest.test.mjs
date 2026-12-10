@@ -19,7 +19,8 @@ try {
 const cases = [
   ['manifest_version', () => manifest.manifest_version === 3],
   // 2026-11-17: the store name.
-  ['name', () => manifest.name === 'Human Music: AI Music Blocker' && manifest.short_name === 'Human Music'],
+  ['name', () => manifest.name === 'Human Music: YTM and Spotify AI Music Blocker'
+    && manifest.short_name === 'Human Music'],
   // scripting: put the content script into YouTube Music tabs already open when the
   // extension installs or reloads (Chrome does not, and cut-off copies stop working).
   // As few as the job needs (2026-11-13): storage for
