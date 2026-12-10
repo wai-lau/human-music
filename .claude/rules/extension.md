@@ -26,7 +26,9 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
   reverted 2026-11-25). On Spotify an entry with a Spotify ID matches only that artist
   (2026-12-08): a same-named artist with another ID plays.
 - Several credits (2026-12-08): one listed AI artist hides a song, album or video row; mix
-  and playlist cards (`collection: true`, set by the page readers) need every name listed.
+  and playlist cards (`collection: true`, set by the page readers) need every name listed;
+  one that stays has its listed names hidden (`listedNames`, `trimNames`; text kept in
+  hidden spans so the next read is the same).
 - The recording code ships in every copy; only sending stays with the dev copy, which
   records audio fingerprints for training and sends them.
 - Store packs are checked by `scripts/verify-pack.mjs` before a release.
