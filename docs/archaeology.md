@@ -4,6 +4,7 @@ Product and design decisions for Human Music, newest first.
 
 | When | Decision | Why |
 |---|---|---|
+| 2026-12-10 | Once Human Music has kept 20 songs out, the Log tab shows a one-time "Rate Human Music" link to the Chrome Web Store reviews, gone for good once used or dismissed; none on Firefox yet. | More ratings bring more users; one quiet link, never repeated. |
 | 2026-12-10 | Display name becomes "Human Music: YTM and Spotify AI Music Blocker". | Says which sites it works on. |
 | 2026-12-09 | A playlist or mix card naming a listed AI artist beside others stays, but the listed names and the commas they leave are hidden from its subtitle (YouTube Music). | The songs are already hidden and skipped, so the card should not advertise them; hiding the whole playlist would hide the people in it. |
 | 2026-12-08 | On Spotify, a list entry that carries a Spotify ID matches only that artist; a same-named artist with another ID plays. YouTube Music keeps matching by name or ID. | A user found a human artist hidden because an AI artist on a list shared the name; on Spotify the page shows the same kind of ID the list stores. |

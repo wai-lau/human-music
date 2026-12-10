@@ -79,6 +79,30 @@ test('import merges a backup and refuses lists that are not https', async ({ con
   await expect(popup.locator('#filter-lists b, #filter-lists img')).toHaveCount(0);
 });
 
+// Owner decision, 2026-12-10: a one-time link to the store's reviews after 20 songs kept out.
+test('the rating link shows after 20 skips and stays gone once dismissed', async ({
+  context, extensionId, setState, worker, readStore,
+}) => {
+  await setState();
+  await worker.evaluate(async () => {
+    const items = Array.from({ length: 20 }, (_, i) => ({ entry: {
+      at: Date.now() - i * 1000, event: 'skipped', title: 'Song ' + i, artistLine: 'E2E Act',
+    } }));
+    await globalThis.HM.log.createLogStore(chrome.storage.local, {}).appendMany(items);
+  });
+  const popup = await context.newPage();
+  await popup.goto(popupUrl(extensionId));
+  const link = popup.locator('#rate-link');
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', /chromewebstore\.google\.com\/detail\/.*\/reviews$/);
+  await popup.locator('#rate-dismiss').click();
+  await expect(popup.locator('#rate')).toBeHidden();
+  await expect.poll(() => readStore('hm.rated')).toBe(true);
+  await popup.reload();
+  await expect(popup.locator('#tab-log')).toBeVisible();
+  await expect(popup.locator('#rate')).toBeHidden();
+});
+
 test('behaviour settings are saved', async ({ context, extensionId, setState, readStore }) => {
   await setState();
   const popup = await context.newPage();

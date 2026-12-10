@@ -84,7 +84,9 @@
   // in for the person's lists (the next edit would have written it over them).
   async function load() {
     let r;
-    try { r = (await store.get([HM.store.KEYS.user, HM.store.KEYS.settings, HM.store.KEYS.filterLists, HM.store.KEYS.investigator])) || {}; } catch (e) {
+    const keys = [HM.store.KEYS.user, HM.store.KEYS.settings, HM.store.KEYS.filterLists,
+      HM.store.KEYS.investigator, HM.store.KEYS.rated];
+    try { r = (await store.get(keys)) || {}; } catch (e) {
       fail('Could not read your saved data. What shows may be out of date.');
       return false;
     }
@@ -96,6 +98,7 @@
     } catch (e) {
       state.log = [];
     }
+    state.rated = r[HM.store.KEYS.rated] === true;
     const inv = r[HM.store.KEYS.investigator];
     state.investigator = inv && typeof inv === 'object' ? inv : {};
     return true;
@@ -635,6 +638,22 @@
   $('clear-log').addEventListener('click', () => {
     getLogStore().then(s => s.clear()).then(() => status('Log cleared.'), () => fail('Could not clear the log. Try again.'));
   });
+  // The rating link (HM.popup.rateLink): shown once enough songs were kept out, gone for good
+  // once used or dismissed.
+  function renderRate() {
+    let base = '';
+    try { base = String(api.runtime.getURL('')); } catch (e) { /* no runtime: not Firefox */ }
+    const url = HM.popup.rateLink(state.log, state.rated, base.startsWith('moz-extension:'));
+    if (url) $('rate-link').href = url;
+    $('rate').hidden = !url;
+  }
+  function rated() {
+    state.rated = true;
+    renderRate();
+    Promise.resolve(store.set({ [HM.store.KEYS.rated]: true })).catch(() => {});
+  }
+  $('rate-link').addEventListener('click', rated);
+  $('rate-dismiss').addEventListener('click', rated);
   $('export-log').addEventListener('click', () => {
     const lines = state.log.map(e => [when(e.at), HM.log.describe(e), e.title, e.artistLine, e.entry ? `entry: ${e.entry}` : ''].filter(Boolean).join('\t'));
     download('human-music-log.txt', 'text/plain', lines.join('\n') + '\n');
@@ -642,7 +661,10 @@
 
   // --- start and live updates -------------------------------------------------------------
 
-  function renderAll() { renderFilterLists(); renderUserLists(); renderSettings(); renderMode(); renderInvestigator(); renderToday(); renderLog(); }
+  function renderAll() {
+    renderFilterLists(); renderUserLists(); renderSettings(); renderMode(); renderInvestigator();
+    renderToday(); renderLog(); renderRate();
+  }
 
   // A redraw puts keyboard focus back on the same control (review 2026-11-17: it fell out of
   // the popup on every redraw). Controls are found again by id, data-focus or aria-label.

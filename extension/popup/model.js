@@ -305,7 +305,23 @@
     return changes;
   }
 
+  // A one-time rating link (owner decision, 2026-12-10): once Human Music has kept 20 songs
+  // out (skipped, or removed from the queue), the Log tab links to the store's reviews until
+  // the link is used or dismissed. Firefox has no listing address yet, so it shows none there.
+  const RATE_AFTER = 20;
+  const CHROME_REVIEWS = 'https://chromewebstore.google.com/detail/'
+    + 'gfmfiblcoldnfgafoapjmelpedonegca/reviews';
+  function rateLink(entries, rated, firefox) {
+    if (rated || firefox) return null;
+    let kept = 0;
+    for (const e of Array.isArray(entries) ? entries : []) {
+      if (e && (e.event === 'skipped' || e.event === 'removed')) kept++;
+    }
+    return kept >= RATE_AFTER ? CHROME_REVIEWS : null;
+  }
+
   globalThis.HM.popup = {
+    rateLink: rateLink,
     plainError: plainError,
     groupLog: groupLog,
     sectionCounts: sectionCounts,

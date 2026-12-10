@@ -170,6 +170,8 @@ input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px s
 .log-time { font-size: 11px; color: var(--muted); white-space: nowrap; min-width: 58px; text-align: right; }
 .log-empty, .log-more { color: var(--muted); padding: 14px 0; text-align: center; }
 .log-controls { display: flex; justify-content: flex-end; gap: 14px; margin-top: 8px; }
+.rate { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+.rate[hidden] { display: none; }
 
 /* --- lists ------------------------------------------------------------------------- */
 
