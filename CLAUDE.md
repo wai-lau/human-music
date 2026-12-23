@@ -58,8 +58,7 @@ Rules for one part of the tree load when a matching file is read or edited
 
 - Plain JavaScript, Manifest V3, no build step, no dependencies. Dev tools only (ESLint,
   Playwright; versions in the root `package.json`); never add one to `extension/`.
-- Node: the nvm default is v26 (use it:
-  `export PATH=$HOME/.nvm/versions/node/v26.13.1/bin:$PATH`) and `/usr/bin/node` is 18.
+- Node: load the nvm default (v26) with `. ~/.nvm/nvm.sh`; plain `/usr/bin/node` is 18.
   Unit tests run on 18; lint and e2e need 20.19 or newer; the investigator needs 22.13 or
   newer.
 - Tests: `npm test`. Lint: `npm run lint` (extension, tests, e2e, scripts and research).
