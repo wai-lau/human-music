@@ -14,7 +14,7 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
 - YouTube Music page facts (selectors, what works) are in the spec; they were checked live
   on 2026-11-11 and YouTube changes them without notice. A change to a page selector
   updates the stand-in page in `e2e/pages/` too.
-- Local audio verdicts (0.1.12, released 2026-12-02): every copy scores songs in the
+- Local audio verdicts: every copy scores songs in the
   browser; an artist acts like a listed one only when two songs score 0.95 or more, in
   Optimal and Aggressive (`extension/src/core/heard.js`, design
   `docs/design/2026-12-01-local-audio-verdicts-design.md`).
@@ -22,9 +22,9 @@ Loaded when a file under `extension/` or a pack script is read or edited. Spec:
 - Synthesized voices (built-in rule list `synth-voices`, names in `HM.lists.VOICE_NAMES`)
   count for nothing in credits: voice only is skipped, voice plus anyone else is decided by
   the rest. Keep the names distinctive: a name a real person uses never goes on it.
-- Matching is name OR ID on YouTube Music (owner decision; the hardening's ID veto was
-  reverted 2026-11-25). On Spotify an entry with a Spotify ID matches only that artist
-  (2026-12-08): a same-named artist with another ID plays.
+- Matching is name OR ID on YouTube Music (owner decision): an ID never overrules a name.
+  On Spotify an entry with a Spotify ID matches only that artist: a same-named artist with
+  another ID plays.
 - Several credits (2026-12-08): one listed AI artist hides a song, album or video row; mix
   and playlist cards (`collection: true`, set by the page readers) need every name listed;
   one that stays has its listed names hidden (`listedNames`, `trimNames`; text kept in

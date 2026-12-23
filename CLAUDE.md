@@ -23,20 +23,18 @@ the people who made it. The project takes no position on AI-generated music in g
 - **Worst mistake: skipping or removing a real person's music.** Unsure means play. Any
   error leaves the song playing.
 - **Clean room.** This replaces an unlicensed extension (YTM AI Artist & Song Blocker).
-  Never copy its code, icons or text, and don't open its source (deleted from `~/src`
-  2026-11-25; archived in `~/.archaeology/`). The spec describes all the behavior needed.
-  Background from before this repo: `docs/design/2026-11-11-ai-artist-checker-design.md`
-  and the 2026-11-11 rows of `docs/archaeology.md` (the owner's fork of the old repo was
-  deleted 2026-12-08).
+  Never copy its code, icons or text, and don't open its source (archived in
+  `~/.archaeology/`). The spec describes all the behavior needed. Background from before
+  this repo: `docs/design/2026-11-11-ai-artist-checker-design.md` and the 2026-11-11 rows
+  of `docs/archaeology.md`.
 - **No upstream contact.** Nothing goes to the old extension's repo.
 - **Two parts.** `extension/` is the whole package, loaded unpacked as is. The
   investigator lives in `research/investigator` and is never bundled: Wai runs it on her
   own server, and it publishes its verdicts once a day to the public list
   wai-lau/human-music-verdicts that the extension subscribes to.
-- **Name.** Display name "Human Music: YTM and Spotify AI Music Blocker" (owner rule, 2026-12-10;
-  was "Human Music: AI Music Blocker" from 2026-11-17), short
-  name "Human Music" (with a space) where room is tight, such as the popup header; repo
-  `human-music`.
+- **Name.** Display name "Human Music: YTM and Spotify AI Music Blocker" (owner rule,
+  2026-12-10); short name "Human Music" (with a space) where room is tight, such as the
+  popup header; repo `human-music`.
 - **License.** MIT, copyright "wai-lau". Credit Soul Over AI (CC BY 4.0) in the popup and
   README.
 - **Only Wai releases** (2026-11-17), with `npm run release` (two phases:
@@ -58,8 +56,8 @@ Rules for one part of the tree load when a matching file is read or edited
 
 ## Working here
 
-- Plain JavaScript, Manifest V3, no build step, no dependencies. Dev tools only (ESLint
-  10.15, Playwright 1.64) live in the root `package.json`; never add one to `extension/`.
+- Plain JavaScript, Manifest V3, no build step, no dependencies. Dev tools only (ESLint,
+  Playwright; versions in the root `package.json`); never add one to `extension/`.
 - Node: the nvm default is v26 (use it:
   `export PATH=$HOME/.nvm/versions/node/v26.13.1/bin:$PATH`) and `/usr/bin/node` is 18.
   Unit tests run on 18; lint and e2e need 20.19 or newer; the investigator needs 22.13 or
@@ -71,6 +69,7 @@ Rules for one part of the tree load when a matching file is read or edited
   `line-length-check` keeps staged added lines within 100 characters (markdown table rows
   160); at push, `public-leak-check` blocks owner quotes, logins and named people. A test
   fixture that looks like an address gets a line in `.leak-allow`.
-- Routing (mates): tasks with a test as their check go to Qwen, each with a contract
-  check written before the send (`.claude/rules/tests.md`); live checks on YouTube Music
-  and judgment work stay with Claude.
+- Routing (mates): while mates sends work to Qwen, a task with a test as its check goes
+  there, with a contract check written before the send (`.claude/rules/tests.md`); when
+  `mates followers` says "Claude first", it goes to a Claude subagent instead. Live checks
+  on YouTube Music and judgment work always stay with Claude.
