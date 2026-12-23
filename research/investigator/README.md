@@ -23,6 +23,8 @@ It also stores up to 50 song titles for the artist (from the artist's public Spo
 8. The verdict goes into a SQLite file. A publisher writes the list to a git branch once a day. The due time is stored, so a restart does not push it back, and a failed push is retried every 10 minutes.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart TD
     A[POST /api/investigate] --> B[check size and fields]
     B --> C[(queue, daily cap)]

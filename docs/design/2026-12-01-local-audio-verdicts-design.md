@@ -37,15 +37,17 @@ the player's stream is not known yet. On previews, requiring two songs at 0.8 or
 ## Part 1: the extension
 
 ```mermaid
-flowchart LR
-  P[A song plays 12 s or more] --> F[510-number fakeprint, in the browser]
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
+flowchart TD
+  P[A song plays 12 s or more] --> F[510-number fakeprint,<br/>in the browser]
   F --> S[Model score 0 to 1]
-  S --> K[Kept per artist: best score per distinct song]
+  S --> K[Kept per artist:<br/>best score per distinct song]
   K --> V{Two different songs scored?}
   V -- no --> W[Wait for another song]
-  V -- yes --> C[Local verdict: AI, confidence = 100 x the lower of the two best scores]
-  C --> M{Confidence at or above the filtering level?}
-  M -- yes --> A[Acts like any verdict: skip, hide, remove from queue]
+  V -- yes --> C[Local verdict: AI,<br/>confidence = 100 x the<br/>lower of the two best scores]
+  C --> M{Confidence at or above<br/>the filtering level?}
+  M -- yes --> A[Acts like any verdict:<br/>skip, hide, remove from queue]
   M -- no --> L[Logged only]
 ```
 

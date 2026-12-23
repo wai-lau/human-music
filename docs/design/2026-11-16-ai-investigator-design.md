@@ -120,6 +120,8 @@ this document says "token", it means the derived key.
 ## How it works
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart TD
     Q[The development copy of Human Music: queue and playing song] --> K{On a list or has a verdict?}
     K -- yes --> A[Act as today]
@@ -274,11 +276,14 @@ that looks at the cover is not the call that searches the web**, so text
 hidden in an image can't steer a web fetch.
 
 ```mermaid
-flowchart LR
-  E[extension: playing song's cover address] --> F[service fetches it: fixed hosts, 1 MB, image bytes only, memory only]
-  F --> L["art look: claude -p, no tools at all, image on standard input"]
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
+flowchart TD
+  E[extension:<br/>playing song's cover address] --> F
+  F[service fetches it:<br/>fixed hosts, 1 MB,<br/>image bytes only,<br/>memory only]
+  F --> L["art look: claude -p,<br/>no tools at all,<br/>image on standard input"]
   L -->|"look: ai / not_ai / unclear"| D[decide]
-  R["research: claude -p, web tools only, never sees the image"] --> D
+  R["research: claude -p,<br/>web tools only,<br/>never sees the image"] --> D
   D --> V[verdict]
 ```
 

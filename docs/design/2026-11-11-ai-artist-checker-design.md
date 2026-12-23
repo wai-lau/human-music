@@ -49,6 +49,8 @@ skips the ones it judges AI before they play.
 ## How it behaves
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart TD
     A[Song starts playing] --> B[Read the next ~5 songs in the queue]
     B --> C{Artist already on a list<br/>or already has a verdict?}

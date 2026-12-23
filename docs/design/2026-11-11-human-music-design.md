@@ -58,6 +58,8 @@ So the research tool's findings reach users only through a public list,
 which the extension subscribes to like any other filter list.
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart LR
     R[Research tool<br/>run by the maintainer] --> P[Public list repo<br/>others contribute]
     S[Soul Over AI list] --> E[Extension]
@@ -110,6 +112,8 @@ flowchart LR
 ## How the extension behaves
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart TD
     A[Song starts, or the queue changes] --> L[Lookahead: check the next N queue songs]
     L --> M{Match, and not on Never skip?}

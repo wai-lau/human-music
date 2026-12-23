@@ -511,6 +511,8 @@ close call toward play.
 $$S = 10\log_{10}\frac{p_0}{1-p_0} \;+\; \sum_{g \in A..F} \min\!\big(\text{cap}_g,\ \text{top}_g + \tfrac12\,\text{second}_g\big) \;+\; \sum \text{people points}$$
 
 ```mermaid
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
+  "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart TD
     P["Prior: 10%, or 40% after an AI neighbour"] --> G["AI-side groups A-F: largest plus half the next, capped"]
     G --> H["People signs: plain sum, no cap"]
