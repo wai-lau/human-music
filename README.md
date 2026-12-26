@@ -7,7 +7,8 @@
 A browser extension for [YouTube Music](https://music.youtube.com) and the
 [Spotify web player](https://open.spotify.com) that keeps your listening to
 music made by people. Get it on the
-[Chrome Web Store](https://chromewebstore.google.com/detail/gfmfiblcoldnfgafoapjmelpedonegca).
+[Chrome Web Store](https://chromewebstore.google.com/detail/gfmfiblcoldnfgafoapjmelpedonegca)
+or from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/human-music/).
 
 ![Searching YouTube Music for an AI-generated artist, without and with Human Music: with it, the artist's page, songs and albums are gone and uploads by other people stay.](docs/screenshot-youtube-music.png)
 
@@ -20,7 +21,8 @@ their listening to stay with music made by people.
 ## What it does
 
 Songs by AI-generated artists are taken out of your queue before they play,
-skipped if one starts anyway, and hidden from search and the home page.
+skipped if one starts anyway, and hidden from search and the home page. On
+YouTube Music playlists they stay in place, greyed out.
 
 It decides from lists you can switch on and off: Zoundhub's clearest AI
 flags, Cevval's list, Soul Over AI, Spotify's own "AI Persona" label, your
@@ -64,7 +66,8 @@ For Firefox (140 or later), `scripts/build-firefox.sh` writes a Firefox copy to
 `npm run firefox:drive -- <url>` opens a page in a throwaway Firefox with it
 installed (first download that Firefox once with
 `npx @puppeteer/browsers install firefox@stable --path .firefox-test`). The investigator's code is in
-[`research/investigator`](research/investigator).
+[`research/investigator`](research/investigator), and the design documents are in
+[`docs/design`](docs/design).
 
 ## Credits and license
 
