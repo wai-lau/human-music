@@ -1,5 +1,9 @@
 # Our own audio detector ("fakeprint" layer)
 
+Status: built. The investigator layer (B) has been live since 2026-11-23 and the score in every copy
+(A) since 0.1.12; A's final rules are in `2026-12-01-local-audio-verdicts-design.md`. Measured
+results: `research/calibration/fakeprint-results.md`.
+
 2026-11-22, after reading about ETCH's Quicksilver: use it, or some variant of it, as an
 additional signal; the decision was to build our own variant, since we have about 10k artists.
 

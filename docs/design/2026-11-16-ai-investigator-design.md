@@ -1,6 +1,18 @@
 # AI investigator: design
 
-Status: approved 2026-11-16; covers and the separate verdicts repo approved 2026-11-17; corrected the same day: the verdict list is published on GitHub, not served by the droplet (below).
+Status: built, and live since 2026-11-18. Approved 2026-11-16; covers and the separate verdicts
+repo approved 2026-11-17. This is the design as decided at the time, with its corrections. How the
+service works today is in `research/investigator/README.md`, and later decisions are in
+`docs/archaeology.md`. What changed most since:
+
+- An artist goes through layers, cheapest first: Spotify's AI label, a release before 2020, the AI
+  lists, our own audio model, SH Labs, and Claude only when none of those settle it. SH Labs scores
+  now decide some verdicts; they are still never published.
+- Claude fills in a checklist of signs and the code turns it into a confidence. An AI verdict needs
+  at least one strong sign (2026-12-02).
+- Only AI verdicts are published. Every verdict is checked again after a month.
+- Optimal starts at 94 and Aggressive at 80, not 95 and 60.
+- The service listens on a unix socket, not on a TCP port.
 
 ## Why
 
@@ -499,7 +511,7 @@ Ubuntu 24.04 with nginx (TLS for wai-lau.net), Node 22 and Claude Code.
 Access details and the other services on it are kept out of this public
 repo.
 
-**Setup steps (each needs):**
+**Setup steps (done 2026-11-18; the current ones are in the service's README):**
 
 1. A system user `human-music` (no login), its data in `/var/lib/human-music`.
 2. The service code from this repo's `research/investigator/` in
@@ -517,7 +529,7 @@ repo.
    proxying to `127.0.0.1:8140`, placed before `location /`; then `nginx -t`
    and a reload. exec-fn's rules stay as they are.
 
-
+## Left to the implementer
 
 - The exact prompt and JSON schema for `claude -p`.
 - Where the "known people" calibration sample comes from.

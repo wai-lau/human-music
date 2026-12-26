@@ -3,11 +3,9 @@
 Status: working design. Everything marked **(design assumption)** is an
 assumption that has not been reviewed yet.
 
-2026-11-17 note: where the text below differs from the code, the code wins. The
-Pause switch became the four-stop filtering-mode slider (see the investigator
-design); the display name is "Human Music: YTM and Spotify AI Music Blocker"; Spotify is
-supported next to YouTube Music (see "Firefox and Spotify"); and these behaviours
-changed after the 2026-11-17 review:
+Brought up to date with the code on 2026-12-26. Where the text and the code still differ, the
+code wins. Decisions, newest first, are in `docs/archaeology.md`. These behaviours came from the
+2026-11-17 review:
 
 - Hidden page items are checked again on later passes and shown once they no longer
   match an acting list (YouTube Music reuses item elements).
@@ -33,11 +31,10 @@ The aim is to use music as a way to connect with other people. Human Music
 keeps a listener's music tied to the people who made it, and takes no
 position on AI-generated music in general.
 
-Human Music is a Chrome extension for YouTube Music that keeps your listening
-to music made by people. Songs by AI artists are taken out of the queue
-before they play, or skipped if one plays anyway. Its wording stays neutral:
-it describes music as "made by people" or "AI-generated" and passes no
-judgment on either.
+Human Music is a Chrome and Firefox extension for YouTube Music and the Spotify web player that
+keeps your listening to music made by people. Songs by AI artists are taken out of the queue before
+they play, or skipped if one plays anyway. Its wording stays neutral: it describes music as "made by
+people" or "AI-generated" and passes no judgment on either.
 
 It replaces the maintainer's use of an existing extension (YTM AI Artist & Song
 Blocker) that has no license, so its code can't be reused or published.
@@ -47,12 +44,12 @@ Human Music is written from scratch and released under MIT.
 
 | Part | What it is | Ships in the extension? |
 |---|---|---|
-| Extension | Filters YouTube Music against lists | yes (the `extension/` folder is the whole package) |
-| Research tool | The maintainer runs it to find new AI artists | no, it lives in `research/` |
+| Extension | Filters YouTube Music and Spotify against lists | yes (the `extension/` folder is the whole package) |
+| Research tool (the investigator) | The maintainer runs it to find new AI artists | no, it lives in `research/` |
 
 The research tool is a separate part that the maintainer runs. It stays in
-the repo but is not bundled into the extension. Its discoveries go into a
-repo holding the list of discovered AI music that others can contribute to.
+the repo but is not bundled into the extension. Its verdicts go once a day into a
+separate public repo, `wai-lau/human-music-verdicts`.
 
 So the research tool's findings reach users only through a public list,
 which the extension subscribes to like any other filter list.
@@ -61,19 +58,19 @@ which the extension subscribes to like any other filter list.
 %%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false},
   "themeCSS": ".edgeLabel rect {opacity: 1}"}}%%
 flowchart LR
-    R[Research tool<br/>run by the maintainer] --> P[Public list repo<br/>others contribute]
-    S[Soul Over AI list] --> E[Extension]
+    R[Research tool<br/>run by the maintainer] --> P[Public verdict list]
+    S[Zoundhub, Soul Over AI,<br/>Cevval] --> E[Extension]
     P --> E
     U[Your own lists] --> E
-    E --> Q[YouTube Music queue and player]
+    E --> Q[YouTube Music and Spotify<br/>queue, player and pages]
 ```
 
 ## Goals
 
 1. Take songs by listed artists out of the queue before they play
    (lookahead), and skip any that play anyway, moving on exactly one song.
-2. Filter lists you can switch on and off one by one: Soul Over AI first,
-   later the maintainer's public list and others.
+2. Filter lists you can switch on and off one by one: the built-in ones and
+   any you add by address.
 3. Your own lists of artists, songs and keywords, from the popup and from
    buttons on the player.
 4. Hide songs, albums, playlists and artists by listed artists on the home
@@ -82,19 +79,20 @@ flowchart LR
 5. A clear log of every song taken out or skipped, with the list that
    caused it.
 6. Import a backup exported from the old extension, so existing lists are kept.
-7. Later: the research tool, and more community lists.
+7. The research tool, and more community lists (both built since).
 
 ## Non-goals
 
-- youtube.com. Human Music runs only on music.youtube.com.
-- Judging audio, or judging artists inside the extension at all (that is
-  the research tool's job).
+- youtube.com. Human Music runs only on music.youtube.com and open.spotify.com.
+- Researching artists inside the extension (that is the research tool's job). It
+  does score the sound of a playing song on YouTube Music, in the browser
+  (2026-12-01, `2026-12-01-local-audio-verdicts-design.md`).
 - Searching lists in the popup. Users can export their
   blocklists if they want to search them.
 - On-screen notices while listening.
-- Firefox, for now.
-- Publishing to the Chrome Web Store. A later decision; the code should be
-  ready for it (license, credits, icons, no borrowed code).
+- Phones and Safari, for now (2026-11-20).
+
+Firefox and the Chrome Web Store were non-goals at first; both are public now.
 
 ## Anti-goals (failure even if it works)
 
@@ -162,8 +160,8 @@ flowchart TD
 - Queue rows carry no channel IDs (checked live), so lookahead matches by
   name; channel IDs help only for the playing song, if its artist line
   links to the channel (to check live).
-- A filter list switched to **watch mode** logs its matches but never
-  removes or skips. **(design assumption:** lets you try a new list safely.)
+- A filter list is on or off. The watch mode of the first version, which only
+  logged matches, was removed on 2026-11-19.
 
 ### Lookahead
 
@@ -251,7 +249,7 @@ Like an ad blocker, Human Music hides matching items so they never show.
   (`a[href*="channel/"]`, checked live: search and home items have them).
   Without links, the subtitle's credits after a leading type word ("Song",
   "Album", "Single", "EP", "Playlist", "Artist", "Video").
-- **Rule:** hide when a credited artist matches an `act` filter list or your
+- **Rule:** hide when a credited artist matches a filter list that is on, or your
   artists, songs or keywords, and nobody credited is on Never skip.
   **Mix cards** (a subtitle that is only a comma list of featured artists,
   like "ILLENIUM, GameChops, El Jazzy Chavo") hide only when every named
@@ -264,8 +262,7 @@ Like an ad blocker, Human Music hides matching items so they never show.
   playlist cards (`collection: true`) still need every name shown listed;
   one that stays has its listed names (and the separators they leave)
   hidden from its subtitle on YouTube Music (2026-12-09).
-  **(design assumption)** Watch-mode lists never hide.
-- **Undo:** pausing Human Music or switching hiding off shows everything
+- **Undo:** setting the slider to No filtering or switching hiding off shows everything
   again at once.
 - **Log:** a hidden item gets one log line ("Hidden on page"), at most once
   a day per item, so a wrongly hidden person can be found and put on Never
@@ -284,9 +281,9 @@ of the exclamation mark.
   row at opacity 0.6, the 48 px thumbnail (`.left-items
   ytmusic-thumbnail-renderer`) hidden, and a 24 px `#aaa` disc centred in its
   place, with the skip glyph cut out where YouTube Music puts "!".
-- **Rule:** the row would be skipped: it matches like a hidden item (`act`
-  lists, your lists, Never skip wins) and auto-skip is on and Human Music
-  isn't paused. Every pass looks at every row again, since YouTube Music
+- **Rule:** the row would be skipped: it matches like a hidden item (filter
+  lists, your lists, Never skip wins), auto-skip is on, Plain pages is off and
+  the slider isn't at No filtering. Every pass looks at every row again, since YouTube Music
   reuses a row element for another song.
 - **Unclickable**:
   the row takes no pointer events and is `aria-disabled`, like YouTube
@@ -302,17 +299,27 @@ queue there since the tab was opened (grey badge, white text, nothing at 0).
 
 ## Popup
 
-Three tabs. Log comes first and the popup opens on it (2026-11-13).
+The header holds the name, one line on what the chosen mode does, and the
+filtering-mode slider, which replaced the Pause switch:
+
+| Stop | What it blocks |
+|---|---|
+| No filtering | nothing |
+| List only | artists on your lists and the filter lists that are on |
+| Optimal (default) | the same, plus verdicts at 94 or more and artists heard as AI in this browser |
+| Aggressive | the same, with verdicts at 80 or more |
+
+Optimal and Aggressive need a calibrated verdict list; without one they act as
+List only. Below the header are three tabs. Log comes first and the popup opens
+on it (2026-11-13).
 
 ### 1. Lists
 
-- **Filter lists**, one row each: name, artist count, last refresh, on/off
-  toggle, watch-mode toggle, "Refresh now". Soul Over AI is built in.
-  "Add list by URL" adds another (for); Chrome asks
-  the user to allow that host. **(design assumption)** A new list starts in
-  Watch only, so its matches show in the log before it acts; "Act at once"
-  next to the button skips that step (2026-11-13: Watch only first,
-  with the option to act at once).
+- **Filter lists**, one row each, largest first: name, artist count, last
+  refresh, an on/off switch and a refresh icon. Built in: Zoundhub, Soul Over AI,
+  Cevval AI music list, Human Music verdicts, Spotify's AI label and Synthesized
+  voices, all on by default. A list you add by address acts at once; one whose
+  download looks wrong is switched off with the reason shown (2026-11-19).
 - **Refresh frequency**, one setting for all lists: every 6 h, 12 h, daily
   (default), weekly, or manual. **(design assumption)** A failed refresh keeps
   the last good copy.
@@ -331,9 +338,11 @@ Three tabs. Log comes first and the popup opens on it (2026-11-13).
   entries; entries that are empty, one character, over 200 characters or very
   common words are skipped. An address that is an IP number, `localhost`, or
   ends in `.local` or `.internal` is refused. The refresh guard holds an update
-  that adds an artist from the well-known list by name or ID, or more than 500
-  new names at once, until the person looks at it.
-- **Credit**: "Soul Over AI list by souloverai.com, CC BY 4.0."
+  that adds an artist from the well-known list (`extension/lists/well-known.json`)
+  by name or ID, or too many new names at once, until the person looks at it. Too
+  many is more than half the list, but at least 100 and at most 500.
+- **Credit**: "Zoundhub list from zoundhub.com (its clearest AI flags only). Soul
+  Over AI list by souloverai.com, CC BY 4.0."
 
 ### 2. Behaviour
 
@@ -344,10 +353,9 @@ Three tabs. Log comes first and the popup opens on it (2026-11-13).
 | Auto-dislike | off |
 | Auto-unlike (YouTube Music; a liked song that is skipped for a sure match loses its like; a song not liked is never touched; 2026-12-01) | off |
 | Hide listed artists on pages | on |
-| Player buttons | on |
-| Pause Human Music | off (one switch stops everything) |
-
-Player buttons and Pause are design assumptions.
+| Block artist button on the player | on |
+| Plain pages (no button, no greyed-out songs; the rest keeps working; 2026-11-21) | off |
+| Listen for AI-generated music (YouTube Music; scored in the browser; 2026-12-01) | on |
 
 ### 3. Log
 
@@ -357,8 +365,8 @@ A clear log of every song that was skipped, with details and source list.
   actions are taken on behalf of the user (skip, dislike), and errors),
   switched at the top with a count each:
   - **Blocked**: kept from playing (removed from the queue, hidden on a page).
-  - **Actions**: done while a song played (skipped, disliked; "Would skip"
-    from Watch only lists; "Played" with auto-skip off).
+  - **Actions**: done while a song played (skipped, disliked; "Played" with
+    auto-skip off).
   - **Errors**: a skip that didn't take (same song 10 s later), a queue row
     that couldn't be removed (once a day per song), a list update that
     failed. The song plays on in every case. A row whose removal failed is
@@ -372,17 +380,15 @@ A clear log of every song that was skipped, with details and source list.
   Never skip and takes them off again; the switches' heading shows once.
   The reason sits under the name ("AI-generated · Soul Over AI", "Your
   artists", 'Keyword "x"'). Unfolded: each song once, newest first, with a
-  short tag (Removed, Hidden, Skipped, Disliked, Would skip, Played,
+  short tag (Removed, Hidden, Skipped, Disliked, Played,
   Couldn't skip, Couldn't remove), a count when it repeats, and a time ("5
   min ago", today's time, "Yesterday", "Nov 12"). The album and year aren't
   shown.
-- Watch only is set per list under Behaviour (2026-11-16), not on the list cards.
-- The header says what happened today ("3 skipped · 2 removed today", or
-  "Paused") and holds the Pause switch.
-- Keeps the last 1000 entries; "Clear log" and "Export log" (one full line
-  per entry). **(design assumption)** (2026-11-24 hardening) The store copy keeps
-  at most 20,000 entries and about 3 MB; the oldest go first, so a long log
-  can't fill the 10 MB the lists share.
+- "Clear log" and "Export log" (one full line per entry). Store copies keep at
+  most 20,000 entries and about 3 MB; the oldest go first, so a long log can't
+  fill the 10 MB the lists share. The unpacked development copy keeps every entry.
+- Once 20 songs have been kept out, Chrome copies show a "Rate Human Music" link
+  until it is used or dismissed (2026-12-10).
 
 ## YouTube Music page facts (checked live 2026-11-11)
 
@@ -442,7 +448,8 @@ without notice, so selectors belong in one place in the code.
 
 ## Permissions (2026-11-13)
 
-Only `storage`, `scripting` and the two music sites. No `alarms`: the worker
+Only `storage`, `scripting` and the two music sites (the unpacked development
+copy adds `unlimitedStorage`, which the store packs drop). No `alarms`: the worker
 refreshes due lists each time it starts (a music tab opening or talking to
 it, or the popup), which is often enough for a daily default. No host
 permission for list downloads and no optional `https://*/*`: GitHub's raw
@@ -453,9 +460,9 @@ reloaded.
 
 ## Constraints
 
-- Chrome Manifest V3, plain JavaScript, no build step, no dependencies.
-  The `extension/` folder is loaded unpacked as is and is the whole
-  package.
+- Manifest V3 (Chrome 110+; Firefox from a converted copy, see "Firefox"), plain
+  JavaScript, no build step, no dependencies. The `extension/` folder is loaded
+  unpacked as is and is the whole package.
 - Permissions: `storage` and `scripting`; hosts `https://music.youtube.com/*`
   and `https://open.spotify.com/*` only (see "Permissions" above).
 - Matching and skip logic live in plain modules with no page access, so
@@ -471,29 +478,23 @@ reloaded.
 
 ## Lists that survive removal (2026-11-12)
 
-Removing the old extension deleted its lists (Chrome wipes an extension's
-storage on removal). The lists are saved in Chrome storage, with a local
-copy that is auto-imported and committed (for now). In the future the
-extension is bundled without the lists, and auto-downloads and imports from
-the "known lists" it ships with.
+Chrome wipes an extension's storage when it is removed, and the old extension's
+lists were lost that way. So the development copy keeps a second copy of the
+person's own lists in the repo.
 
-- **Now.** Lists live in `chrome.storage.local`. `extension/lists/` holds a
-  committed copy: `index.json` names the files; `my-lists.json` is a Human
-  Music backup of your own lists; `soul-over-ai.json` is a names-only
-  snapshot of the Soul Over AI list (CC BY 4.0). On install and on every
-  start the service worker imports each file whose content changed since the
-  last import: a backup merges into your lists (a union, so an entry deleted
-  in the popup stays deleted until the file changes); a filter-list file
-  fills that list only while it has no downloaded copy.
+- Lists live in `chrome.storage.local`. `extension/lists/index.json` names the
+  files to import; today that is only `my-lists.json`, a Human Music backup of the
+  maintainer's own lists. On install and on every start the service worker imports
+  it when its content changed since the last import. The import is a union, so an
+  entry deleted in the popup stays deleted until the file changes.
   `scripts/save-lists.sh` copies the newest popup Export from Downloads into
   `my-lists.json` and commits it.
-- **Later.** The package ships with no list data, only a file of known list
-  URLs, and downloads and imports those on install.
+- Store packs leave `my-lists.json` out. The built-in filter lists are never in the
+  package: it holds their addresses and downloads them on install.
 
-## Firefox and Spotify (foundation, 2026-11-13)
+## Firefox and Spotify (2026-11-13)
 
-Decision 2026-11-13: make it work for Firefox and Spotify, doing whatever
-lays the foundation without needing the maintainer's input.
+Both are supported in every copy.
 
 ### Sites
 
@@ -591,10 +592,10 @@ are distinctive voice names only: a name a real person also uses (Meiko, Gumi) s
 ### Firefox
 
 Firefox runs Manifest V3 with `background.scripts` (no service worker), needs
-`browser_specific_settings.gecko.id`, and offers `chrome.*` APIs. Until a
-combined manifest is checked live in Chrome, `scripts/build-firefox.sh` writes
-a Firefox copy of `extension/` to `dist/firefox/` with a Firefox manifest;
-the Chrome package stays as it is. The service worker's `importScripts` is
+`browser_specific_settings.gecko.id`, and offers `chrome.*` APIs.
+`scripts/build-firefox.sh` writes a Firefox copy of `extension/` to
+`dist/firefox/` with a Firefox manifest; the Chrome package stays as it is. The
+add-on is public on addons.mozilla.org. The service worker's `importScripts` is
 skipped there (the core files are listed in `background.scripts`). The
 minimum is Firefox 140 (Android 142), the first to support
 `data_collection_permissions`. `npm run firefox:drive -- <url>` opens a page
@@ -604,26 +605,28 @@ searches behave as in Chrome).
 
 ## Phases
 
-1. **Extension.** Everything above. Done when the maintainer uses Human Music instead
-   of the old extension and the old extension's backup imports cleanly.
-2. **Research tool**, in `research/`, never in `extension/`. Its design is
-   `2026-11-11-ai-artist-checker-design.md` (approved 2026-11-11), changed
-   by the split: it no longer runs inside the extension or skips
-   anything. It investigates artists and writes candidates for the public
-   list, with evidence, for the maintainer to review. Its plan gets rewritten then.
-3. **More community lists**: the ones ytm-deslop (MIT) merges (Stevoisiak,
-   muhdiboy, AiSList, Cevval), matched by name or channel ID. First check
-   each list's own license.
+1. **Extension**: done.
+2. **Research tool**: done, in `research/investigator`, never in `extension/`. Its
+   first design, `2026-11-11-ai-artist-checker-design.md`, was replaced by
+   `2026-11-16-ai-investigator-design.md`.
+3. **More community lists**: done for now. Zoundhub and Cevval were added; the
+   other lists looked at had no license, a non-commercial one, or no artist IDs.
 
-## Filter list format **(design assumption)**
+## Filter list formats
 
-The extension reads two formats:
+The extension reads these:
 
-- Soul Over AI's: an array of records with `name` and `removed`;
-  `removed: true` entries are ignored.
-- Human Music's own, which the research tool and the public list use:
-  `{"name": "...", "updated": "YYYY-MM-DD", "artists": [{"name": "...",
-  "channelId": "UC... (optional)"}]}`.
+- Soul Over AI's: an array of records with `name`, optional artist IDs and
+  `removed`; `removed: true` entries are ignored.
+- Zoundhub's mirrored list, `zoundhub.json` in the verdicts repo.
+- Human Music's own, which the verdict list uses:
+  `{"name": "...", "updated": "...", "calibrated": true, "artists": [{"name": "...",
+  "channelId": "UC...", "spotifyId": "...", "verdict": "ai", "confidence": 95}]}`.
+  The IDs, `verdict` and `confidence` are optional. An entry with `labelName` and
+  `titles` in place of `name` comes from Spotify's AI label; on YouTube Music it
+  matches only together with one of those song titles.
+- Plain text, for the built-in Cevval list only: every YouTube channel ID in it
+  counts, and lines starting with `!` are comments.
 
 ## Left to the implementer
 
@@ -635,4 +638,6 @@ The extension reads two formats:
 
 ## Open
 
-- Nothing blocking. The maintainer can revisit any design assumption above.
+- Playlists YouTube Music itself makes for a listed artist are not hidden yet
+  (issue #7).
+- The maintainer can revisit any design assumption above.

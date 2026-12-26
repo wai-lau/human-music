@@ -1,6 +1,8 @@
 # Local audio verdicts, and training the audio model on outcomes
 
-2026-12-01. Approved and built (part 1 on YouTube Music; part 2 live on the server).
+2026-12-01. Approved and built: part 1 ships in every copy since 0.1.12 (YouTube Music only), part 2
+is live on the server. One difference from the plan: the popup shows the artists it heard as a count
+with a "Forget what it heard" button under Behaviour, not as a list in the Lists tab.
 
 ## Why
 
