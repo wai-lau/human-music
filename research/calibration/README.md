@@ -1,7 +1,18 @@
-# Calibration set: artists known to be people
+# Calibration: samples and results
 
-> The labelled artist lists these results were measured on (`*.json` here) are kept locally and are not in the public repository: they sort real, named artists into AI and people groups, and a name in the wrong group could read as an accusation. The results below are aggregate counts.
+| Document | What it holds |
+|---|---|
+| `signals-research.md` | The research behind each sign the investigator looks for |
+| `evidence-weights-run.md` | First test of the weights, 40 artists (2026-11-18) |
+| `weights-628.md` | The weights in use, measured on 628 artists (2026-11-19) |
+| `fakeprint-results.md` | The audio model's results (2026-11-22) |
 
+> The labelled artist lists these results were measured on (`*.json` here) are kept locally and are
+> not in the public repository: they sort real, named artists into AI and people groups, and a name
+> in the wrong group could read as an accusation. The results in these documents are aggregate
+> counts.
+
+## Artists known to be people
 
 `known-people.json` is the "made by people" half of the investigator's
 calibration sample (see the Calibration section of
@@ -13,7 +24,7 @@ means at most about 1 wrong in 20 on this sample.
 This set is only useful for new artists, so every entry's first release came in
 2020 or later. An artist from before 2020 is trivially a person by date alone.
 
-## Selection rules
+### Selection rules
 
 - Strong public evidence the music is made by people: a Wikipedia article that
   cites press coverage, plus where found an NPR session, a prize shortlist, or
@@ -27,7 +38,7 @@ This set is only useful for new artists, so every entry's first release came in
 - Spotify artist ID and YouTube channel ID only where a reliable page gives them
   (the Wikidata record, linked in the entry). Left out otherwise; none guessed.
 
-## How it was built
+### How it was built
 
 Candidates were chosen from general knowledge, then each was checked against
 its Wikipedia article (first release, no AI mention) and Wikidata record (IDs,
@@ -44,6 +55,6 @@ Known limits:
 - Seven of the 51 are K-pop groups, which makes the sample heavier there than
   the real mix; reweight or drop a few if that matters.
 
-## Public artists only
+### Public artists only
 
 Every entry is a publicly known artist or group. No private individuals.

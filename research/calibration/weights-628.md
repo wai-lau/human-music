@@ -1,6 +1,9 @@
 # Weights experiment: 628 artists (312 known AI, 316 known people)
 
-Made 2026-11-19 by `tools/weights-analysis.mjs` from the checklist runs on `small-people.json`, `faceless-people.json`, `mb-people.json` (MusicBrainz), `ai-random.json` and the earlier hand-picked AI sample, plus 40 repeat runs. The open questions on it are in the questions page.
+Made 2026-11-19 by `tools/weights-analysis.mjs` from the checklist runs on `small-people.json`,
+`faceless-people.json`, `mb-people.json` (MusicBrainz), `ai-random.json` and the earlier hand-picked
+AI sample, plus 40 repeat runs. The refit weights were adopted the same day, so "in use" below means
+the weights before that.
 
 ## Results per sample (weights in use)
 
@@ -117,9 +120,9 @@ With 231 people scored (two songs each, the free plan's 30-second previews):
 | 85+ on both songs | 205 of 259 | 2 of 231 |
 | Under 50 on both | 5 of 259 | 200 of 231 |
 
-The two people: Lucas Valiante (93.5 and 91.7; the checklist also calls him AI at 93: about 30
+The two people: one ambient artist (93.5 and 91.7; the checklist also says AI at 93: about 30
 self-released ambient releases in 16 months, so the MusicBrainz "Person" label may be wrong) and
-Willwi (93.5 and 96.1; a Taipei singer-songwriter with a Wikidata entry and credits since 2018,
+one singer-songwriter (93.5 and 96.1; with a Wikidata entry and credits since 2018,
 whom the checklist rates unsure at 31). No SH Labs threshold separates them from the AI artists
 without losing most of those (both 95+: 75 of 241 AI). SH Labs-alone AI verdicts went from 94 to 90
 (below Optimal's 94) the same day.

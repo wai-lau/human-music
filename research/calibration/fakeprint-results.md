@@ -20,7 +20,7 @@ Logistic regression on the fakeprint (C = 0.01, balanced classes), cross-validat
 | 0.9 | 158 of 400 (39.5%) | 0 of 761 | 0 of 11 |
 | 0.95 | 125 of 400 (31.2%) | 0 of 761 | 0 of 11 |
 
-The most AI-looking person scored 0.695 (Maleah Frederick), so 0.7 has almost no margin; 0.8 does.
+The most AI-looking person scored 0.695, so 0.7 has almost no margin; 0.8 does.
 Zero people flagged in 761 still allows a true rate up to about 0.4% (the rule of three).
 
 Other models on the same data: boosted trees caught 205 with no person flagged and 240 with one.

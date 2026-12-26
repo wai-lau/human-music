@@ -5,7 +5,8 @@ On 2026-11-18 the project chose scoring each piece of evidence with a guard for 
 ## How it ran
 
 - Claude (Opus, `--model opus`) filled in the evidence checklist (`research/investigator/src/checklist.mjs`) once per artist; `src/score.mjs` added the points with the research's weights (`signals-research.md`).
-- Known AI: 10 from Soul Over AI and 10 rated 5 with Deezer's AI label on Zoundhub, debut 2020 or later (seed 20261118). The Zoundhub ten are named here only as "Zoundhub sample" until the maintainer decides how Zoundhub's data is used.
+- Known AI: 10 from Soul Over AI and 10 rated 5 with Deezer's AI label on Zoundhub, debut 2020 or
+  later (seed 20261118).
 - Known people: `small-people.json`, 20 small acts from 2020 on, 6 of them faceless. Its caveats are in the file.
 - Each artist was checked once; the order alternated people and AI.
 
@@ -25,50 +26,13 @@ What it shows:
 - Every sign that showed up pointed the right way. No sign was found for more people than AI artists, and none of the AI-side signs was found for a person except W5 (no bio) and W8 (own-name label), once each.
 - The faceless people all scored as people: press, Bandcamp, labels and credits outweighed their thin footprint. The guard was never needed here, so this run doesn't test it.
 
-## Per artist
+## Scores by group
 
-| Artist | Truth | Faceless | P(AI) | Verdict | Confidence |
-|---|---|---|---|---|---|
-| Zoundhub sample 6 | AI | no | 100.0% | ai | 100 |
-| Zoundhub sample 9 | AI | no | 100.0% | ai | 100 |
-| Zoundhub sample 10 | AI | no | 99.9% | ai | 100 |
-| Feral Cry | AI | no | 99.5% | ai | 99 |
-| Wren and the Daughters of the Bear | AI | no | 97.2% | ai | 94 |
-| AI MUSIC MATRIX | AI | no | 97.2% | ai | 94 |
-| Zoundhub sample 7 | AI | no | 97.2% | ai | 94 |
-| Zoundhub sample 5 | AI | no | 94.0% | ai | 94 |
-| Art Roseman | AI | no | 89.8% | ai | 90 |
-| Moebius FM | AI | no | 89.8% | ai | 90 |
-| GNX75 | AI | no | 84.8% | ai | 85 |
-| Zoundhub sample 1 | AI | no | 84.8% | ai | 85 |
-| Zoundhub sample 8 | AI | no | 84.8% | ai | 85 |
-| Zoundhub sample 4 | AI | no | 73.6% | ai | 74 |
-| Berachah | AI | no | 68.9% | ai | 69 |
-| Zoundhub sample 2 | AI | no | 68.9% | ai | 69 |
-| Zoundhub sample 3 | AI | no | 68.9% | ai | 69 |
-| Salen Records | AI | no | 63.8% | ai | 64 |
-| Lydian Dominant | AI | no | 41.2% | unsure | 41 |
-| Kuroi Riquid | AI | no | 5.3% | unsure | 5 |
-| jüle. | people | yes | 0.3% | human | 100 |
-| MZA | people | no | 0.0% | human | 100 |
-| Confidential | people | yes | 0.0% | human | 100 |
-| Weekend Punks | people | no | 0.0% | human | 100 |
-| faff | people | yes | 0.0% | human | 100 |
-| Anhedral | people | yes | 0.0% | human | 100 |
-| Of Thread & Mist | people | yes | 0.0% | human | 100 |
-| Nervous Light | people | no | 0.0% | human | 100 |
-| Hoffy Beats | people | yes | 0.0% | human | 100 |
-| Aló Presidente | people | no | 0.0% | human | 100 |
-| Electron Odyssey | people | no | 0.0% | human | 100 |
-| Genevieve Sovereign | people | no | 0.0% | human | 100 |
-| Jade Relics | people | no | 0.0% | human | 100 |
-| Assistert Sjølmord | people | no | 0.0% | human | 100 |
-| UFO95 | people | no | 0.0% | human | 100 |
-| Kataan | people | no | 0.0% | human | 100 |
-| Atalaia Airlines | people | no | 0.0% | human | 100 |
-| Goatroper | people | no | 0.0% | human | 100 |
-| Howl Quartet | people | no | 0.0% | human | 100 |
-| Mist & Wing | people | no | 0.0% | human | 100 |
+| Group | Artists | P(AI) | Verdicts |
+|---|---|---|---|
+| Known AI | 20 | 5.3% to 100%, 18 of them at 63.8% or more | 18 `ai`, 2 `unsure` |
+| Known people, not faceless | 14 | 0.0% | 14 `human` |
+| Known people, faceless | 6 | 0.3% or less | 6 `human` |
 
 ## Per sign
 
@@ -125,7 +89,7 @@ The research's weights did the job: no person was called AI, and nearly every AI
 The run grew to 128 artists: 62 known AI, 44 small acts made by people (`small-people.json`) and 22
 more faceless-genre acts made by people (`faceless-people.json`: lofi, chillhop and ambient
 producers, each with a press piece or interview). The maintainer then chose the measured weights for every
-sign found 5 or more times ("1B").
+sign found 5 or more times.
 
 With the measured weights now in use:
 
@@ -133,7 +97,7 @@ With the measured weights now in use:
 |---|---|---|---|---|
 | Known AI | 62 | 54 | 13 | |
 | Small acts made by people | 44 | 0 | 0 | |
-| Faceless acts made by people | 22 | 0 | 0 | 1 (Fqke, a student's album, at 53) |
+| Faceless acts made by people | 22 | 0 | 0 | 1 (at 53) |
 
 SH Labs on two songs (Spotify artists only; the faceless sample has no Spotify IDs, so it was not
 scored): 0 of 30 people at 85+ on both songs, 29 of 30 under 50 on both; 42 of 58 AI artists at

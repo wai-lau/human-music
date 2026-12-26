@@ -1,6 +1,8 @@
 # What the investigator should look for, and how much each sign counts
 
-Updated 2026-11-17. Research for the maintainer, not yet in code. Numbers marked
+Updated 2026-11-17. The research behind the scoring in `research/investigator/src/score.mjs`. Since
+2026-11-19 every sign found 5 or more times uses its measured weight from `weights-628.md`, and the
+rarer ones keep the weights below. Numbers marked
 *(est.)* are my reasoned estimates, not published figures; everything else
 carries a source link. Signal ids in `code` are the ones in
 `research/investigator/src/answer.mjs` today; ids in *italics* are proposals.
