@@ -1,7 +1,8 @@
-# Chrome Web Store listing
+# Store listings: Chrome Web Store and Firefox Add-ons
 
-Text for each field of the developer dashboard, ready to paste. Package:
-the item takes verified uploads only, so a release uploads the signed
+The extension is public in both stores. This is the text for each field of the Chrome developer
+dashboard, ready to paste; Firefox has its own section at the end. Package:
+the Chrome item takes verified uploads only, so a release uploads the signed
 `dist/human-music-<version>.crx` that `npm run release` packs (see "Releasing
 from the terminal" below); a plain zip of `extension/` is no longer accepted.
 The store pack leaves out `extension/lists/my-lists.json` (personal lists) and the
@@ -51,8 +52,7 @@ developer.chrome.com/docs/webstore/best-listing, read 2026-11-18):
 **Support:** https://github.com/wai-lau/human-music/issues
 (The guide: a website and a support page "can help build trust with users".)
 
-**Category:** Entertainment (the dashboard still showed Accessibility on 2026-12-10).
-**Language:** English.
+**Category:** Entertainment. **Language:** English.
 
 **Screenshots** (1280x800, in this order; files in `~/store-shots/`; the guide prefers the
 maximum of five):
@@ -67,12 +67,20 @@ maximum of five):
 
 The Old/New pairs (shots 2 and 3) were made 2026-11-25 from live searches with filtering off and on, cropped to the results so no personal playlists or account show. They replaced the Actions and Behaviour shots, kept in `~/store-shots/old/`. Shots 4 and 5 were retaken 2026-11-24 for 0.1.7.
 
-**Small promo tile** (440x280, `~/store-shots/promo-small.png`): upload it. It is optional, but
-items without one are shown after items that have one. Per the guide it has no text: the icon on
-a saturated green field.
+**Small promo tile** (440x280, `docs/store/promo-tile-440x280.png`): optional, but items without
+one are shown after items that have one. Per the guide it has no text: the icon on a white circle
+with a drop shadow, over the photo `docs/store/promo-bg.png` (2026-12-10).
+
+**Marquee tile** (1400x560, `docs/store/marquee-1400x560.png`): the same design, wider.
+
+Both are built by `scripts/make-promo-tile.py <background> <out.png> [contain|cover] [WxH]`.
 
 **Store icon:** The maintainer uploaded the store icon in the dashboard (2026-11-20): keep it, never replace it.
-The package's icons (`extension/icons/`) and the small promo tile are built by `docs/make-icons.sh` from the project icon, `docs/icon-source.png` (a red "no" sign over a pixel invader, 2026-11-25). The 128 px one is 96 px of artwork in 16 px of transparent padding. Run `PROMO_OUT=~/store-shots/promo-small.png docs/make-icons.sh` to rebuild both. Screenshots 4 and 5 were retaken 2026-11-25 to show the new icon in the popup header.
+The package's icons (`extension/icons/`) are built by `docs/make-icons.sh` from the project icon,
+`docs/icon-source.png` (a red "no" sign over a pixel invader, 2026-11-25). The 128 px one is 96 px
+of artwork in 16 px of transparent padding. (With `PROMO_OUT` set, that script also writes the older
+plain tile, which is no longer used.) Screenshots 4 and 5 were retaken 2026-11-25 to show the new
+icon in the popup header.
 
 ## Privacy tab
 
@@ -116,18 +124,11 @@ statement.)
 Visibility: Public, Unlisted (only people with the link) or Private
 (chosen testers). Regions: all.
 
-**Going public with the next release** (decided 2026-11-18: public, not unlisted):
+The item is Public (decided 2026-11-18).
 
-A review in progress can't be cancelled and blocks a new submission (2026-11-20), so make
-every listing change before anything is submitted:
-
-1. Run `npm run release` as usual. It uploads the new version.
-2. In the dashboard, Distribution tab: set Visibility to **Public** and save.
-3. Store listing tab: paste the description above, upload all five screenshots and the small
-   promo tile from `~/store-shots`, and fill in the website and support links.
-4. Submit for review by hand from the dashboard, once, after steps 2 and 3: a visibility change
-   made by hand needs one publish by hand before the API can publish again. If the release
-   already submitted, wait for that review to finish, then make steps 2 to 4.
+**Changing the listing.** A review in progress can't be cancelled and blocks a new submission
+(2026-11-20), so make every listing change before anything is submitted. A visibility change made
+by hand needs one publish by hand before the API can publish again.
 
 A public listing is reviewed more closely: the description, the screenshots in
 `~/store-shots` and every permission's reason must match what the extension does.
@@ -139,8 +140,8 @@ After the first upload in the dashboard, every release is one command:
     npm run release            (or: npm run release -- minor / major)
 
 Only the maintainer releases (2026-11-17). The two keys it needs are locked behind a
-passphrase: run `scripts/lock-release-keys.sh` once, in your own terminal. The
-release runs in two phases, and the keys exist only in the second.
+passphrase in `~/.keys/human-music-release.tar.gpg` (`scripts/lock-release-keys.sh` made it, run
+once by the maintainer). The release runs in two phases, and the keys exist only in the second.
 
 Phase 1 holds no key. It refuses on uncommitted changes, off `main`, or when
 HEAD is not exactly GitHub's `main`. Then it prints the commits since the last
@@ -176,7 +177,7 @@ The Firefox build (`scripts/build-firefox.sh [ref]`, `scripts/pack-firefox.sh
 `pack-firefox.sh` uses the tag `v<version>` of the version at HEAD when it
 exists, so the AMO zip holds exactly the released code.
 
-One-time setup (2026-11-15):
+One-time setup (done 2026-11-15; here in case it has to be repeated):
 
 1. Google Cloud console: create a project, search "Chrome Web Store API",
    enable it.
@@ -188,39 +189,34 @@ One-time setup (2026-11-15):
 4. Write `~/.keys/human-music-cws.json`:
    `{ "publisherId": "<Publisher, Settings>", "itemId": "<32 letters, Package tab>", "serviceAccountKey": "~/.keys/human-music-cws-sa.json" }`
 
-Neither file goes in the repo. If the visibility is changed by hand in the
-dashboard, publish once by hand before the API can publish again.
+Then run `scripts/lock-release-keys.sh`, which encrypts the service-account file together with the
+signing key and shreds the plain copies. None of these files goes in the repo. If the visibility is
+changed by hand in the dashboard, publish once by hand before the API can publish again.
 
 ## Firefox (addons.mozilla.org)
 
 Upload `dist/human-music-firefox-<version>.zip`, made by
 `scripts/pack-firefox.sh` (it runs `scripts/build-firefox.sh` first and zips
-`dist/firefox/` with `manifest.json` at the root). The Firefox build has not
-yet been loaded in a real Firefox; do that first (`about:debugging`, This
-Firefox, Load Temporary Add-on, pick `dist/firefox/manifest.json`).
+`dist/firefox/` with `manifest.json` at the root). The add-on is public at
+https://addons.mozilla.org/firefox/addon/human-music/. Before an upload, check the build with
+`npm run firefox:lint` and `npm run live-check -- --firefox`; `npm run firefox:drive -- <url>`
+opens one page in a throwaway Firefox with it installed.
 
 **Data collection:** the manifest declares
 `browser_specific_settings.gecko.data_collection_permissions` as
 `{ "required": ["none"] }`, which AMO requires of every new extension. In
-the upload form, answer that the extension collects no data. Firefox older
-than 140 ignores the key, which is harmless here.
+the upload form, answer that the extension collects no data. The build needs
+Firefox 140 or later (Android 142), the first to support the key.
 
 **Listing text:** reuse the Summary and Description from the Store listing
-tab above as they are. Reuse the four screenshots (1280x800, same
-order). The name and icon come from the manifest.
+tab above as they are, and the five screenshots (1280x800, same order). On
+2026-12-26 the live listing still had the older name "Human Music: AI Music
+Blocker", one screenshot, and no homepage or support link.
 
 **Source code:** the package is plain JavaScript with no build step or
 minification, so AMO should not ask for source; if it does, upload a zip of
 the repo.
 
-The maintainer does these:
-
-1. Create or sign in to the AMO developer account
-   (addons.mozilla.org/developers) and submit a new add-on.
-2. Choose "On this site" (listed), upload the zip, and fix anything the
-   validator reports.
-3. Fill in the listing from the text above; pick the "Photos, Music &
-   Videos" category (AMO's own list).
-4. Submit for review. Later releases use the same pack script after bumping
-   `version` in `extension/manifest.json` (AMO rejects a version it already
-   has).
+**Each release** (the maintainer does this): upload the new zip on the add-on's page at
+addons.mozilla.org/developers, fix anything the validator reports, and submit it. AMO rejects a
+version it already has. `npm run release` does not upload to AMO: it only packs the zip.
