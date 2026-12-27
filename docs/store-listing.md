@@ -221,7 +221,7 @@ are the Chrome ones in the same order, with these captions:
 Categories (three at most): Photos, Music & Videos; Games & Entertainment; Search Tools. Tags, from
 AMO's fixed list: content blocker, music, streaming, youtube. The listing's language is English
 (Canadian). AMO shows the name and description to every visitor, but a caption only in the language
-it was saved in.
+it was saved in, so the captions are saved in English (US) as well. Change both together.
 
 **Source code:** the package is plain JavaScript with no build step or
 minification, so AMO should not ask for source; if it does, upload a zip of
