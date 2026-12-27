@@ -208,10 +208,20 @@ opens one page in a throwaway Firefox with it installed.
 the upload form, answer that the extension collects no data. The build needs
 Firefox 140 or later (Android 142), the first to support the key.
 
-**Listing text:** reuse the Summary and Description from the Store listing
-tab above as they are, and the five screenshots (1280x800, same order). On
-2026-12-26 the live listing still had the older name "Human Music: AI Music
-Blocker", one screenshot, and no homepage or support link.
+**Listing text** (live since 2026-12-27): the name, summary, homepage and support links match the
+Chrome listing. The description is a different, shorter text, kept as it is. The five screenshots
+are the Chrome ones in the same order, with these captions:
+
+1. On a YouTube Music playlist, songs by a listed AI-generated artist are greyed out and skipped.
+2. Searching YouTube Music for an AI-generated artist, without and with Human Music.
+3. The same search on Spotify, without and with Human Music.
+4. The log shows what was blocked, grouped by artist.
+5. Turn any filter list on or off, or add your own.
+
+Categories (three at most): Photos, Music & Videos; Games & Entertainment; Search Tools. Tags, from
+AMO's fixed list: content blocker, music, streaming, youtube. The listing's language is English
+(Canadian). AMO shows the name and description to every visitor, but a caption only in the language
+it was saved in.
 
 **Source code:** the package is plain JavaScript with no build step or
 minification, so AMO should not ask for source; if it does, upload a zip of
